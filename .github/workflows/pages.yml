@@ -14,7 +14,11 @@ env:
   PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
+  secret_scan:
+    uses: ./.github/workflows/secret-scan.yml
+
   verify_and_bundle:
+    needs: secret_scan
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -24,8 +28,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.13"
-      - run: python -I -B scripts/verify_site.py
-      - run: python -I -B scripts/verify_mutations.py
+      - run: python -I -B scripts/verify_candidate.py
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:

@@ -1,5 +1,6 @@
 """Exercise the player, table and scroll rules apart from hash verification."""
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -22,7 +23,8 @@ TABLE = """<div class="table-scroll" tabindex="0">
 PAGE = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study</title></head><body><nav></nav><main><h1>Study</h1>
+<link rel="stylesheet" href="/assets/style.css">
+<title>Study</title></head><body><nav></nav><main class="wrap"><h1>Study</h1>
 {PLAYER}
 {TABLE}
 <code tabindex="0">{"a" * 64}</code></main></body></html>"""
@@ -30,17 +32,18 @@ PAGE = f"""<!doctype html>
 
 class PlayerTests(unittest.TestCase):
     def setUp(self):
-        # Exercise resolution in an isolated page tree without decoding any media bytes.
+        # Copy real fixtures so the player check includes avc1 and SVG dimensions.
         temp = tempfile.TemporaryDirectory(dir="/tmp")
         self.addCleanup(temp.cleanup)
-        self.site = Path(temp.name)
+        self.site = Path(temp.name) / "site"
+        shutil.copytree(ROOT / "data", self.site.parent / "data")
         self.page = self.site / CASE
         self.page.parent.mkdir(parents=True)
         self.page.write_text(PAGE)
-        for path in (MEDIA, POSTER):
+        for path in (MEDIA, POSTER, "/assets/style.css"):
             file = self.site / path.lstrip("/")
-            file.parent.mkdir(parents=True)
-            file.touch()
+            file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / "site" / path[1:], file)
 
     def reject(self, before, after):
         self.assertIn(before, PAGE)
@@ -84,7 +87,7 @@ class PlayerTests(unittest.TestCase):
                 file.unlink()
                 with self.assertRaisesRegex(ValueError, "missing target"):
                     verify_html(self.site)
-                file.touch()
+                shutil.copyfile(ROOT / "site" / url[1:], file)
 
     def test_404_video(self):
         self.page.rename(self.site / "404.html")

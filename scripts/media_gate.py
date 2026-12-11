@@ -7,7 +7,7 @@ from struct import unpack_from
 from registry import unique
 
 
-def boxes(payload):
+def boxes(payload, *, through=None):
     """Return bounded child payloads as views. Never search media bytes for atom names."""
     view = memoryview(payload)
     start = 0
@@ -24,10 +24,14 @@ def boxes(payload):
             length, = unpack_from(">Q", view, start + 8)
             header = 16
         elif length == 0:
+            if through is not None:
+                raise ValueError("box ending at EOF cannot be verified from a prefix")
             length = remaining
         if length < header or length > remaining:
             raise ValueError(f"invalid {kind!r} extent")
         result.append((kind, view[start + header:start + length]))
+        if kind == through:
+            break  # The bytes following a complete moov may contain only part of mdat.
         start += length
     return result
 
@@ -69,6 +73,7 @@ def check_video(entry, stbl, mdhd, frames):
     stsz = one(stbl, b"stsz")
     if len(stsz) < 12 or unpack_from(">I", stsz, 8)[0] != frames:
         raise ValueError("video sample count mismatch")
+    return unpack_from(">HH", entry, 24)
 
 
 def verify_mp4(content, frames):
@@ -79,6 +84,11 @@ def verify_mp4(content, frames):
     movie = boxes(one(top, b"moov"))
     if kinds.index(b"moov") >= kinds.index(b"mdat"):
         raise ValueError("faststart requires moov before mdat")
+    return check_movie(movie, frames)
+
+
+def check_movie(movie, frames):
+    """Validate the complete metadata tree without requiring media samples."""
     tracks = []
     for tag, track in movie:
         if tag != b"trak":
@@ -95,11 +105,12 @@ def verify_mp4(content, frames):
         if len(entries) != 1:
             raise ValueError("unexpected sample description count")
         if handler == b"vide":
-            check_video(one(entries, b"avc1"), stbl, one(media, b"mdhd"), frames)
+            dimensions = check_video(one(entries, b"avc1"), stbl, one(media, b"mdhd"), frames)
         elif handler == b"soun":
             one(entries, b"mp4a")
     if sorted(tracks) != [b"soun", b"vide"]:
         raise ValueError("expected one video and one audio track")
+    return dimensions
 
 
 def media_path(slug):

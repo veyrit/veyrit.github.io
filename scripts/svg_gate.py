@@ -48,6 +48,15 @@ def parse_safe(source):
     return root
 
 
+def svg_size(source):
+    """Read the outer SVG viewport, ignoring any nested marker viewBox."""
+    viewbox = parse_safe(source).get("viewBox", "")
+    match = re.fullmatch(r"0\s+0\s+([1-9][0-9]*)\s+([1-9][0-9]*)", viewbox)
+    if not match:
+        raise ValueError("expected a positive integer SVG viewBox at the origin")
+    return tuple(map(int, match.groups()))
+
+
 class Box(NamedTuple):
     left: Fraction
     top: Fraction

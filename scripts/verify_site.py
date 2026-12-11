@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site
+from docs_gate import verify_docs
 from html_gate import verify_html
+from layout_gate import verify_layout
 from media_gate import verify_media
 from registry import load_registry
 from samples_gate import EVIDENCE, verify_samples
@@ -148,7 +150,8 @@ def check_copy(projects, pages):
 
 def check_routes(site, projects):
     home = (site / "index.html").read_text(encoding="utf-8")
-    if home.count('class="poster"') != 8 or home.count('class="card"') != 8:
+    expected = {"poster": 8, "card": 8, "info": 8, "grid": 2, "metrics": 1}
+    if any(home.count(f'class="{name}"') != count for name, count in expected.items()):
         raise ValueError("expected eight poster cards")
     for p in projects:
         slug = p["slug"]
@@ -203,6 +206,7 @@ def check_outputs(root, projects, pages):
             require_terms(html, (f'<a href="{pack}.pdf"><img src="{pack}-page1.png" '
                                  'width="1650" height="1275"',), "board preview")
         if slug in EVIDENCE:
+            require_terms(html, ('<div class="evidence">',), slug)
             width, height, _ = EVIDENCE[slug]
             for phase in ("before", "after"):
                 require_terms(body, (p[f"{phase}_png_sha256"],), slug)
@@ -234,11 +238,13 @@ def verify(root=ROOT):
             for key, gap in verify_svg(content, kind).items():
                 minimum[key] = min(gap, minimum.get(key, gap))
     pages = verify_html(site)
+    layout = verify_layout(site)
     check_copy(projects, pages)
     check_routes(site, projects)
     check_outputs(root, projects, pages)
     build_site.build(root, check=True)
-    return {"projects": len(projects), "files": len(files), "html": len(pages),
+    verify_docs(root, projects, digest.hexdigest())
+    return {**layout, "projects": len(projects), "files": len(files), "html": len(pages),
             "svg": sum(name.endswith(".svg") for name in files),
             "web_mp4": sum(name.endswith(".mp4") for name in files),
             "evidence_png": sum(name.startswith("assets/evidence/") for name in files),

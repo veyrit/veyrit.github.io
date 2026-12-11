@@ -26,6 +26,7 @@ footer, .scope, .study section { border-top: 1px solid var(--line); }
 .bar { justify-content: space-between; gap: .65rem; padding-block: 1rem; }
 .wordmark, nav a { text-decoration: none; color: var(--ink); }
 .wordmark { gap: .32rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.055em; }
+.wordmark img { width: 36px; height: auto; }
 nav, .links { gap: .8rem clamp(.9rem, 3vw, 2.2rem); font-size: .95rem; }
 nav a:hover { text-decoration: underline; }
 .hero { padding: clamp(3rem, 6vw, 5.5rem) 0 2.6rem; }
@@ -48,7 +49,7 @@ p { max-width: 75ch; margin: .9rem 0; }
 .metrics dd { font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -.035em; }
 .tier, .scope { padding-top: clamp(2.8rem, 6vw, 5rem); }
 .grid { gap: 2rem 1.6rem; }
-.card, .study, figure img { border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+.card, .study { border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
 .card, .info { display: flex; flex-direction: column; min-width: 0; }
 img { max-width: 100%; display: block; }
 .poster { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 1rem 1rem 0 0; }
@@ -70,7 +71,7 @@ img { max-width: 100%; display: block; }
 li { margin-bottom: .55rem; }
 ol, ul { padding-left: 1.6rem; margin-bottom: 1.5rem; }
 li::marker { color: var(--accent); font-weight: 700; }
-figure img { width: 100%; height: auto; padding: .6rem; }
+figure img { width: 100%; height: auto; border: 0; padding: 0; box-shadow: 0 0 0 1px var(--line); }
 figcaption, .digest { margin-block: .85rem; }
 pre, code, .table-scroll { max-width: 100%; display: block; overflow-x: auto; }
 pre, code { font: .9rem/1.65 var(--mono); white-space: pre; }
@@ -78,7 +79,7 @@ pre, code { font: .9rem/1.65 var(--mono); white-space: pre; }
 pre { background: var(--ink); color: white; margin-block: 1.4rem; padding: 1rem; }
 pre code { overflow: visible; }
 p code { display: inline-block; vertical-align: middle; background: var(--paper); padding-inline: .25rem; }
-.walkthrough { width: 100%; height: auto; aspect-ratio: 16 / 10; display: block; background: var(--ink); border-radius: .75rem; }
+.walkthrough { width: 100%; height: auto; aspect-ratio: 16 / 10; display: block; background: var(--card); border-radius: .75rem; }
 .study .snapshot { padding: 1rem; border-left: .3rem solid var(--accent); background: #e2f2eb; }
 .study .links { margin: 1rem 0 2rem; }
 .study .action { margin-top: 1rem; }

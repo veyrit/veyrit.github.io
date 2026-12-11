@@ -1,6 +1,5 @@
 """Rebuild from the frozen release assets. Exercise the filesystem gate in disposable trees."""
 import os
-import shutil
 import subprocess
 import sys
 
@@ -10,10 +9,6 @@ from verify_site import verify
 
 
 class BuildTests(SiteTest):
-    def setUp(self):
-        super().setUp()
-        shutil.copytree(ROOT / "scripts", self.root / "scripts")
-
     def snapshot(self):
         return {name: (self.site / name).read_bytes() for name in inventory(self.site)}
 

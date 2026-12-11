@@ -42,7 +42,7 @@ class HtmlTests(SiteTest):
     def test_relative_links_and_fragments(self):
         self.insert('<a href="case-studies/reconciliation-engine/#inside">Read</a>')
         self.insert('<p id="inside">Text</p><a href="#inside">Section</a>'
-                    '<a href="../../">Back</a><img src="../../assets/mark.svg" alt="Mark">'
+                    '<a href="../../">Back</a><img src="../../assets/mark.svg" width="96" height="96" alt="Mark">'
                     '<a href="../data-qa-harness/">Next</a>', CASE)
         verify_html(self.site)
 
@@ -56,7 +56,7 @@ class HtmlTests(SiteTest):
         self.reject('<a href="#absent">Local</a>')
 
     def test_missing_image(self):
-        self.reject('<img src="/assets/missing.svg" alt="Missing">')
+        self.reject('<img src="/assets/missing.svg" width="96" height="96" alt="Missing">')
 
     def test_path_escape(self):
         for target in ("../index.html", "%2e%2e/index.html", r"\other.test\index.html"):
@@ -67,7 +67,8 @@ class HtmlTests(SiteTest):
         self.reject("<ScRiPt>alert(1)</sCrIpT>")
 
     def test_external_asset(self):
-        self.reject('<img src="https://github.com/veyrit/image" alt="Outside">')
+        self.reject('<link rel="icon" href="https://github.com/veyrit/image">', before="</head>")
+        self.reject('<img src="https://github.com/veyrit/image" width="96" height="96" alt="Outside">')
 
     def test_home_video(self):
         self.reject("<video></video>")

@@ -24,6 +24,10 @@ CLEANER = "test_cleaner_sample.CleanerTests."
 BRIDGE = "test_bridge_sample.BridgeTests."
 REPORT = "test_report_sample.ReportTests."
 QA = "test_qa_sample.QaTests."
+INTRINSIC = "test_intrinsic.IntrinsicTests."
+LAYOUT = "test_layout_gate.LayoutTests."
+HTTP = "test_http_range_gate.HttpTests."
+DOCS = "test_docs_gate.DocsTests."
 MUTATIONS = (
     ("html_gate", "if target not in files:", "if False:", HTML + "test_missing_link"),
     ("html_gate", "if fragment and fragment not in ids.get(target, set()):",
@@ -101,6 +105,24 @@ MUTATIONS = (
      "if False:", QA + "test_markdown_detail"),
     ("verify_site", 'if slug == "executive-reporting-engine":', "if False:", SAMPLES + "test_board_preview"),
     ("html_gate", "if page.slug and page.tables != 1:", "if False:", SAMPLES + "test_missing_utility_table"),
+    ("html_gate", "if declared != tuple(map(str, actual)):", "if False:", INTRINSIC + "test_diagrams"),
+    ("html_gate", 'if fields.get("tabindex") != "0":', "if False:", INTRINSIC + "test_scroll_focus"),
+    ("layout_gate", 'require(style, ("figure img",), padding="0", border="0")', "pass",
+     INTRINSIC + "test_image_box"),
+    ("layout_gate", "if not 0 < wrap < width:", "if False:", LAYOUT + "test_wrapper_overflow"),
+    ("layout_gate", "if count != expected:", "if False:", LAYOUT + "test_mobile_columns"),
+    ("layout_gate", 'require(style, ("pre", "code", ".table-scroll"), max_width="100%", overflow_x="auto")',
+     'require(style, ("pre", "code", ".table-scroll"), max_width="100%")', LAYOUT + "test_horizontal_scroll"),
+    ("layout_gate", "if worst < minimum:", "if False:", LAYOUT + "test_text_contrast"),
+    ("http_range_gate", 'if reply.getheader("Content-Range") != interval:', "if False:", HTTP + "test_content_range"),
+    ("http_range_gate", 'check_prefix(body, record["web_frames"])', "pass", HTTP + "test_late_moov"),
+    ("http_range_gate", 'self.reply(416, b"", mime, True, f"bytes */{total}")',
+     'self.reply(200, b"", mime, True, f"bytes */{total}")', HTTP + "test_unsatisfiable"),
+    ("http_range_gate", "if body != missing:", "if False:", HTTP + "test_traversal_body"),
+    ("docs_gate", "screen(decoded, name)", "pass", DOCS + "test_prohibited_copy"),
+    ("docs_gate", "if INERT.search(decoded):", "if False:", DOCS + "test_unsafe_uri"),
+    ("docs_gate", "if text.splitlines().count(row) != 1:", "if False:", DOCS + "test_site_digest"),
+    ("docs_gate", "if entries != expected:", "if False:", DOCS + "test_releases"),
 )
 
 
@@ -122,7 +144,9 @@ def worker(name):
 def run(test="all", edit=None):
     with tempfile.TemporaryDirectory(prefix="veyrit-gate-", dir="/tmp") as tmp:
         base = Path(tmp)
-        for name in ("data", "scripts", "site", "tests"):
+        for name in ("README.md", "LICENSE"):
+            shutil.copyfile(ROOT / name, base / name)
+        for name in ("data", "scripts", "site", "tests", "docs", ".github"):
             shutil.copytree(ROOT / name, base / name, symlinks=True)
         if edit:
             module, old, new = edit

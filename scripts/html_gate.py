@@ -3,9 +3,12 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+from struct import unpack
 from urllib.parse import unquote, urlsplit
 
-from registry import PINS
+from media_gate import media_path, verify_mp4
+from registry import PINS, load_registry
+from svg_gate import svg_size
 
 
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
@@ -38,6 +41,7 @@ class Page(HTMLParser):
         self.seen = set()
         self.ids = set()
         self.links = []
+        self.assets = []
         self.title = []
         self.text = []
 
@@ -196,8 +200,20 @@ class Page(HTMLParser):
                 self.once("viewport")
                 if not fields.get("content", "").strip():
                     self.fail("empty viewport")
+        if tag == "link" and "stylesheet" in fields.get("rel", "").lower().split():
+            self.once("stylesheet")
+            if fields != {"rel": "stylesheet", "href": "/assets/style.css"}:
+                self.fail("expected shared stylesheet")
+        if tag == "main" and "wrap" in fields.get("class", "").split():
+            self.seen.add("wrap")
         if tag == "img" and (not fields.get("alt", "").strip() or "src" not in fields):
             self.fail("require image src and alt")
+        if tag in {"img", "source"}:
+            box = fields if tag == "img" else self.fields[-1]
+            self.assets.append((fields["src"], tag, (box.get("width"), box.get("height"))))
+        if tag == "pre" or tag == "code" and "pre" not in self.stack:
+            if fields.get("tabindex") != "0":
+                self.fail(f"{tag} needs keyboard scrolling")
         if tag in {"a", "link"} and "href" not in fields:
             self.fail("missing href")
         if "id" in fields:
@@ -270,6 +286,7 @@ def resolve(source, url, anchor, files, ids):
         raise ValueError(f"{source} missing target {url!r}")
     if fragment and fragment not in ids.get(target, set()):
         raise ValueError(f"{source} missing fragment {url!r}")
+    return target
 
 
 def css_links(css):
@@ -304,25 +321,64 @@ def verify_styles(css):
         raise ValueError("missing responsive player styles")
 
 
+def intrinsic_size(asset, tag, frames):
+    if asset.suffix == ".mp4" and tag == "source":
+        return verify_mp4(asset.read_bytes(), frames)
+    if asset.suffix == ".svg" and tag == "img":
+        return svg_size(asset.read_bytes())
+    if asset.suffix == ".png" and tag == "img":
+        with asset.open("rb") as stream:
+            header = stream.read(24)
+        if len(header) == 24 and header[:16] == b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR":
+            width, height = unpack(">II", header[16:])
+            if width and height:
+                return width, height
+    raise ValueError(f"invalid intrinsic image or video at {asset}")
+
+
+def check_dimensions(site, assets, resolved):
+    # Only read paths already checked by the link resolver. Compare decimal
+    # strings so omitted, fractional, negative and unit-suffixed sizes fail.
+    sizes = {}
+    frames = {}
+    for source, url, tag, declared in assets:
+        target = resolved[source, url]
+        if target is None:
+            raise ValueError(f"{source} requires a local image or video")
+        path = site / target
+        if path.resolve() != site.resolve() / target:
+            raise ValueError(f"unsafe asset at {target}")
+        if tag == "source" and not frames:
+            frames = {media_path(p["slug"]): p["release_mp4_frames"] for p in load_registry(site.parent)}
+        if (target, tag) not in sizes:
+            sizes[target, tag] = intrinsic_size(path, tag, frames.get(target))
+        actual = sizes[target, tag]
+        if declared != tuple(map(str, actual)):
+            raise ValueError(f"{source} requires intrinsic width and height {actual} for {url}")
+
+
 def verify_html(site: Path) -> dict[str, str]:
     files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
-    texts, ids, links = {}, {}, []
+    texts, ids, links, assets = {}, {}, [], []
     for path in sorted(files):
         if path.endswith(".html"):
             if path not in CASES and path not in {"index.html", "404.html"}:
                 raise ValueError(f"unexpected page {path}")
             page = Page(path)
             texts[path] = page.parse((site / path).read_text(encoding="utf-8"))
+            if not {"stylesheet", "wrap"} <= page.seen:
+                raise ValueError(f"{path} missing shared stylesheet or main wrapper")
             if page.slug and "video" not in page.seen:
                 raise ValueError(f"{path} missing walkthrough")
             if page.slug and page.tables != 1:
                 raise ValueError(f"{path} expected one preview table")
             ids[path] = page.ids
+            assets.extend((path, *asset) for asset in page.assets)
             links.extend((path, value, anchor) for value, anchor in page.links)
         if path.endswith(".css"):
             css = (site / path).read_text(encoding="utf-8")
             verify_styles(css)
             links.extend((path, url, False) for url in css_links(css))
-    for source, url, anchor in links:
-        resolve(source, url, anchor, files, ids)
+    resolved = {(source, url): resolve(source, url, anchor, files, ids) for source, url, anchor in links}
+    check_dimensions(site, assets, resolved)
     return texts

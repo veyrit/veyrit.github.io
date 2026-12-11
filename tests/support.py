@@ -15,4 +15,7 @@ class SiteTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.site = shutil.copytree(ROOT / "site", self.root / "site")
-        shutil.copytree(ROOT / "data", self.root / "data")
+        for name in ("data", "docs", "scripts", "tests", ".github"):
+            shutil.copytree(ROOT / name, self.root / name)
+        for name in ("README.md", "LICENSE"):
+            shutil.copyfile(ROOT / name, self.root / name)

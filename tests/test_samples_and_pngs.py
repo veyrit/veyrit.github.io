@@ -195,10 +195,12 @@ class SampleTests(SiteTest):
     def test_board_preview(self):
         from html_gate import verify_html
         from verify_site import check_outputs
+        # Isolate the board-specific check from the general intrinsic-size check.
+        pages = verify_html(self.site)
         path = self.site / "case-studies/executive-reporting-engine/index.html"
         path.write_text(path.read_text().replace('width="1650"', 'width="1649"'))
         with self.assertRaisesRegex(ValueError, "board preview"):
-            check_outputs(self.root, self.projects, verify_html(self.site))
+            check_outputs(self.root, self.projects, pages)
 
     def test_missing_utility_table(self):
         from html_gate import verify_html

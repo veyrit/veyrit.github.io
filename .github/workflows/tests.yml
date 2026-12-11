@@ -21,5 +21,4 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.13"
-      - run: python -I -B scripts/verify_site.py
-      - run: python -I -B scripts/verify_mutations.py
+      - run: python -I -B scripts/verify_candidate.py

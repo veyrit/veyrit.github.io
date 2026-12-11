@@ -13,6 +13,7 @@ from artwork import MARK, POSTERS
 from registry import PINS, load_registry
 from media_gate import media_path, verify_media
 from samples_gate import EVIDENCE, sample_paths, verify_samples
+from svg_gate import svg_size
 from studies import ENGINEERING, EVIDENCE_TEXT, SAMPLE_NOTES, STUDIES
 
 GITHUB = "https://github.com/veyrit/"
@@ -32,7 +33,7 @@ def page(title, body):
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap bar">
-<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="96" height="96" alt="V monogram">veyrit</a>
 <nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="{GITHUB}">GitHub ↗</a></nav>
 </div></header>
 <main id="content" class="wrap">
@@ -220,7 +221,8 @@ alt="Q4 executive scorecard with $229,570 operating income, a 51.94% operating m
 {"".join(links)}"""
 
 
-def case_study(p, web, records, preview):
+def case_study(p, web, records, preview, diagram_size):
+    width, height = diagram_size
     slug = p["slug"]
     s = STUDIES[slug]
     repo = GITHUB + slug
@@ -263,7 +265,7 @@ def case_study(p, web, records, preview):
 </section>
 <section id="architecture">
 <h2>Architecture Diagram</h2>
-<figure><img src="{diagram}" alt="Architecture of {escape(s.name)} from input to verified output">
+<figure><img src="{diagram}" width="{width}" height="{height}" alt="Architecture of {escape(s.name)} from input to verified output">
 <figcaption><a href="{diagram}">Open full diagram</a> · {p["architecture_svg_bytes"]} bytes</figcaption></figure>
 {digest("Diagram SHA-256", p["architecture_svg_sha256"])}
 </section>
@@ -358,10 +360,11 @@ def render(root, projects):
     }
     for p, poster in zip(projects, POSTERS, strict=True):
         slug = p["slug"]
-        result[f"assets/diagrams/{slug}-architecture.svg"] = diagram_bytes(root / "site", p)
+        diagram = diagram_bytes(root / "site", p)
+        result[f"assets/diagrams/{slug}-architecture.svg"] = diagram
         result[f"assets/posters/{slug}-card.svg"] = poster().encode()
         result[f"case-studies/{slug}/index.html"] = case_study(
-            p, recordings[slug], records.get(slug), previews.get(slug)).encode()
+            p, recordings[slug], records[slug], previews[slug], svg_size(diagram)).encode()
     if result.keys() != expected_paths():
         raise ValueError("generator inventory drift")
     return result
