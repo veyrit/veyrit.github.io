@@ -76,6 +76,111 @@
       "filename": "admitted-session-audit.json",
       "bytes": 8252,
       "sha256": "42a1fcf9d05f26f0174afdce098969ad6eb76cb5377ef8c7a57991d8634e76ca"
+    },
+    {
+      "slug": "data-cleaner-scrambler",
+      "release_commit": "411509dac91550d10a2846fe5b1f6d7b47888428",
+      "filename": "scrambled.csv",
+      "bytes": 1730,
+      "sha256": "7530dd279599bec351ca82ccb00480c6da81b5c8a5725d44a895e580216a0d6d"
+    },
+    {
+      "slug": "data-cleaner-scrambler",
+      "release_commit": "411509dac91550d10a2846fe5b1f6d7b47888428",
+      "filename": "workbook.xlsx",
+      "bytes": 21766,
+      "sha256": "9ab1c541b126daebd2bd07a60f13155bdcb3f7be647bde1e396b0286c54cd12f"
+    },
+    {
+      "slug": "data-cleaner-scrambler",
+      "release_commit": "411509dac91550d10a2846fe5b1f6d7b47888428",
+      "filename": "quarantine.csv",
+      "bytes": 648,
+      "sha256": "31c593c82233dbb3ae5a46554cf67edd9477e141266f075cfe3d4a81d4109e5a"
+    },
+    {
+      "slug": "data-cleaner-scrambler",
+      "release_commit": "411509dac91550d10a2846fe5b1f6d7b47888428",
+      "filename": "receipt.json",
+      "bytes": 1799,
+      "sha256": "b0b849c5c93a00eff3c8deffb64a77be6acf4d260d981366b1898a0047556e17"
+    },
+    {
+      "slug": "webhook-sync-bridge",
+      "release_commit": "4c2f12f1cddc71a768885e87d70615df519d8bad",
+      "filename": "ledger-verification.json",
+      "bytes": 1837,
+      "sha256": "d3c6f9828382d93df48f66afe6214b55d047fe20d31d571c17abd35e9df48c25"
+    },
+    {
+      "slug": "webhook-sync-bridge",
+      "release_commit": "4c2f12f1cddc71a768885e87d70615df519d8bad",
+      "filename": "dlq-inspection-replay.json",
+      "bytes": 2466,
+      "sha256": "2303e79ee51619733007d664cc6cbd374e8a52873686c4bd4db471d7ba81d4ca"
+    },
+    {
+      "slug": "executive-reporting-engine",
+      "release_commit": "a2952d0c2e8059f5c3622276bb4b1660064e5ae0",
+      "filename": "executive-pack.pdf",
+      "bytes": 67714,
+      "sha256": "84b4d9b849cf4b5c80324cb55293d1464d506a9c4091dd11090732c2120307fb"
+    },
+    {
+      "slug": "executive-reporting-engine",
+      "release_commit": "a2952d0c2e8059f5c3622276bb4b1660064e5ae0",
+      "filename": "executive-pack.xlsx",
+      "bytes": 84025,
+      "sha256": "3cf9ddf69968105b7979dec38443b47856339b91072253caa834e699f6fc9251"
+    },
+    {
+      "slug": "executive-reporting-engine",
+      "release_commit": "a2952d0c2e8059f5c3622276bb4b1660064e5ae0",
+      "filename": "summary.json",
+      "bytes": 26858,
+      "sha256": "c1c59da97a0392d5aa5e6b093acbf4ac7418427427a43b852b5cadeaf8995916"
+    },
+    {
+      "slug": "executive-reporting-engine",
+      "release_commit": "a2952d0c2e8059f5c3622276bb4b1660064e5ae0",
+      "filename": "receipt.json",
+      "bytes": 801,
+      "sha256": "938773b1eec94ee4e1ec098cd0d3a808f7e5ded0467f3e732566844e21e741cb"
+    },
+    {
+      "slug": "executive-reporting-engine",
+      "release_commit": "a2952d0c2e8059f5c3622276bb4b1660064e5ae0",
+      "filename": "executive-pack-page1.png",
+      "bytes": 186364,
+      "sha256": "4559cbf223021fc867f05744927f9728f6c71155d4c35d023d006c2f3070633e"
+    },
+    {
+      "slug": "data-qa-harness",
+      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "filename": "warehouse-release.contract.json",
+      "bytes": 6235,
+      "sha256": "9738d6ea029b471baecca38f97c01cd36624b166efa489fa379d1ab2d6637536"
+    },
+    {
+      "slug": "data-qa-harness",
+      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "filename": "report.json",
+      "bytes": 6006,
+      "sha256": "dfae4f41cf563c1d24c66a8a6664b5aa78982397d7251d90cc8cbc8bf217b0c3"
+    },
+    {
+      "slug": "data-qa-harness",
+      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "filename": "summary.md",
+      "bytes": 1370,
+      "sha256": "655e78ac4f848b1f83848b724c66fe888b523388fac4a7eca875d402602dd04a"
+    },
+    {
+      "slug": "data-qa-harness",
+      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "filename": "receipt.json",
+      "bytes": 1154,
+      "sha256": "ee191a5efdf30254d7120dd8d73eafca17ab80c4f1344ef56985ca0caa0eddcc"
     }
   ]
 }

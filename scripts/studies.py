@@ -222,6 +222,78 @@ ENGINEERING = {
          "recovery checks the complete prefix and retained checkpoint before discarding a "
          "short unfinished fragment. A malformed complete line or a fork blocks recovery."),
     ),
+    "data-cleaner-scrambler": (
+        ("Decide which rows can leave",
+         "A closed JSON policy sets column types, normalization, key fields and cross-field "
+         "predicates. The reader rejects XML controls and formula prefixes in text (=, +, -, @, "
+         "tab or CR). Decimal predicates use 64-digit precision. An order must balance to the "
+         "cent and ship on or after its order date. If otherwise valid rows share the same "
+         "normalized composite primary key (order_id, line), every colliding row goes to "
+         "quarantine. File order cannot decide which one to keep."),
+        ("Preserve the shipping interval",
+         "The policy separates HMAC-SHA256 uses by purpose. The pseudonym_id rule derives "
+         "repeatable IDs. The date_shift rule uses rejection sampling to choose an offset for "
+         "the customer and applies it to both dates. A two-day shipment still takes two days. "
+         "Comparing shipment dates across customers can give a different ordering."),
+        ("Read and publish bounded files",
+         "The standard-library XLSX reader caps expansion at 200:1 for members over 64 KiB "
+         "and XML depth at 32. It rejects <!DOCTYPE declarations, an enabled date1904 epoch "
+         "and merged cells. On Linux, renameat2(RENAME_NOREPLACE) publishes the directory "
+         "atomically without replacing an existing destination. The closed-directory "
+         "verify-receipt check rejects missing or extra files and verifies the output hashes."),
+    ),
+    "webhook-sync-bridge": (
+        ("One order, two ways in",
+         "Raw-byte HMAC verification happens before JSON parsing. The keyring accepts active "
+         "and retiring keys during rotation. Push webhooks and signed polling share entity "
+         "watermarks, so a late version cannot displace a newer one. For each page of a "
+         "multi-page poll, one SQLite transaction commits events, audit entries and the cursor. "
+         "An interrupted poll can resume at the last committed page."),
+        ("Which worker can settle a delivery?",
+         "Every lease gets a fresh random fencing token. Settlement checks the owner, attempt "
+         "and token against the current lease. A stale worker cannot settle a replacement "
+         "worker’s attempt. The delivery audit sequence increases monotonically. A retry "
+         "after a lost response keeps the original Idempotency-Key."),
+        ("Inspect and replay a rejection",
+         "A permanent target rejection puts the event in the dead-letter queue (DLQ). An "
+         "operator can inspect the response and delivery history, correct the target and "
+         "request replay. Separate hash-chained admission and delivery ledgers retain the "
+         "decisions and state transitions. The verify-ledger result includes both chain heads."),
+    ),
+    "executive-reporting-engine": (
+        ("Follow a dollar through the P&L",
+         "The engine groups integer cents by account, segment and region, then reconciles "
+         "each view to the same headline. For Q4, subtracting $4,745.00 of contra revenue "
+         "from $446,750.00 of gross revenue leaves $442,005.00 net. Subtracting cost of goods "
+         "sold and operating expense leaves $229,570.00 of operating income."),
+        ("Read the sign in context",
+         "Variance is actual minus budget. More revenue helps the result, while the extra "
+         "$1,650.00 of cost of goods sold hurts it. For the pilot launch, $2,345.00 of "
+         "spending against a zero budget has a dollar variance and an N/A percentage."),
+        ("Check the reports before release",
+         "The writer reads back the four-sheet XLSX workbook and eight-page PDF against "
+         "summary.json before atomic publication. The receipt binds all three files by size "
+         "and SHA-256. After a transfer, verify-pack checks the four-file directory in two "
+         "passes. Keep the inputs stable while it runs."),
+    ),
+    "data-qa-harness": (
+        ("Find the broken order",
+         "Primary keys identify rows across the four feeds. Composite foreign keys match "
+         "warehouse and order together. The contract can bound child counts per parent and "
+         "compare joined fields. For the order balance, grouped sums use exact scaled "
+         "integers (0 floats). One order declares 29.00 while its lines add up to 28.00."),
+        ("Compare distributions on fixed boundaries",
+         "snapshot-baseline profiles the golden feed. For the numeric histogram it takes "
+         "distinct p10..p90 cutpoints, then sets each next bucket’s start one scaled unit higher. "
+         "Using bisect_right on those starts keeps values <= cutpoint in the lower bucket. "
+         "The additional p95 describes the upper tail. The candidate uses the same boundaries."),
+        ("Decide whether the batch can move",
+         "check-regression measures categorical and numeric total variation distance (TVD), "
+         "null spikes, median shifts and missing keys in integer basis points. One basis point "
+         "is 0.01 percentage point. A failed rule blocks this batch. The runner atomically "
+         "publishes the FAIL bundle before returning exit code 1, leaving the evidence available "
+         "for a separate two-pass integrity check."),
+    ),
 }
 
 SAMPLE_NOTES = {
@@ -262,6 +334,40 @@ SAMPLE_NOTES = {
         "its earlier decisions. The export binds the event chain, while the replay report "
         "records the reply digest separately.",
     ),
+    "data-cleaner-scrambler": (
+        "The first accepted order keeps its two-day shipping interval. Source row 13 fails "
+        "the subtotal plus fee check. Open Quarantine in the workbook or the five-column CSV "
+        "to see each reason and row HMAC. Only clean mode includes the raw JSON array, "
+        "which begins with the character “[”.",
+        "The sample uses a reproducible synthetic key. The local build runs verify-receipt "
+        "with that key before discarding it. The public files let you compare hashes and cells. "
+        "This 20-row example is separate from the 5,000-row stress oracle and the 50,000-row benchmark.",
+    ),
+    "webhook-sync-bridge": (
+        "Trace order:poison from the HTTP 422 rejection to the operator’s replay. A different "
+        "event, order:crash, reached the receiver before the worker stopped. The replacement "
+        "reused the same key after the lease expired. The demo receiver recognized the retry.",
+        "The downloadable receipts capture the released demo’s results. The sample builder "
+        "supplies repeatable lease nonces so the delivery chain can be reproduced. In v1.0.1 "
+        "the SVG clearance check uses zero floats and requires at least 8 px. The 5,000-event "
+        "measurements below come from the earlier release.",
+    ),
+    "executive-reporting-engine": (
+        "The board pack covers nine Q3 entries, eleven Q4 entries and ten budget targets. "
+        "Operating income beat budget by $3,870.00. The 46 material alerts span reporting "
+        "levels, so a single variance can appear in several views.",
+        "Compare the seven headline lines with Executive Summary in the workbook and the "
+        "first page of the PDF. The PNG below is a 150 dpi rendering of page 1. Keep it "
+        "outside the four-file pack when running verify-pack.",
+    ),
+    "data-qa-harness": (
+        "Each table drops from 12 rows to 11. Missing order keys reach 833 basis points. "
+        "More customers lack postal codes and the payment mix shifts. The order total median "
+        "moves from 18.00 to 32.00. The table shows the measurements for the failed rules.",
+        "The report, Markdown summary and receipt form the three-file regression bundle. "
+        "The fourth download is its contract. The release demo ran verify-bundle with the "
+        "golden baseline and returned 0. All six failed rules remain in the report.",
+    ),
 }
 
 EVIDENCE_TEXT = {
@@ -272,5 +378,21 @@ EVIDENCE_TEXT = {
     "zero-trust-mcp": (
         "Schema drift denies the call with zero rows or private fields disclosed. A separate interrupted log has a 19-byte tail.",
         "The admitted summary covers twelve orders totaling 17,750 cents. Recovery and replay advance the checkpoint from 9 to 14.",
+    ),
+    "data-cleaner-scrambler": (
+        "Twelve customer rows and twenty orders include an invalid date, a formula prefix and a row of the wrong width.",
+        "Nine customers and sixteen orders pass. Three customers and four orders enter quarantine with row HMACs.",
+    ),
+    "webhook-sync-bridge": (
+        "Billing and order webhooks overlap a signed poll. Delivery encounters HTTP 503, HTTP 422 and a worker crash.",
+        "Four deliveries and one superseded event account for all five inbox events after lease recovery and DLQ replay.",
+    ),
+    "executive-reporting-engine": (
+        "Nine Q3 entries, eleven Q4 entries and ten targets include a pilot launch with a zero budget.",
+        "The Q4 report shows $442,005 net revenue and $229,570 operating income, $3,870 above budget.",
+    ),
+    "data-qa-harness": (
+        "Each of four warehouse tables falls from twelve rows to eleven as postal codes go missing and payments shift.",
+        "The candidate fails six rules with zero warnings, including an order imbalance and five drift findings.",
     ),
 }

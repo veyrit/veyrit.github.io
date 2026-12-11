@@ -20,6 +20,10 @@ REGISTRY = "test_registry.RegistryTests."
 MEDIA = "test_media_gate.MediaTests."
 SAMPLES = "test_samples_and_pngs.SampleTests."
 PLAYER = "test_video_and_tables.PlayerTests."
+CLEANER = "test_cleaner_sample.CleanerTests."
+BRIDGE = "test_bridge_sample.BridgeTests."
+REPORT = "test_report_sample.ReportTests."
+QA = "test_qa_sample.QaTests."
 MUTATIONS = (
     ("html_gate", "if target not in files:", "if False:", HTML + "test_missing_link"),
     ("html_gate", "if fragment and fragment not in ids.get(target, set()):",
@@ -65,6 +69,38 @@ MUTATIONS = (
      PLAYER + "test_wrong_source"),
     ("html_gate", "if self.cells != self.columns:", "if False:", PLAYER + "test_ragged_row"),
     ("html_gate", "if not self.scrolling_table():", "if False:", PLAYER + "test_table_wrapper"),
+    ("samples_gate", "if zlib.crc32(content[pos + 4:end]) != struct.unpack_from(\">I\", content, end)[0]:",
+     "if False:", SAMPLES + "test_utility_png_crcs"),
+    ("samples_gate", 'if canonical(receipt["outputs"]) != canonical(outputs):',
+     "if False:", CLEANER + "test_receipt"),
+    ("samples_gate", 'if not re.fullmatch("[0-9a-f]{64}", row[4]):',
+     "if False:", CLEANER + "test_quarantine_hmac"),
+    ("samples_gate", "if [row[:4] for row in quarantine[1:]] != diagnostics:",
+     "if False:", CLEANER + "test_quarantine_diagnostics"),
+    ("samples_gate", "if sheets[title] != cells:", "if False:", CLEANER + "test_workbook_matches_csv"),
+    ("bridge_sample", "if not (inbox == delivered + superseded == sum(states.values()) == 5 and delivered == 4):",
+     "if False:", BRIDGE + "test_conservation"),
+    ("bridge_sample", 'ledger["recovered_leases"] != 1', "False", BRIDGE + "test_crash"),
+    ("bridge_sample", 'if ledger["dlq_receipt_sha256"] != dlq_digest:', "if False:", BRIDGE + "test_dlq_binding"),
+    ("bridge_sample", 'replay["event_seq"] != inspected["event_seq"]', "False", BRIDGE + "test_replay"),
+    ("report_sample", 'if counts != [b"8"]:', "if False:", REPORT + "test_pdf_count"),
+    ("report_sample", 'if receipt["artifacts"] != actual:', "if False:", REPORT + "test_receipt"),
+    ("report_sample", 'if sheet.get(f"{col}{row}") != expected:', "if False:", REPORT + "test_xlsx_headline"),
+    ("report_sample", "verify_png(png, 1650, 1275, sha256(png).hexdigest())", "pass", REPORT + "test_preview_crc"),
+    ("qa_sample", 'or receipt["contract_raw_sha256"] != sha256(source).hexdigest()',
+     "or False", QA + "test_contract_binding"),
+    ("qa_sample", 'if receipt["report_sha256"] != sha256(blobs["report.json"]).hexdigest():',
+     "if False:", QA + "test_report_digest"),
+    ("qa_sample", 'if receipt["summary_md_sha256"] != sha256(blobs["summary.md"]).hexdigest():',
+     "if False:", QA + "test_summary_digest"),
+    ("qa_sample", 'if report["verdict"] != "FAIL" or receipt["exit_code"] != 1:',
+     "if False:", QA + "test_quality_verdict"),
+    ("qa_sample", 'if any(lines.count(f"| {k} | {v} |") != 1 for k, v in (fields | counts).items()):',
+     "if False:", QA + "test_markdown_counts"),
+    ("qa_sample", 'if lines.count("| " + " | ".join(map(str, drift_row)) + " |") != 1:',
+     "if False:", QA + "test_markdown_detail"),
+    ("verify_site", 'if slug == "executive-reporting-engine":', "if False:", SAMPLES + "test_board_preview"),
+    ("html_gate", "if page.slug and page.tables != 1:", "if False:", SAMPLES + "test_missing_utility_table"),
 )
 
 

@@ -22,10 +22,10 @@ class SampleTests(SiteTest):
 
     def test_complete_set(self):
         files, records, previews = verify_samples(self.root, self.projects)
-        self.assertEqual(len(files), 15)
-        self.assertEqual(set(records), {p["slug"] for p in self.projects[:4]})
+        self.assertEqual(len(files), 38)
+        self.assertEqual(set(records), {p["slug"] for p in self.projects})
         self.assertEqual(set(previews), set(records))
-        for project, count in zip(self.projects[:4], (4, 3, 2, 2), strict=True):
+        for project, count in zip(self.projects, (4, 3, 2, 2, 4, 2, 5, 4), strict=True):
             slug = project["slug"]
             self.assertEqual(len(records[slug]), count)
             for item in records[slug]:
@@ -99,7 +99,7 @@ class SampleTests(SiteTest):
                 parse_json(bad)
 
     def test_pngs(self):
-        for p, (w, h) in zip(self.projects[2:4], ((1000, 750), (1200, 900)), strict=True):
+        for p, (w, h) in zip(self.projects[2:], ((1000, 750), (1200, 900)) + ((1000, 750),) * 4, strict=True):
             for name in ("before", "after"):
                 content = (self.evidence / p["slug"] / f"{name}.png").read_bytes()
                 verify_png(content, w, h, p[name + "_png_sha256"])
@@ -166,3 +166,44 @@ class SampleTests(SiteTest):
         path.write_text(html.replace(url, url.replace("denied-drift", "admitted-session")))
         with self.assertRaisesRegex(ValueError, "denied-drift"):
             check_outputs(self.root, self.projects, verify_html(self.site))
+
+    def test_utility_png_crcs(self):
+        for p in self.projects[4:]:
+            for name in ("before", "after"):
+                path = self.evidence / p["slug"] / f"{name}.png"
+                data = bytearray(path.read_bytes())
+                data[len(data) // 2] ^= 1
+                with self.subTest(path=path), self.assertRaisesRegex(ValueError, "CRC"):
+                    verify_png(data, 1000, 750, sha256(data).hexdigest())
+
+    def test_utility_png_length(self):
+        path = self.evidence / "data-qa-harness/after.png"
+        path.write_bytes(path.read_bytes()[:-12])
+        with self.assertRaisesRegex(ValueError, "wrong PNG size"):
+            verify_samples(self.root, self.projects)
+
+    def test_utility_png_identity(self):
+        for project in self.projects[4:]:
+            paths = self.evidence / project["slug"]
+            before = paths / "before.png"
+            original = before.read_bytes()
+            before.write_bytes((paths / "after.png").read_bytes())
+            with self.subTest(slug=project["slug"]), self.assertRaisesRegex(ValueError, "PNG digest"):
+                verify_samples(self.root, self.projects)
+            before.write_bytes(original)
+
+    def test_board_preview(self):
+        from html_gate import verify_html
+        from verify_site import check_outputs
+        path = self.site / "case-studies/executive-reporting-engine/index.html"
+        path.write_text(path.read_text().replace('width="1650"', 'width="1649"'))
+        with self.assertRaisesRegex(ValueError, "board preview"):
+            check_outputs(self.root, self.projects, verify_html(self.site))
+
+    def test_missing_utility_table(self):
+        from html_gate import verify_html
+        path = self.site / "case-studies/data-qa-harness/index.html"
+        html = path.read_text()
+        path.write_text(html[:html.index("<table>")] + html.split("</table>", 1)[1])
+        with self.assertRaisesRegex(ValueError, "preview table"):
+            verify_html(self.site)

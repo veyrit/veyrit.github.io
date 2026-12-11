@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+# The published U5 demo receipt contains this purpose-separated HMAC fingerprint.
+# Match just its exact line and path. Other fingerprints still trigger the default rule.
+[[rules]]
+id = "generic-api-key"
+  [[rules.allowlists]]
+  description = "Synthetic orders receipt fingerprint from the pinned release"
+  condition = "AND"
+  paths = ['''^site/assets/samples/data-cleaner-scrambler/receipt\.json$''']
+  regexTarget = "line"
+  regexes = ['''(?m)^  "key_fingerprint": "b714e23152925a9ff4b7ac88f91380b4edd9672c59acf09392a8e5e98f295f65",$''']

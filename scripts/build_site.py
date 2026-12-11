@@ -203,10 +203,19 @@ def downloads(slug, records, preview):
 {digest("SHA-256", file["sha256"])}
 </div>""")
     introduction, details = SAMPLE_NOTES[slug]
+    figure = ""
+    if slug == "executive-reporting-engine":
+        pack = f"/assets/samples/{slug}/executive-pack"
+        figure = f"""
+<figure>
+<a href="{pack}.pdf"><img src="{pack}-page1.png" width="1650" height="1275" loading="lazy"
+alt="Q4 executive scorecard with $229,570 operating income, a 51.94% operating margin and 46 material budget alerts."></a>
+<figcaption>Page 1 of 8 · <a href="{pack}.pdf">Open the board report (PDF)</a></figcaption>
+</figure>"""
     return f"""<h3 id="samples">Inspect the synthetic sample</h3>
 {preview_table(preview)}
 <p>{escape(introduction)}</p>
-<p>{escape(details)}</p>
+<p>{escape(details)}</p>{figure}
 <h3>Download the sample files</h3>
 {"".join(links)}"""
 

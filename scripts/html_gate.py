@@ -20,7 +20,6 @@ SNAPSHOT = "https://veyrit.github.io/ops-pipeline-dashboard/"
 
 
 CASES = {f"case-studies/{slug}/index.html": slug for slug in PINS}
-FLAGSHIPS = set(list(PINS)[:4])
 TABLE_CHILDREN = {"table": {"caption", "thead", "tbody"}, "thead": {"tr"},
                   "tbody": {"tr"}, "tr": {"th", "td"}}
 TABLE_PARTS = set.union(*TABLE_CHILDREN.values()) | {"tfoot", "colgroup", "col"}
@@ -316,8 +315,8 @@ def verify_html(site: Path) -> dict[str, str]:
             texts[path] = page.parse((site / path).read_text(encoding="utf-8"))
             if page.slug and "video" not in page.seen:
                 raise ValueError(f"{path} missing walkthrough")
-            if page.slug in FLAGSHIPS and not page.tables:
-                raise ValueError(f"{path} missing preview table")
+            if page.slug and page.tables != 1:
+                raise ValueError(f"{path} expected one preview table")
             ids[path] = page.ids
             links.extend((path, value, anchor) for value, anchor in page.links)
         if path.endswith(".css"):

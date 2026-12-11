@@ -24,8 +24,13 @@
 <p class="lead">SQLite queues signed events for retry. After a post-POST worker crash, preventing a duplicate target side effect requires the target receiver to persist and honor Idempotency-Key atomically with the effect.</p>
 <p>A signed webhook and a polling job can report the same change. The bridge checks signatures before parsing, records events in SQLite and retries delivery in causal order. A worker can lose its connection after the receiver has applied a change.</p>
 
-<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a></div>
-
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
+<h3>One order, two ways in</h3>
+<p>Raw-byte HMAC verification happens before JSON parsing. The keyring accepts active and retiring keys during rotation. Push webhooks and signed polling share entity watermarks, so a late version cannot displace a newer one. For each page of a multi-page poll, one SQLite transaction commits events, audit entries and the cursor. An interrupted poll can resume at the last committed page.</p>
+<h3>Which worker can settle a delivery?</h3>
+<p>Every lease gets a fresh random fencing token. Settlement checks the owner, attempt and token against the current lease. A stale worker cannot settle a replacement worker’s attempt. The delivery audit sequence increases monotonically. A retry after a lost response keeps the original Idempotency-Key.</p>
+<h3>Inspect and replay a rejection</h3>
+<p>A permanent target rejection puts the event in the dead-letter queue (DLQ). An operator can inspect the response and delivery history, correct the target and request replay. Separate hash-chained admission and delivery ledgers retain the decisions and state transitions. The verify-ledger result includes both chain heads.</p>
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
@@ -56,8 +61,32 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
-
-
+<h3 id="samples">Inspect the synthetic sample</h3>
+<div class="table-scroll" tabindex="0">
+<table><caption>Push, poll and recovery · Synthetic run</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Evidence</th><th scope="col">Result</th></tr></thead>
+<tbody><tr><th scope="row">Push</th><td>5 webhooks</td><td>1 duplicate ignored</td></tr><tr><th scope="row">Poll</th><td>3 events on 2 pages</td><td>Cursor page:2</td></tr><tr><th scope="row">Crash recovery</th><td>1 expired lease</td><td>2 POSTs with the same Idempotency-Key</td></tr><tr><th scope="row">Inspection</th><td>order:poison</td><td>422 PERMANENT_TARGET_REJECTION</td></tr><tr><th scope="row">DLQ replay</th><td>1 replay by demo-operator</td><td>dead_lettered → pending</td></tr><tr><th scope="row">Inbox</th><td>5 events</td><td>4 delivered + 1 superseded</td></tr><tr><th scope="row">Target</th><td>7 attempts for 4 effects</td><td>0 double writes · 0 causal regressions</td></tr></tbody></table></div>
+<p>Trace order:poison from the HTTP 422 rejection to the operator’s replay. A different event, order:crash, reached the receiver before the worker stopped. The replacement reused the same key after the lease expired. The demo receiver recognized the retry.</p>
+<p>The downloadable receipts capture the released demo’s results. The sample builder supplies repeatable lease nonces so the delivery chain can be reproduced. In v1.0.1 the SVG clearance check uses zero floats and requires at least 8 px. The 5,000-event measurements below come from the earlier release.</p>
+<h3>Download the sample files</h3>
+<div class="artifact">
+<a href="/assets/samples/webhook-sync-bridge/ledger-verification.json" download>ledger-verification.json</a> <span class="file">· 1837 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">d3c6f9828382d93df48f66afe6214b55d047fe20d31d571c17abd35e9df48c25</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/webhook-sync-bridge/dlq-inspection-replay.json" download>dlq-inspection-replay.json</a> <span class="file">· 2466 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">2303e79ee51619733007d664cc6cbd374e8a52873686c4bd4db471d7ba81d4ca</code></div>
+</div>
+<h3>Before and after</h3>
+<div class="evidence"><figure>
+<a href="/assets/evidence/webhook-sync-bridge/before.png"><img src="/assets/evidence/webhook-sync-bridge/before.png" width="1000" height="750" loading="lazy" alt="Billing and order webhooks overlap a signed poll. Delivery encounters HTTP 503, HTTP 422 and a worker crash."></a>
+<figcaption><a href="/assets/evidence/webhook-sync-bridge/before.png">Before · Full image</a></figcaption>
+<div class="digest"><span>Before PNG SHA-256</span><code tabindex="0">b690f40451e31adf445ad7368b38dc58e539c3831f7438dfa09fc9d0cca8ecce</code></div>
+</figure>
+<figure>
+<a href="/assets/evidence/webhook-sync-bridge/after.png"><img src="/assets/evidence/webhook-sync-bridge/after.png" width="1000" height="750" loading="lazy" alt="Four deliveries and one superseded event account for all five inbox events after lease recovery and DLQ replay."></a>
+<figcaption><a href="/assets/evidence/webhook-sync-bridge/after.png">After · Full image</a></figcaption>
+<div class="digest"><span>After PNG SHA-256</span><code tabindex="0">30301a3c0258c83d5d5c855f596b769c39917df09fe47221b9be18f21a232c3a</code></div>
+</figure></div>
 <h3>Operational limits</h3>
 <p>Delivery attempts are at least once. A fencing token protects local settlement. Only the target can recognize an already applied request after a lost response. The local store requires SQLite 3.37.0 or newer.</p>
 <h3>Benchmark evidence</h3>

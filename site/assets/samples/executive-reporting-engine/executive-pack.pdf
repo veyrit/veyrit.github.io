@@ -1,0 +1,1683 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 8 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 8552 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 516 792 96 re f
+1 1 1 rg
+BT /F2 11 Tf 1 0 0 1 24 591 Tm (Executive Scorecard) Tj ET
+BT /F2 15 Tf 1 0 0 1 24 568 Tm (Title: Quarterly operating review) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 552 Tm (Report ID: q4-board) Tj ET
+BT /F3 8 Tf 1 0 0 1 405 552 Tm (Currency: USD) Tj ET
+BT /F3 8 Tf 1 0 0 1 557 552 Tm (Mode: quarterly) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 538 Tm (Current period: 2026-Q4) Tj ET
+BT /F3 8 Tf 1 0 0 1 245 538 Tm (Prior period: 2026-Q3) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 524 Tm (Policy SHA-256: 38cc2b905761747b3e7337163ed7c6a4993740a176e2a397108bdbddefc218d0) Tj ET
+BT /F3 8 Tf 1 0 0 1 557 524 Tm (Format version: 1) Tj ET
+0.941 0.957 0.969 rg
+20 463 182 46 re f
+0.780 0.827 0.863 rg
+20 463 2 46 re f
+0.098 0.153 0.204 rg
+BT /F2 8 Tf 1 0 0 1 28 497 Tm (Net Revenue) Tj ET
+BT /F3 12 Tf 1 0 0 1 28 481 Tm (442005.00) Tj ET
+0.941 0.957 0.969 rg
+210 463 182 46 re f
+0.780 0.827 0.863 rg
+210 463 2 46 re f
+0.098 0.153 0.204 rg
+BT /F2 8 Tf 1 0 0 1 218 497 Tm (Gross Profit / Gross Margin) Tj ET
+BT /F3 12 Tf 1 0 0 1 218 481 Tm (331255.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 218 469 Tm (74.94%) Tj ET
+0.941 0.957 0.969 rg
+400 463 182 46 re f
+0.780 0.827 0.863 rg
+400 463 2 46 re f
+0.098 0.153 0.204 rg
+BT /F2 8 Tf 1 0 0 1 408 497 Tm (Operating Income / Operating Margin) Tj ET
+BT /F3 12 Tf 1 0 0 1 408 481 Tm (229570.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 408 469 Tm (51.94%) Tj ET
+0.941 0.957 0.969 rg
+590 463 182 46 re f
+0.780 0.827 0.863 rg
+590 463 2 46 re f
+0.098 0.153 0.204 rg
+BT /F2 8 Tf 1 0 0 1 598 497 Tm (Material Budget Alerts) Tj ET
+BT /F3 12 Tf 1 0 0 1 598 481 Tm (46) Tj ET
+BT /F2 13 Tf 1 0 0 1 24 444 Tm (Headline P&L) Tj ET
+0.086 0.165 0.251 rg
+20 424 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 428 Tm (P&L line) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 428 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 428 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 428 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 428 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 428 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 428 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 428 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 428 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 428 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 428 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 428 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 415 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 415 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 415 Tm (446750.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 415 Tm (399500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 415 Tm (47250.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 415 Tm (11.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 415 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 415 Tm (438600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 415 Tm (8150.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 415 Tm (1.86%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 415 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 415 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 398 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 402 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 402 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 402 Tm (4745.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 402 Tm (4350.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 402 Tm (395.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 402 Tm (9.08%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 402 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 402 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 402 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 402 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 402 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 402 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 389 Tm (net_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 389 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 389 Tm (442005.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 389 Tm (395150.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 389 Tm (46855.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 389 Tm (11.86%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 389 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 389 Tm (434400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 389 Tm (7605.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 389 Tm (1.75%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 389 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 389 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 372 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 376 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 376 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 376 Tm (110750.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 376 Tm (99900.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 376 Tm (10850.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 376 Tm (10.86%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 376 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 376 Tm (109100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 376 Tm (1650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 376 Tm (1.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 376 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 376 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 363 Tm (gross_profit) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 363 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 363 Tm (331255.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 363 Tm (295250.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 363 Tm (36005.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 363 Tm (12.19%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 363 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 363 Tm (325300.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 363 Tm (5955.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 363 Tm (1.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 363 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 363 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 346 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 350 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 350 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 350 Tm (101685.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 350 Tm (94250.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 350 Tm (7435.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 350 Tm (7.89%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 350 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 350 Tm (99600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 350 Tm (2085.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 350 Tm (2.09%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 350 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 350 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 337 Tm (operating_income) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 337 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 337 Tm (229570.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 337 Tm (201000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 337 Tm (28570.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 337 Tm (14.21%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 337 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 337 Tm (225700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 337 Tm (3870.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 337 Tm (1.71%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 337 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 337 Tm (YES) Tj ET
+BT /F2 11 Tf 1 0 0 1 24 316 Tm (Headline Margins) Tj ET
+0.086 0.165 0.251 rg
+20 296 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 300 Tm (Metric) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 300 Tm (Current actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 300 Tm (Prior actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 300 Tm (Current budget) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 287 Tm (gross_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 287 Tm (74.94%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 287 Tm (74.72%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 287 Tm (74.88%) Tj ET
+0.941 0.957 0.969 rg
+20 270 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 274 Tm (operating_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 274 Tm (51.94%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 274 Tm (50.87%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 274 Tm (51.96%) Tj ET
+BT /F2 13 Tf 1 0 0 1 24 180 Tm (Budget variance by P&L line) Tj ET
+0.780 0.827 0.863 rg
+430 52 1 116 re f
+0.078 0.443 0.341 rg
+430 157 170 7 re f
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 157 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 648 157 Tm (8150.00) Tj ET
+0.702 0.322 0.047 rg
+430 140 11 7 re f
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 140 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 648 140 Tm (545.00) Tj ET
+0.078 0.443 0.341 rg
+430 123 158 7 re f
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 123 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 648 123 Tm (7605.00) Tj ET
+0.702 0.322 0.047 rg
+430 106 34 7 re f
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 106 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 648 106 Tm (1650.00) Tj ET
+0.078 0.443 0.341 rg
+430 89 124 7 re f
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 89 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 648 89 Tm (5955.00) Tj ET
+0.702 0.322 0.047 rg
+430 72 43 7 re f
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 72 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 648 72 Tm (2085.00) Tj ET
+0.078 0.443 0.341 rg
+430 55 80 7 re f
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 55 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 648 55 Tm (3870.00) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 1 of 8) Tj ET
+Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 11467 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 562 792 50 re f
+1 1 1 rg
+BT /F2 19 Tf 1 0 0 1 24 579 Tm (Segment Variance) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 10 Tf 1 0 0 1 24 535 Tm (Segment: enterprise) Tj ET
+0.086 0.165 0.251 rg
+20 512 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 516 Tm (P&L line) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 516 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 516 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 516 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 516 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 516 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 516 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 516 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 516 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 516 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 503 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 503 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 503 Tm (321000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 503 Tm (285000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 503 Tm (36000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 503 Tm (12.63%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 503 Tm (311000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 503 Tm (10000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 503 Tm (3.22%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 503 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 486 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 490 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 490 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 490 Tm (4745.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 490 Tm (4350.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 490 Tm (395.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 490 Tm (9.08%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 490 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 490 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 490 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 490 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 490 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 490 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 477 Tm (net_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 477 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 477 Tm (316255.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 477 Tm (280650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 477 Tm (35605.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 477 Tm (12.69%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 477 Tm (306800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 477 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 477 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 477 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 460 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 464 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 464 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 464 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 464 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 464 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 464 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 464 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 451 Tm (gross_profit) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 451 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 451 Tm (316255.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 451 Tm (280650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 451 Tm (35605.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 451 Tm (12.69%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 451 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 451 Tm (306800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 451 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 451 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 451 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 451 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 434 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 438 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 438 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 438 Tm (82700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 438 Tm (78500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 438 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 438 Tm (5.35%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 438 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 438 Tm (83000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 438 Tm (-300.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 438 Tm (-0.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 438 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 438 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 425 Tm (operating_income) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 425 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 425 Tm (233555.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 425 Tm (202150.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 425 Tm (31405.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 425 Tm (15.54%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 425 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 425 Tm (223800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 425 Tm (9755.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 425 Tm (4.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 425 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 425 Tm (YES) Tj ET
+BT /F2 11 Tf 1 0 0 1 24 404 Tm (Margins) Tj ET
+0.086 0.165 0.251 rg
+20 384 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 388 Tm (Metric) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 388 Tm (Current actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 388 Tm (Prior actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 388 Tm (Current budget) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 375 Tm (gross_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 375 Tm (100.00%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 375 Tm (100.00%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 375 Tm (100.00%) Tj ET
+0.941 0.957 0.969 rg
+20 358 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 362 Tm (operating_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 362 Tm (73.85%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 362 Tm (72.03%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 362 Tm (72.95%) Tj ET
+BT /F3 10 Tf 1 0 0 1 24 285 Tm (Segment: growth) Tj ET
+0.086 0.165 0.251 rg
+20 262 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 266 Tm (P&L line) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 266 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 266 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 266 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 266 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 266 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 266 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 266 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 266 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 266 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 266 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 266 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 253 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 253 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 253 Tm (82550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 253 Tm (78000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 253 Tm (4550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 253 Tm (5.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 253 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 253 Tm (86600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 253 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 253 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 253 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 253 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 236 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 240 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 240 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 240 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 240 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 240 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 240 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 240 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 227 Tm (net_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 227 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 227 Tm (82550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 227 Tm (78000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 227 Tm (4550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 227 Tm (5.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 227 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 227 Tm (86600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 227 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 227 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 227 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 227 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 210 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 214 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 214 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 214 Tm (62450.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 214 Tm (57800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 214 Tm (4650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 214 Tm (8.04%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 214 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 214 Tm (65400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 214 Tm (-2950.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 214 Tm (-4.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 214 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 214 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 201 Tm (gross_profit) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 201 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 201 Tm (20100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 201 Tm (20200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 201 Tm (-100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 201 Tm (-0.50%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 201 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 201 Tm (21200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 201 Tm (-1100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 201 Tm (-5.19%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 201 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 201 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 184 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 188 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 188 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 188 Tm (14145.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 188 Tm (11550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 188 Tm (2595.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 188 Tm (22.47%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 188 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 188 Tm (11800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 188 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 188 Tm (19.87%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 188 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 188 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 175 Tm (operating_income) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 175 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 175 Tm (5955.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 175 Tm (8650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 175 Tm (-2695.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 175 Tm (-31.16%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 175 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 175 Tm (9400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 175 Tm (-3445.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 175 Tm (-36.65%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 175 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 175 Tm (YES) Tj ET
+BT /F2 11 Tf 1 0 0 1 24 154 Tm (Margins) Tj ET
+0.086 0.165 0.251 rg
+20 134 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 138 Tm (Metric) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 138 Tm (Current actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 138 Tm (Prior actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 138 Tm (Current budget) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 125 Tm (gross_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 125 Tm (24.35%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 125 Tm (25.90%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 125 Tm (24.48%) Tj ET
+0.941 0.957 0.969 rg
+20 108 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 112 Tm (operating_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 112 Tm (7.21%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 112 Tm (11.09%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 112 Tm (10.85%) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 2 of 8) Tj ET
+Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 5833 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 562 792 50 re f
+1 1 1 rg
+BT /F2 19 Tf 1 0 0 1 24 579 Tm (Segment Variance) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 10 Tf 1 0 0 1 24 535 Tm (Segment: partner) Tj ET
+0.086 0.165 0.251 rg
+20 512 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 516 Tm (P&L line) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 516 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 516 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 516 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 516 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 516 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 516 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 516 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 516 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 516 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 503 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 503 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 503 Tm (43200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 503 Tm (36500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 503 Tm (6700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 503 Tm (18.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 503 Tm (41000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 503 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 503 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 503 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 486 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 490 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 490 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 490 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 490 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 490 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 490 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 490 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 477 Tm (net_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 477 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 477 Tm (43200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 477 Tm (36500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 477 Tm (6700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 477 Tm (18.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 477 Tm (41000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 477 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 477 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 477 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 460 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 464 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 464 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 464 Tm (48300.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 464 Tm (42100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 464 Tm (6200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 464 Tm (14.73%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 464 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 464 Tm (43700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 464 Tm (4600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 464 Tm (10.53%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 464 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 464 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 451 Tm (gross_profit) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 451 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 451 Tm (-5100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 451 Tm (-5600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 451 Tm (500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 451 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 451 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 451 Tm (-2700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 451 Tm (-2400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 451 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 451 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 451 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 434 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 438 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 438 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 438 Tm (4840.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 438 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 438 Tm (640.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 438 Tm (15.24%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 438 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 438 Tm (4800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 438 Tm (40.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 438 Tm (0.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 438 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 438 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 425 Tm (operating_income) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 425 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 425 Tm (-9940.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 425 Tm (-9800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 425 Tm (-140.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 425 Tm (N/A) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 425 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 425 Tm (-7500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 425 Tm (-2440.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 425 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 425 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 425 Tm (YES) Tj ET
+BT /F2 11 Tf 1 0 0 1 24 404 Tm (Margins) Tj ET
+0.086 0.165 0.251 rg
+20 384 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 388 Tm (Metric) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 388 Tm (Current actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 388 Tm (Prior actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 388 Tm (Current budget) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 375 Tm (gross_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 375 Tm (-11.81%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 375 Tm (-15.34%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 375 Tm (-6.59%) Tj ET
+0.941 0.957 0.969 rg
+20 358 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 362 Tm (operating_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 362 Tm (-23.01%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 362 Tm (-26.85%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 362 Tm (-18.29%) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 3 of 8) Tj ET
+Q
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 11460 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 562 792 50 re f
+1 1 1 rg
+BT /F2 19 Tf 1 0 0 1 24 579 Tm (Region Variance) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 10 Tf 1 0 0 1 24 535 Tm (Region: americas) Tj ET
+0.086 0.165 0.251 rg
+20 512 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 516 Tm (P&L line) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 516 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 516 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 516 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 516 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 516 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 516 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 516 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 516 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 516 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 503 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 503 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 503 Tm (321000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 503 Tm (285000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 503 Tm (36000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 503 Tm (12.63%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 503 Tm (311000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 503 Tm (10000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 503 Tm (3.22%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 503 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 486 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 490 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 490 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 490 Tm (4745.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 490 Tm (4350.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 490 Tm (395.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 490 Tm (9.08%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 490 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 490 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 490 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 490 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 490 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 490 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 477 Tm (net_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 477 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 477 Tm (316255.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 477 Tm (280650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 477 Tm (35605.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 477 Tm (12.69%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 477 Tm (306800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 477 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 477 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 477 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 460 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 464 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 464 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 464 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 464 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 464 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 464 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 464 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 464 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 451 Tm (gross_profit) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 451 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 451 Tm (316255.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 451 Tm (280650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 451 Tm (35605.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 451 Tm (12.69%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 451 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 451 Tm (306800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 451 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 451 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 451 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 451 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 434 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 438 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 438 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 438 Tm (82700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 438 Tm (78500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 438 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 438 Tm (5.35%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 438 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 438 Tm (83000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 438 Tm (-300.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 438 Tm (-0.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 438 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 438 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 425 Tm (operating_income) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 425 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 425 Tm (233555.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 425 Tm (202150.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 425 Tm (31405.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 425 Tm (15.54%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 425 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 425 Tm (223800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 425 Tm (9755.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 425 Tm (4.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 425 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 425 Tm (YES) Tj ET
+BT /F2 11 Tf 1 0 0 1 24 404 Tm (Margins) Tj ET
+0.086 0.165 0.251 rg
+20 384 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 388 Tm (Metric) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 388 Tm (Current actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 388 Tm (Prior actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 388 Tm (Current budget) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 375 Tm (gross_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 375 Tm (100.00%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 375 Tm (100.00%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 375 Tm (100.00%) Tj ET
+0.941 0.957 0.969 rg
+20 358 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 362 Tm (operating_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 362 Tm (73.85%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 362 Tm (72.03%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 362 Tm (72.95%) Tj ET
+BT /F3 10 Tf 1 0 0 1 24 285 Tm (Region: emea) Tj ET
+0.086 0.165 0.251 rg
+20 262 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 266 Tm (P&L line) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 266 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 266 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 266 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 266 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 266 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 266 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 266 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 266 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 266 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 266 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 266 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 253 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 253 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 253 Tm (82550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 253 Tm (78000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 253 Tm (4550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 253 Tm (5.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 253 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 253 Tm (86600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 253 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 253 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 253 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 253 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 236 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 240 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 240 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 240 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 240 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 240 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 240 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 240 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 240 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 227 Tm (net_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 227 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 227 Tm (82550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 227 Tm (78000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 227 Tm (4550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 227 Tm (5.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 227 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 227 Tm (86600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 227 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 227 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 227 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 227 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 210 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 214 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 214 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 214 Tm (62450.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 214 Tm (57800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 214 Tm (4650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 214 Tm (8.04%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 214 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 214 Tm (65400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 214 Tm (-2950.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 214 Tm (-4.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 214 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 214 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 201 Tm (gross_profit) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 201 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 201 Tm (20100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 201 Tm (20200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 201 Tm (-100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 201 Tm (-0.50%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 201 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 201 Tm (21200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 201 Tm (-1100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 201 Tm (-5.19%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 201 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 201 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 184 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 188 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 188 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 188 Tm (14145.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 188 Tm (11550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 188 Tm (2595.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 188 Tm (22.47%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 188 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 188 Tm (11800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 188 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 188 Tm (19.87%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 188 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 188 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 175 Tm (operating_income) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 175 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 175 Tm (5955.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 175 Tm (8650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 175 Tm (-2695.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 175 Tm (-31.16%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 175 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 175 Tm (9400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 175 Tm (-3445.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 175 Tm (-36.65%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 175 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 175 Tm (YES) Tj ET
+BT /F2 11 Tf 1 0 0 1 24 154 Tm (Margins) Tj ET
+0.086 0.165 0.251 rg
+20 134 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 138 Tm (Metric) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 138 Tm (Current actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 138 Tm (Prior actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 138 Tm (Current budget) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 125 Tm (gross_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 125 Tm (24.35%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 125 Tm (25.90%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 125 Tm (24.48%) Tj ET
+0.941 0.957 0.969 rg
+20 108 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 112 Tm (operating_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 112 Tm (7.21%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 112 Tm (11.09%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 112 Tm (10.85%) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 4 of 8) Tj ET
+Q
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 5828 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 562 792 50 re f
+1 1 1 rg
+BT /F2 19 Tf 1 0 0 1 24 579 Tm (Region Variance) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 10 Tf 1 0 0 1 24 535 Tm (Region: apac) Tj ET
+0.086 0.165 0.251 rg
+20 512 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 516 Tm (P&L line) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 516 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 516 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 516 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 516 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 516 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 516 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 516 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 516 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 516 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 516 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 503 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 503 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 503 Tm (43200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 503 Tm (36500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 503 Tm (6700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 503 Tm (18.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 503 Tm (41000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 503 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 503 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 503 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 503 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 486 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 490 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 490 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 490 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 490 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 490 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 490 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 490 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 490 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 477 Tm (net_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 477 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 477 Tm (43200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 477 Tm (36500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 477 Tm (6700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 477 Tm (18.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 477 Tm (41000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 477 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 477 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 477 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 460 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 464 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 464 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 464 Tm (48300.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 464 Tm (42100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 464 Tm (6200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 464 Tm (14.73%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 464 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 464 Tm (43700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 464 Tm (4600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 464 Tm (10.53%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 464 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 464 Tm (YES) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 451 Tm (gross_profit) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 451 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 451 Tm (-5100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 451 Tm (-5600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 451 Tm (500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 451 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 451 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 451 Tm (-2700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 451 Tm (-2400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 451 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 451 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 451 Tm (YES) Tj ET
+0.941 0.957 0.969 rg
+20 434 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 438 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 438 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 438 Tm (4840.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 438 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 438 Tm (640.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 438 Tm (15.24%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 438 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 438 Tm (4800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 438 Tm (40.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 438 Tm (0.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 438 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 438 Tm (NO) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 425 Tm (operating_income) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 425 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 425 Tm (-9940.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 425 Tm (-9800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 425 Tm (-140.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 425 Tm (N/A) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 425 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 425 Tm (-7500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 425 Tm (-2440.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 425 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 425 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 425 Tm (YES) Tj ET
+BT /F2 11 Tf 1 0 0 1 24 404 Tm (Margins) Tj ET
+0.086 0.165 0.251 rg
+20 384 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 388 Tm (Metric) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 388 Tm (Current actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 388 Tm (Prior actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 388 Tm (Current budget) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 375 Tm (gross_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 375 Tm (-11.81%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 375 Tm (-15.34%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 375 Tm (-6.59%) Tj ET
+0.941 0.957 0.969 rg
+20 358 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 362 Tm (operating_margin) Tj ET
+BT /F3 8 Tf 1 0 0 1 209 362 Tm (-23.01%) Tj ET
+BT /F3 8 Tf 1 0 0 1 396 362 Tm (-26.85%) Tj ET
+BT /F3 8 Tf 1 0 0 1 583 362 Tm (-18.29%) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 5 of 8) Tj ET
+Q
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 8301 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 562 792 50 re f
+1 1 1 rg
+BT /F2 19 Tf 1 0 0 1 24 579 Tm (Account Detail) Tj ET
+0.086 0.165 0.251 rg
+20 538 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 542 Tm (Category) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 542 Tm (Polarity) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 542 Tm (Actual) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 542 Tm (Prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 542 Tm (vs prior) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 542 Tm (Prior %) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 542 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 542 Tm (Budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 542 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 542 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 542 Tm (Direction) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 542 Tm (Alert) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 9 Tf 1 0 0 1 24 522 Tm (Account: platform) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 509 Tm (Label: Platform subscriptions) Tj ET
+0.941 0.957 0.969 rg
+20 488 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 492 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 492 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 492 Tm (321000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 492 Tm (285000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 492 Tm (36000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 492 Tm (12.63%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 492 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 492 Tm (311000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 492 Tm (10000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 492 Tm (3.22%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 492 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 492 Tm (YES) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 477 Tm (Account: services) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 464 Tm (Label: Implementation services) Tj ET
+0.941 0.957 0.969 rg
+20 443 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 447 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 447 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 447 Tm (82550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 447 Tm (78000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 447 Tm (4550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 447 Tm (5.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 447 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 447 Tm (86600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 447 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 447 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 447 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 447 Tm (YES) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 432 Tm (Account: support) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 419 Tm (Label: Support retainers) Tj ET
+0.941 0.957 0.969 rg
+20 398 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 402 Tm (gross_revenue) Tj ET
+BT /F3 7 Tf 1 0 0 1 109 402 Tm (positive) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 402 Tm (43200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 402 Tm (36500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 402 Tm (6700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 402 Tm (18.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 418 402 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 402 Tm (41000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 402 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 402 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 402 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 402 Tm (YES) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 387 Tm (Account: refunds) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 374 Tm (Label: Customer refunds) Tj ET
+0.941 0.957 0.969 rg
+20 353 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 357 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 357 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 357 Tm (4745.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 357 Tm (4350.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 357 Tm (395.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 357 Tm (9.08%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 357 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 357 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 357 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 357 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 357 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 357 Tm (YES) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 342 Tm (Account: hosting) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 329 Tm (Label: Cloud hosting) Tj ET
+0.941 0.957 0.969 rg
+20 308 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 312 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 312 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 312 Tm (62450.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 312 Tm (57800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 312 Tm (4650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 312 Tm (8.04%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 312 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 312 Tm (65400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 312 Tm (-2950.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 312 Tm (-4.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 312 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 312 Tm (YES) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 297 Tm (Account: delivery) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 284 Tm (Label: Delivery contractors) Tj ET
+0.941 0.957 0.969 rg
+20 263 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 267 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 267 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 267 Tm (48300.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 267 Tm (42100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 267 Tm (6200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 267 Tm (14.73%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 267 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 267 Tm (43700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 267 Tm (4600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 267 Tm (10.53%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 267 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 267 Tm (YES) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 252 Tm (Account: payroll) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 239 Tm (Label: Operations payroll) Tj ET
+0.941 0.957 0.969 rg
+20 218 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 222 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 222 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 222 Tm (82700.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 222 Tm (78500.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 222 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 222 Tm (5.35%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 222 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 222 Tm (83000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 222 Tm (-300.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 222 Tm (-0.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 222 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 222 Tm (NO) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 207 Tm (Account: facilities) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 194 Tm (Label: Facilities) Tj ET
+0.941 0.957 0.969 rg
+20 173 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 177 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 177 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 177 Tm (11800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 177 Tm (11550.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 177 Tm (250.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 177 Tm (2.16%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 177 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 177 Tm (11800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 177 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 177 Tm (0.00%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 177 Tm (unchanged) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 177 Tm (NO) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 162 Tm (Account: travel) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 149 Tm (Label: Field travel) Tj ET
+0.941 0.957 0.969 rg
+20 128 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 132 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 132 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 132 Tm (4840.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 132 Tm (4200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 132 Tm (640.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 132 Tm (15.24%) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 132 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 132 Tm (4800.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 132 Tm (40.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 132 Tm (0.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 132 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 132 Tm (NO) Tj ET
+BT /F3 9 Tf 1 0 0 1 24 117 Tm (Account: pilot) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 104 Tm (Label: Pilot launch costs) Tj ET
+0.941 0.957 0.969 rg
+20 83 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 87 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 109 87 Tm (cost) Tj ET
+BT /F3 8 Tf 1 0 0 1 150 87 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 221 87 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 87 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 363 87 Tm (N/A) Tj ET
+BT /F3 7 Tf 1 0 0 1 418 87 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 473 87 Tm (0.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 544 87 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 615 87 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 671 87 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 740 87 Tm (YES) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 6 of 8) Tj ET
+Q
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 9326 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 562 792 50 re f
+1 1 1 rg
+BT /F2 19 Tf 1 0 0 1 24 579 Tm (Material Variances) Tj ET
+0.086 0.165 0.251 rg
+20 538 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 542 Tm (Scope) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 542 Tm (Code) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 542 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 542 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 542 Tm (Direction) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 522 Tm (account) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 522 Tm (platform) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 522 Tm (10000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 522 Tm (3.22%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 522 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 503 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 507 Tm (region/americas) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 507 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 507 Tm (10000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 507 Tm (3.22%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 507 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 492 Tm (segment/enterprise) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 492 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 492 Tm (10000.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 492 Tm (3.22%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 492 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 473 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 477 Tm (region/americas) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 477 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 477 Tm (9755.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 477 Tm (4.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 462 Tm (segment/enterprise) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 462 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 462 Tm (9755.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 462 Tm (4.36%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 462 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 443 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 447 Tm (region/americas) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 447 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 447 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 447 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 447 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 432 Tm (region/americas) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 432 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 432 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 432 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 432 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 413 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 417 Tm (segment/enterprise) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 417 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 417 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 417 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 417 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 402 Tm (segment/enterprise) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 402 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 402 Tm (9455.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 402 Tm (3.08%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 402 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 383 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 387 Tm (headline) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 387 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 387 Tm (8150.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 387 Tm (1.86%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 387 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 372 Tm (headline) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 372 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 372 Tm (7605.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 372 Tm (1.75%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 372 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 353 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 357 Tm (headline) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 357 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 357 Tm (5955.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 357 Tm (1.83%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 357 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 342 Tm (account) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 342 Tm (delivery) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 342 Tm (4600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 342 Tm (10.53%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 342 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 323 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 327 Tm (region/apac) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 327 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 327 Tm (4600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 327 Tm (10.53%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 327 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 312 Tm (segment/partner) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 312 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 312 Tm (4600.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 312 Tm (10.53%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 312 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 293 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 297 Tm (account) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 297 Tm (services) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 297 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 297 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 297 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 282 Tm (region/emea) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 282 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 282 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 282 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 282 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 263 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 267 Tm (region/emea) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 267 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 267 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 267 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 267 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 252 Tm (segment/growth) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 252 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 252 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 252 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 252 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 233 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 237 Tm (segment/growth) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 237 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 237 Tm (-4050.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 237 Tm (-4.68%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 237 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 222 Tm (headline) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 222 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 222 Tm (3870.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 222 Tm (1.71%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 222 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 203 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 207 Tm (region/emea) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 207 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 207 Tm (-3445.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 207 Tm (-36.65%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 207 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 192 Tm (segment/growth) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 192 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 192 Tm (-3445.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 192 Tm (-36.65%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 192 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 173 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 177 Tm (account) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 177 Tm (hosting) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 177 Tm (-2950.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 177 Tm (-4.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 177 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 162 Tm (region/emea) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 162 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 162 Tm (-2950.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 162 Tm (-4.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 162 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 143 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 147 Tm (segment/growth) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 147 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 147 Tm (-2950.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 147 Tm (-4.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 147 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 132 Tm (region/apac) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 132 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 132 Tm (-2440.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 132 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 132 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 113 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 117 Tm (segment/partner) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 117 Tm (operating_income) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 117 Tm (-2440.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 117 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 117 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 102 Tm (region/apac) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 102 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 102 Tm (-2400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 102 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 102 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 83 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 87 Tm (segment/partner) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 87 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 87 Tm (-2400.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 87 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 87 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 72 Tm (account) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 72 Tm (pilot) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 72 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 72 Tm (N/A) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 72 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 53 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 57 Tm (region/emea) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 57 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 57 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 57 Tm (19.87%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 57 Tm (unfavorable) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 7 of 8) Tj ET
+Q
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 4381 >>
+stream
+q
+0.086 0.165 0.251 rg
+0 562 792 50 re f
+1 1 1 rg
+BT /F2 19 Tf 1 0 0 1 24 579 Tm (Material Variances) Tj ET
+0.086 0.165 0.251 rg
+20 538 752 13 re f
+1 1 1 rg
+BT /F3 8 Tf 1 0 0 1 24 542 Tm (Scope) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 542 Tm (Code) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 542 Tm (vs budget) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 542 Tm (Budget %) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 542 Tm (Direction) Tj ET
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 522 Tm (segment/growth) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 522 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 522 Tm (2345.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 522 Tm (19.87%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 522 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 503 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 507 Tm (account) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 507 Tm (support) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 507 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 507 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 507 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 492 Tm (region/apac) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 492 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 492 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 492 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 492 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 473 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 477 Tm (region/apac) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 477 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 477 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 477 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 477 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 462 Tm (segment/partner) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 462 Tm (gross_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 462 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 462 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 462 Tm (favorable) Tj ET
+0.941 0.957 0.969 rg
+20 443 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 447 Tm (segment/partner) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 447 Tm (net_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 447 Tm (2200.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 447 Tm (5.37%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 447 Tm (favorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 432 Tm (headline) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 432 Tm (operating_expense) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 432 Tm (2085.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 432 Tm (2.09%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 432 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 413 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 417 Tm (headline) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 417 Tm (cogs) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 417 Tm (1650.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 417 Tm (1.51%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 417 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 402 Tm (region/emea) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 402 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 402 Tm (-1100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 402 Tm (-5.19%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 402 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 383 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 387 Tm (segment/growth) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 387 Tm (gross_profit) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 387 Tm (-1100.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 387 Tm (-5.19%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 387 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 372 Tm (account) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 372 Tm (refunds) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 372 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 372 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 372 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 353 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 357 Tm (headline) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 357 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 357 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 357 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 357 Tm (unfavorable) Tj ET
+BT /F3 8 Tf 1 0 0 1 24 342 Tm (region/americas) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 342 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 342 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 342 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 342 Tm (unfavorable) Tj ET
+0.941 0.957 0.969 rg
+20 323 752 13 re f
+0.098 0.153 0.204 rg
+BT /F3 8 Tf 1 0 0 1 24 327 Tm (segment/enterprise) Tj ET
+BT /F3 8 Tf 1 0 0 1 292 327 Tm (contra_revenue) Tj ET
+BT /F3 8 Tf 1 0 0 1 532 327 Tm (545.00) Tj ET
+BT /F3 8 Tf 1 0 0 1 619 327 Tm (12.98%) Tj ET
+BT /F3 8 Tf 1 0 0 1 693 327 Tm (unfavorable) Tj ET
+0.780 0.827 0.863 rg
+20 32 752 1 re f
+0.098 0.153 0.204 rg
+BT /F1 9 Tf 1 0 0 1 666 15 Tm (Page 8 of 8) Tj ET
+Q
+endstream
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000169 00000 n 
+0000000266 00000 n 
+0000000368 00000 n 
+0000000463 00000 n 
+0000000609 00000 n 
+0000009212 00000 n 
+0000009358 00000 n 
+0000020877 00000 n 
+0000021025 00000 n 
+0000026910 00000 n 
+0000027058 00000 n 
+0000038571 00000 n 
+0000038719 00000 n 
+0000044599 00000 n 
+0000044747 00000 n 
+0000053100 00000 n 
+0000053248 00000 n 
+0000062626 00000 n 
+0000062774 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R >>
+startxref
+67207
+%%EOF

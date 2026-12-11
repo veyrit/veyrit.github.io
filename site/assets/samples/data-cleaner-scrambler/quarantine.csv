@@ -1,0 +1,5 @@
+source_row_number,column_name,error_code,message,row_hmac_sha256
+5,order_date,INVALID_DATE,Expected a valid date in a permitted format.,3af84c14befe247ad9aa8ca49eec527ccb2bfd6b65ad506b2889132ea64bb5dd
+8,subtotal,DECIMAL_SCALE_EXCEEDED,Fractional digits exceed the declared scale.,4f98912afc92591ea93157ff8f1020e69c043139a9ab5a53968341f5c5e885d8
+13,predicate:balanced,CROSS_FIELD_PREDICATE_FAILED,Row violates a declared cross-field predicate.,2ccca5a16fa5ee77db85ba19dffb2fe77ba3680c39ef7e3a371ff0eb2bb44494
+16,__row__,ROW_COLUMN_COUNT_MISMATCH,Record width differs from the schema.,77a6573f659024b4e4df35bc391dd4ce876c3e277992d7d8e7c5d811d3ef9d1d

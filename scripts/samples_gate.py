@@ -1,4 +1,4 @@
-"""Verify the frozen outputs and derive the four public tables from their actual contents."""
+"""Verify the frozen outputs and derive the eight public tables from their actual contents."""
 from collections import Counter
 import csv
 from hashlib import sha256
@@ -18,10 +18,19 @@ SAMPLES = {
     "invoice-extraction-pipeline": ("invoice-labeled.pdf", "subtotal-mismatch.txt", "batch-manifest.json"),
     "ops-pipeline-dashboard": ("batch-receipt.json", "reconciliation-report.json"),
     "zero-trust-mcp": ("denied-drift-audit.json", "admitted-session-audit.json"),
+    "data-cleaner-scrambler": ("scrambled.csv", "workbook.xlsx", "quarantine.csv", "receipt.json"),
+    "webhook-sync-bridge": ("ledger-verification.json", "dlq-inspection-replay.json"),
+    "executive-reporting-engine": ("executive-pack.pdf", "executive-pack.xlsx", "summary.json", "receipt.json",
+                                   "executive-pack-page1.png"),
+    "data-qa-harness": ("warehouse-release.contract.json", "report.json", "summary.md", "receipt.json"),
 }
 EVIDENCE = {
     "ops-pipeline-dashboard": (1000, 750, (72040, 71540)),
     "zero-trust-mcp": (1200, 900, (1081090, 1081090)),
+    "data-cleaner-scrambler": (1000, 750, (750912, 750912)),
+    "webhook-sync-bridge": (1000, 750, (2250988, 2250988)),
+    "executive-reporting-engine": (1000, 750, (2250988, 2250988)),
+    "data-qa-harness": (1000, 750, (2250988, 2250988)),
 }
 
 
@@ -69,7 +78,10 @@ def verify_png(content, width, height, digest):
         raise ValueError("PNG digest mismatch")
 
 
-def workbook(content):
+LEDGER_TITLES = ("Summary", "Outcomes", "Source rows", "Diagnostics", "Date comparisons")
+
+
+def workbook(content, expected_titles=LEDGER_TITLES):
     """Read only the released example's inline-string and numeric OpenXML cells."""
     try:
         with ZipFile(BytesIO(content)) as archive:
@@ -81,26 +93,28 @@ def workbook(content):
             parts = {}
             for name in names:
                 data = archive.read(name)
-                if b"<!" in data or not name.endswith((".xml", ".rels")):
+                if b"<!" in data or b"\0" in data or not name.endswith((".xml", ".rels")):
                     raise ValueError("unexpected OpenXML part")
                 parts[name] = ET.fromstring(data)
+                if parts[name].find(".//{*}f") is not None:
+                    raise ValueError("worksheet formula is not permitted")
         rels = {link.get("Id"): link.get("Target") for link in parts["xl/_rels/workbook.xml.rels"]}
         sheets = {}
         for sheet in parts["xl/workbook.xml"].findall("./{*}sheets/{*}sheet"):
             title = sheet.attrib["name"]
             target = rels[sheet.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]]
-            xml = parts[target.lstrip("/")]
+            xml = parts[target[1:] if target.startswith("/") else "xl/" + target]
             cells = {}
             for cell in xml.findall("./{*}sheetData/{*}row/{*}c"):
                 coord = cell.attrib["r"]
-                if (coord in cells or cell.get("t") not in ("inlineStr", "n")
+                if (coord in cells or cell.get("t", "n") not in ("inlineStr", "n")
                         or cell.find("{*}f") is not None):
                     raise ValueError("unexpected worksheet cell")
                 cells[coord] = "".join(cell.itertext())
             if title in sheets:
                 raise ValueError("duplicate worksheet")
             sheets[title] = cells
-        if tuple(sheets) != ("Summary", "Outcomes", "Source rows", "Diagnostics", "Date comparisons"):
+        if tuple(sheets) != expected_titles:
             raise ValueError("wrong workbook sheets")
         return sheets
     except (BadZipFile, KeyError, ET.ParseError, zlib.error, RuntimeError, EOFError) as exc:
@@ -250,10 +264,78 @@ def connector(blobs):
     return "JSON-RPC · Two snapshot checks", ("Evidence", "Drift denied", "Session admitted"), rows
 
 
+def cleaner_preview(blobs):
+    receipt = parse_json(blobs["receipt.json"])
+    if (receipt["mode"] != "scramble" or receipt["key_id"] != "synthetic-demo"
+            or not re.fullmatch("[0-9a-f]{64}", receipt["receipt_hmac_sha256"])):
+        raise ValueError("unexpected scramble provenance")
+    outputs = {name.replace(".", "_"): dict(bytes=len(blobs[name]), sha256=sha256(blobs[name]).hexdigest())
+               for name in ("scrambled.csv", "workbook.xlsx", "quarantine.csv")}
+    if canonical(receipt["outputs"]) != canonical(outputs):
+        raise ValueError("scramble receipt binding mismatch")
+
+    def csv_rows(name, header):
+        rows = list(csv.reader(StringIO(blobs[name].decode("utf-8"), newline=""), strict=True))
+        if not rows or rows[0] != header.split(",") or any(len(row) != len(rows[0]) for row in rows):
+            raise ValueError(f"unexpected {name} columns")
+        return rows
+
+    orders = csv_rows("scrambled.csv", "order_id,line,customer_ref,order_date,ship_date,subtotal,fee,total,status,note")
+    quarantine = csv_rows("quarantine.csv", "source_row_number,column_name,error_code,message,row_hmac_sha256")
+    # Only the release's fixed diagnostics may accompany an HMAC. Free text
+    # could disclose rejected cells even if the CSV header stayed unchanged.
+    diagnostics = [
+        ["5", "order_date", "INVALID_DATE", "Expected a valid date in a permitted format."],
+        ["8", "subtotal", "DECIMAL_SCALE_EXCEEDED", "Fractional digits exceed the declared scale."],
+        ["13", "predicate:balanced", "CROSS_FIELD_PREDICATE_FAILED", "Row violates a declared cross-field predicate."],
+        ["16", "__row__", "ROW_COLUMN_COUNT_MISMATCH", "Record width differs from the schema."],
+    ]
+    if [row[:4] for row in quarantine[1:]] != diagnostics:
+        raise ValueError("unexpected quarantine diagnostics")
+    for row in quarantine[1:]:
+        if not re.fullmatch("[0-9a-f]{64}", row[4]):
+            raise ValueError("missing quarantine HMAC")
+    for row in orders[1:]:
+        if (not re.fullmatch("O-[0-9A-F]{24}", row[0])
+                or not re.fullmatch("C-[0-9A-F]{24}", row[2]) or row[9] not in ("", "WITHHELD")):
+            raise ValueError("unexpected order pseudonyms or notes")
+    clean, rejected = len(orders) - 1, len(quarantine) - 1
+    counts = dict(total_data_rows=clean + rejected, clean_rows=clean, quarantined_rows=rejected)
+    if ((clean, rejected) != (16, 4) or canonical(receipt["counts"]) != canonical(counts)
+            or receipt["quarantine_counts_by_code"] != Counter(row[2] for row in quarantine[1:])):
+        raise ValueError("scramble counts mismatch")
+
+    sheets = workbook(blobs["workbook.xlsx"], ("Scrambled", "Quarantine", "Summary"))
+    for title, rows in (("Scrambled", orders), ("Quarantine", quarantine)):
+        cells = {f"{chr(65+j)}{i}": value for i, row in enumerate(rows, 1) for j, value in enumerate(row)}
+        if sheets[title] != cells:
+            raise ValueError(f"{title} sheet disagrees with CSV")
+    summary = sheets["Summary"]
+    for i, (key, count) in enumerate(counts.items(), 18):
+        if (summary[f"A{i}"], summary[f"B{i}"]) != (key, str(count)):
+            raise ValueError("scramble summary mismatch")
+
+    rows = [
+        ("Orders", f'{receipt["counts"]["total_data_rows"]} input rows',
+         f"{clean} accepted · {rejected} quarantined"),
+        ("First accepted row", f'{sheets["Scrambled"]["D2"]} → {orders[1][4]}',
+         f"{orders[1][5]} + {orders[1][6]} = {orders[1][7]}"),
+    ]
+    rows.extend((f"Source row {number}", "Whole row" if column == "__row__" else column, message)
+                for number, column, _, message, _ in quarantine[1:])
+    return "Orders · Shifted dates and rejected rows", ("Record", "Scope", "Outcome"), rows
+
+
 def preview(slug, blobs):
+    from bridge_sample import bridge_preview
+    from qa_sample import qa_preview
+    from report_sample import report_preview
+
     try:
         return {"reconciliation-engine": ledger, "invoice-extraction-pipeline": invoices,
-                "ops-pipeline-dashboard": operations, "zero-trust-mcp": connector}[slug](blobs)
+                "ops-pipeline-dashboard": operations, "zero-trust-mcp": connector,
+                "data-cleaner-scrambler": cleaner_preview, "webhook-sync-bridge": bridge_preview,
+                "executive-reporting-engine": report_preview, "data-qa-harness": qa_preview}[slug](blobs)
     except (KeyError, TypeError, IndexError, AttributeError, csv.Error) as exc:
         raise ValueError(f"invalid sample structure for {slug}") from exc
 
@@ -263,11 +345,11 @@ def verify_samples(root, projects):
     if path.is_symlink() or not path.is_file():
         raise ValueError("unsafe sample manifest")
     manifest = parse_json(path.read_bytes())
-    if set(manifest) != {"samples"} or not isinstance(manifest["samples"], list) or len(manifest["samples"]) != 11:
-        raise ValueError("expected exactly eleven sample records")
+    if set(manifest) != {"samples"} or not isinstance(manifest["samples"], list) or len(manifest["samples"]) != 26:
+        raise ValueError("expected exactly 26 sample records")
     files, records, previews = {}, {}, {}
     entries = iter(manifest["samples"])
-    for p in projects[:4]:
+    for p in projects:
         slug = p["slug"]
         blobs = {}
         records[slug] = []

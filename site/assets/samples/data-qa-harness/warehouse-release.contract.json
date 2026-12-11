@@ -1,0 +1,291 @@
+{
+  "format_version": 1,
+  "suite_id": "warehouse_release",
+  "title": "Warehouse batch release",
+  "tables": [
+    {
+      "table_name": "customers",
+      "min_rows": 1,
+      "max_rows": 250000,
+      "primary_key": [
+        "customer_id"
+      ],
+      "allow_column_reorder": false,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "postal_code",
+          "type": "string",
+          "nullable": true,
+          "max_null_bps": 10000,
+          "max_length": 12
+        }
+      ]
+    },
+    {
+      "table_name": "orders",
+      "min_rows": 1,
+      "max_rows": 250000,
+      "primary_key": [
+        "warehouse",
+        "order_id"
+      ],
+      "allow_column_reorder": false,
+      "columns": [
+        {
+          "name": "warehouse",
+          "type": "slug",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "order_id",
+          "type": "integer",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "ordered",
+          "type": "date",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "payment_channel",
+          "type": "enum",
+          "nullable": false,
+          "max_null_bps": 0,
+          "allowed_values": [
+            "card",
+            "mobile"
+          ]
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal",
+          "nullable": false,
+          "max_null_bps": 0,
+          "scale": 2
+        },
+        {
+          "name": "tax",
+          "type": "decimal",
+          "nullable": false,
+          "max_null_bps": 0,
+          "scale": 2
+        },
+        {
+          "name": "total",
+          "type": "decimal",
+          "nullable": false,
+          "max_null_bps": 0,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "table_name": "order_items",
+      "min_rows": 1,
+      "max_rows": 250000,
+      "primary_key": [
+        "item_id"
+      ],
+      "allow_column_reorder": false,
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "integer",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "warehouse",
+          "type": "slug",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "order_id",
+          "type": "integer",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": false,
+          "max_null_bps": 0,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "table_name": "shipments",
+      "min_rows": 1,
+      "max_rows": 250000,
+      "primary_key": [
+        "shipment_id"
+      ],
+      "allow_column_reorder": false,
+      "columns": [
+        {
+          "name": "shipment_id",
+          "type": "integer",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "warehouse",
+          "type": "slug",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "order_id",
+          "type": "integer",
+          "nullable": false,
+          "max_null_bps": 0
+        },
+        {
+          "name": "shipped",
+          "type": "date",
+          "nullable": false,
+          "max_null_bps": 0
+        }
+      ]
+    }
+  ],
+  "row_predicates": [
+    {
+      "rule_id": "invoice_total",
+      "table_name": "orders",
+      "left": {
+        "op": "+",
+        "left": "subtotal",
+        "right": "tax"
+      },
+      "op": "==",
+      "right": {
+        "column": "total"
+      }
+    }
+  ],
+  "foreign_keys": [
+    {
+      "rule_id": "order_customer",
+      "child_table": "orders",
+      "parent_table": "customers",
+      "child_columns": [
+        "customer_id"
+      ],
+      "parent_columns": [
+        "customer_id"
+      ],
+      "on_null": "disallow"
+    },
+    {
+      "rule_id": "line_order",
+      "child_table": "order_items",
+      "parent_table": "orders",
+      "child_columns": [
+        "warehouse",
+        "order_id"
+      ],
+      "parent_columns": [
+        "warehouse",
+        "order_id"
+      ],
+      "on_null": "disallow",
+      "parent_cardinality": {
+        "min_children": 1
+      }
+    },
+    {
+      "rule_id": "shipped_order",
+      "child_table": "shipments",
+      "parent_table": "orders",
+      "child_columns": [
+        "warehouse",
+        "order_id"
+      ],
+      "parent_columns": [
+        "warehouse",
+        "order_id"
+      ],
+      "on_null": "disallow",
+      "parent_cardinality": {
+        "min_children": 1,
+        "max_children": 1
+      },
+      "comparisons": [
+        {
+          "child_column": "shipped",
+          "op": ">=",
+          "parent_column": "ordered"
+        }
+      ]
+    }
+  ],
+  "aggregate_invariants": [
+    {
+      "rule_id": "order_line_balance",
+      "op": "==",
+      "left": {
+        "table_name": "orders",
+        "metric": "sum",
+        "column": "total",
+        "group_by": [
+          "warehouse",
+          "order_id"
+        ]
+      },
+      "right": {
+        "table_name": "order_items",
+        "metric": "sum",
+        "column": "amount",
+        "group_by": [
+          "warehouse",
+          "order_id"
+        ]
+      },
+      "tolerance": "0.00",
+      "missing_group_policy": "fail"
+    }
+  ],
+  "regression_policy": {
+    "max_row_drop_bps": 10000,
+    "max_row_growth_bps": 1000000,
+    "max_missing_keys_bps": 10000,
+    "max_null_increase_bps": 10000,
+    "max_categorical_tvd_bps": 10000,
+    "max_numeric_tvd_bps": 10000,
+    "table_overrides": {
+      "orders": {
+        "max_missing_keys_bps": 500
+      }
+    },
+    "column_overrides": {
+      "customers.postal_code": {
+        "max_null_increase_bps": 500
+      },
+      "orders.payment_channel": {
+        "max_categorical_tvd_bps": 1000
+      },
+      "orders.total": {
+        "max_numeric_tvd_bps": 1000,
+        "max_median_shift_bps": 1500
+      }
+    }
+  }
+}

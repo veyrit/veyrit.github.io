@@ -5,7 +5,7 @@ export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
 git --no-optional-locks diff --cached --name-only --no-renames --diff-filter=d -z -- |
   while IFS= read -r -d '' path; do
     case "$path" in
-      *.whl|*.key|*.pem|*.p12|*.sqlite*|*.db*)
+      *.whl|*.key|*key*.json|*.pem|*.p12|*.sqlite*|*.db*)
         printf 'Prohibited staged file %q\n' "$path" >&2
         exit 1
         ;;

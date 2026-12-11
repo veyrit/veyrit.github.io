@@ -32,9 +32,9 @@ class BuildTests(SiteTest):
 
     def test_clean_check(self):
         before = {name: (self.site / name).stat().st_mtime_ns for name in inventory(self.site)}
-        self.assertEqual(len(build(self.root, check=True)), 52)
+        self.assertEqual(len(build(self.root, check=True)), 75)
         summary = verify(self.root)
-        self.assertEqual((summary["files"], summary["svg"], summary["html"]), (52, 17, 10))
+        self.assertEqual((summary["files"], summary["svg"], summary["html"]), (75, 17, 10))
         self.assertEqual(before, {name: (self.site / name).stat().st_mtime_ns for name in inventory(self.site)})
 
     def test_bytes(self):

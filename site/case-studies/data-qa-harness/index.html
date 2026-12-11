@@ -24,8 +24,13 @@
 <p class="lead">Catch missing keys, inconsistent totals and distribution changes before a batch moves downstream. The harness checks related CSV tables against a contract and baseline.</p>
 <p>The contract defines field types, keys and equations across tables. For drift, the harness compares a candidate batch with a frozen reference. Statistical drift flags configured baseline differences and cannot prove business harm.</p>
 
-<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a></div>
-
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
+<h3>Find the broken order</h3>
+<p>Primary keys identify rows across the four feeds. Composite foreign keys match warehouse and order together. The contract can bound child counts per parent and compare joined fields. For the order balance, grouped sums use exact scaled integers (0 floats). One order declares 29.00 while its lines add up to 28.00.</p>
+<h3>Compare distributions on fixed boundaries</h3>
+<p>snapshot-baseline profiles the golden feed. For the numeric histogram it takes distinct p10..p90 cutpoints, then sets each next bucket’s start one scaled unit higher. Using bisect_right on those starts keeps values &lt;= cutpoint in the lower bucket. The additional p95 describes the upper tail. The candidate uses the same boundaries.</p>
+<h3>Decide whether the batch can move</h3>
+<p>check-regression measures categorical and numeric total variation distance (TVD), null spikes, median shifts and missing keys in integer basis points. One basis point is 0.01 percentage point. A failed rule blocks this batch. The runner atomically publishes the FAIL bundle before returning exit code 1, leaving the evidence available for a separate two-pass integrity check.</p>
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
@@ -56,8 +61,38 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
-
-
+<h3 id="samples">Inspect the synthetic sample</h3>
+<div class="table-scroll" tabindex="0">
+<table><caption>Warehouse regression · FAIL · 44 rows · 6 failed rules · 0 warnings</caption>
+<thead><tr><th scope="col">Table</th><th scope="col">Golden</th><th scope="col">Candidate</th><th scope="col">Findings</th></tr></thead>
+<tbody><tr><th scope="row">customers</th><td>12</td><td>11</td><td>Null increase 5,455 bps</td></tr><tr><th scope="row">orders</th><td>12</td><td>11</td><td>Line balance 29.00 vs 28.00 · Missing keys 833 bps · Categorical TVD 7,273 bps · Numeric TVD 8,333 bps · Median shift 7,778 bps</td></tr><tr><th scope="row">order_items</th><td>12</td><td>11</td><td>No failed rule attributed here</td></tr><tr><th scope="row">shipments</th><td>12</td><td>11</td><td>No failed rule attributed here</td></tr></tbody></table></div>
+<p>Each table drops from 12 rows to 11. Missing order keys reach 833 basis points. More customers lack postal codes and the payment mix shifts. The order total median moves from 18.00 to 32.00. The table shows the measurements for the failed rules.</p>
+<p>The report, Markdown summary and receipt form the three-file regression bundle. The fourth download is its contract. The release demo ran verify-bundle with the golden baseline and returned 0. All six failed rules remain in the report.</p>
+<h3>Download the sample files</h3>
+<div class="artifact">
+<a href="/assets/samples/data-qa-harness/warehouse-release.contract.json" download>warehouse-release.contract.json</a> <span class="file">· 6235 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">9738d6ea029b471baecca38f97c01cd36624b166efa489fa379d1ab2d6637536</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/data-qa-harness/report.json" download>report.json</a> <span class="file">· 6006 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">dfae4f41cf563c1d24c66a8a6664b5aa78982397d7251d90cc8cbc8bf217b0c3</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/data-qa-harness/summary.md" download>summary.md</a> <span class="file">· 1370 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">655e78ac4f848b1f83848b724c66fe888b523388fac4a7eca875d402602dd04a</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/data-qa-harness/receipt.json" download>receipt.json</a> <span class="file">· 1154 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">ee191a5efdf30254d7120dd8d73eafca17ab80c4f1344ef56985ca0caa0eddcc</code></div>
+</div>
+<h3>Before and after</h3>
+<div class="evidence"><figure>
+<a href="/assets/evidence/data-qa-harness/before.png"><img src="/assets/evidence/data-qa-harness/before.png" width="1000" height="750" loading="lazy" alt="Each of four warehouse tables falls from twelve rows to eleven as postal codes go missing and payments shift."></a>
+<figcaption><a href="/assets/evidence/data-qa-harness/before.png">Before · Full image</a></figcaption>
+<div class="digest"><span>Before PNG SHA-256</span><code tabindex="0">4dd5d3591ecf154fe2a4f92fcb20f0fd478f42acd914577c0162465ff84e8fed</code></div>
+</figure>
+<figure>
+<a href="/assets/evidence/data-qa-harness/after.png"><img src="/assets/evidence/data-qa-harness/after.png" width="1000" height="750" loading="lazy" alt="The candidate fails six rules with zero warnings, including an order imbalance and five drift findings."></a>
+<figcaption><a href="/assets/evidence/data-qa-harness/after.png">After · Full image</a></figcaption>
+<div class="digest"><span>After PNG SHA-256</span><code tabindex="0">45e25100376bb0d618bdaf764286e4c15e3102bdb9843fbac86f783de4c48013</code></div>
+</figure></div>
 <h3>Operational limits</h3>
 <p>The harness uses 10 lower order-statistic quantiles (p10..p90 plus p95). For each percentile q it reads the sorted value at the 0-indexed position (q * (n - 1)) // 100.</p>
 <p>A verify-bundle artifact-integrity pass returns rc=0 even on a consistent FAIL bundle. The dataset quality verdict inside the bundle can still block release.</p>

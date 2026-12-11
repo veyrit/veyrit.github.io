@@ -24,8 +24,13 @@
 <p class="lead">Reconcile a ledger with its budget and trace variances across a board report. One calculation supplies the JSON summary, XLSX workbook and PDF.</p>
 <p>A reporting policy fixes the period and account mappings. The engine checks that the totals agree across accounts, segments and regions, then reads back the workbook and PDF before publication.</p>
 
-<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a></div>
-
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
+<h3>Follow a dollar through the P&amp;L</h3>
+<p>The engine groups integer cents by account, segment and region, then reconciles each view to the same headline. For Q4, subtracting $4,745.00 of contra revenue from $446,750.00 of gross revenue leaves $442,005.00 net. Subtracting cost of goods sold and operating expense leaves $229,570.00 of operating income.</p>
+<h3>Read the sign in context</h3>
+<p>Variance is actual minus budget. More revenue helps the result, while the extra $1,650.00 of cost of goods sold hurts it. For the pilot launch, $2,345.00 of spending against a zero budget has a dollar variance and an N/A percentage.</p>
+<h3>Check the reports before release</h3>
+<p>The writer reads back the four-sheet XLSX workbook and eight-page PDF against summary.json before atomic publication. The receipt binds all three files by size and SHA-256. After a transfer, verify-pack checks the four-file directory in two passes. Keep the inputs stable while it runs.</p>
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
@@ -56,8 +61,46 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
-
-
+<h3 id="samples">Inspect the synthetic sample</h3>
+<div class="table-scroll" tabindex="0">
+<table><caption>2026-Q4 · Profit and loss</caption>
+<thead><tr><th scope="col">Line</th><th scope="col">Actual</th><th scope="col">Budget</th><th scope="col">Variance</th><th scope="col">Impact</th></tr></thead>
+<tbody><tr><th scope="row">Gross Revenue</th><td>$446,750.00</td><td>$438,600.00</td><td>+$8,150.00</td><td>Favorable</td></tr><tr><th scope="row">Contra Revenue</th><td>$4,745.00</td><td>$4,200.00</td><td>+$545.00</td><td>Unfavorable</td></tr><tr><th scope="row">Net Revenue</th><td>$442,005.00</td><td>$434,400.00</td><td>+$7,605.00</td><td>Favorable</td></tr><tr><th scope="row">Cost of Goods Sold</th><td>$110,750.00</td><td>$109,100.00</td><td>+$1,650.00</td><td>Unfavorable</td></tr><tr><th scope="row">Gross Profit</th><td>$331,255.00</td><td>$325,300.00</td><td>+$5,955.00</td><td>Favorable</td></tr><tr><th scope="row">Operating Expense</th><td>$101,685.00</td><td>$99,600.00</td><td>+$2,085.00</td><td>Unfavorable</td></tr><tr><th scope="row">Operating Income</th><td>$229,570.00</td><td>$225,700.00</td><td>+$3,870.00</td><td>Favorable</td></tr></tbody></table></div>
+<p>The board pack covers nine Q3 entries, eleven Q4 entries and ten budget targets. Operating income beat budget by $3,870.00. The 46 material alerts span reporting levels, so a single variance can appear in several views.</p>
+<p>Compare the seven headline lines with Executive Summary in the workbook and the first page of the PDF. The PNG below is a 150 dpi rendering of page 1. Keep it outside the four-file pack when running verify-pack.</p>
+<figure>
+<a href="/assets/samples/executive-reporting-engine/executive-pack.pdf"><img src="/assets/samples/executive-reporting-engine/executive-pack-page1.png" width="1650" height="1275" loading="lazy"
+alt="Q4 executive scorecard with $229,570 operating income, a 51.94% operating margin and 46 material budget alerts."></a>
+<figcaption>Page 1 of 8 · <a href="/assets/samples/executive-reporting-engine/executive-pack.pdf">Open the board report (PDF)</a></figcaption>
+</figure>
+<h3>Download the sample files</h3>
+<div class="artifact">
+<a href="/assets/samples/executive-reporting-engine/executive-pack.pdf" download>executive-pack.pdf</a> <span class="file">· 67714 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">84b4d9b849cf4b5c80324cb55293d1464d506a9c4091dd11090732c2120307fb</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/executive-reporting-engine/executive-pack.xlsx" download>executive-pack.xlsx</a> <span class="file">· 84025 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">3cf9ddf69968105b7979dec38443b47856339b91072253caa834e699f6fc9251</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/executive-reporting-engine/summary.json" download>summary.json</a> <span class="file">· 26858 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">c1c59da97a0392d5aa5e6b093acbf4ac7418427427a43b852b5cadeaf8995916</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/executive-reporting-engine/receipt.json" download>receipt.json</a> <span class="file">· 801 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">938773b1eec94ee4e1ec098cd0d3a808f7e5ded0467f3e732566844e21e741cb</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/executive-reporting-engine/executive-pack-page1.png" download>executive-pack-page1.png</a> <span class="file">· 186364 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">4559cbf223021fc867f05744927f9728f6c71155d4c35d023d006c2f3070633e</code></div>
+</div>
+<h3>Before and after</h3>
+<div class="evidence"><figure>
+<a href="/assets/evidence/executive-reporting-engine/before.png"><img src="/assets/evidence/executive-reporting-engine/before.png" width="1000" height="750" loading="lazy" alt="Nine Q3 entries, eleven Q4 entries and ten targets include a pilot launch with a zero budget."></a>
+<figcaption><a href="/assets/evidence/executive-reporting-engine/before.png">Before · Full image</a></figcaption>
+<div class="digest"><span>Before PNG SHA-256</span><code tabindex="0">b3e2fb57857ffcf692a99b2599204e0daa99fedd40e411805e6448aedf2b953e</code></div>
+</figure>
+<figure>
+<a href="/assets/evidence/executive-reporting-engine/after.png"><img src="/assets/evidence/executive-reporting-engine/after.png" width="1000" height="750" loading="lazy" alt="The Q4 report shows $442,005 net revenue and $229,570 operating income, $3,870 above budget."></a>
+<figcaption><a href="/assets/evidence/executive-reporting-engine/after.png">After · Full image</a></figcaption>
+<div class="digest"><span>After PNG SHA-256</span><code tabindex="0">75b854f111d47802c60b51a570d639599eb6d7603456f5d076276bd0f7cbe310</code></div>
+</figure></div>
 <h3>Operational limits</h3>
 <p>exec_report computes in exact integer cents (0 floats). It bounds values to ±900,719,925,474,099 cents within the 53-bit binary64 integer-cent domain. Spreadsheet applications store most decimal fractions approximately in IEEE-754 binary64 and display them rounded to 2 decimal places.</p>
 <p>Non-ASCII PDF text appears as visible \uXXXX escapes.</p>

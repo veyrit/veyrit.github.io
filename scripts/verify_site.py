@@ -69,20 +69,25 @@ GUARDS = {
         "policy-scoped pseudonymization", "between dates sharing the same derived entity offset",
         "Cross-entity intervals can shift", "Unruled columns pass through",
         "linkable within a shared domain and namespace", "raw JSON array in quarantine",
-        "HMAC-only quarantine", "5,000-row stress", "50,000-row",
+        "HMAC-only quarantine", "5,000-row stress", "50,000-row", "closed JSON policy",
+        "64-digit precision", "every colliding row", "HMAC-SHA256", "pseudonym_id", "date_shift",
+        "rejection sampling", "200:1", "XML depth at 32", "renameat2(RENAME_NOREPLACE)", "verify-receipt",
     ),
     "webhook-sync-bridge": (
         "post-POST worker crash", "duplicate target side effect",
         "target receiver to persist and honor Idempotency-Key atomically with the effect",
         "v1.0.1", "403 tests passed", "169/169 mutations killed", "historical v1.0.0 Step 4",
         "5,000-event", "webhook_bridge/*.py runtime logic stayed unchanged",
-        "1.0.1 package metadata changed the wheel hash",
+        "1.0.1 package metadata changed the wheel hash", "Raw-byte HMAC", "retiring keys",
+        "entity watermarks", "fresh random fencing token", "repeatable lease nonces", "at least 8 px",
+        "hash-chained admission and delivery ledgers", "dead-letter queue", "verify-ledger",
     ),
     "executive-reporting-engine": (
         "exec_report computes in exact integer cents (0 floats)", "±900,719,925,474,099 cents",
         "53-bit binary64 integer-cent domain", "most decimal fractions approximately in IEEE-754 binary64",
         "rounded to 2 decimal places", r"visible \uXXXX escapes", "182 ms", "historical Step 4",
         "pre-two-pass verifier hardening", "4-file report pack generated from 50,000 ledger rows",
+        "four-sheet XLSX", "eight-page PDF", "summary.json", "atomic publication", "verify-pack",
         *TWO_PASS,
     ),
     "data-qa-harness": (
@@ -90,6 +95,8 @@ GUARDS = {
         "(q * (n - 1)) // 100", "1,027 ms", "3-file regression bundle generated from 50,000 input rows",
         "verify-bundle artifact-integrity pass returns rc=0 even on a consistent FAIL bundle",
         "dataset quality verdict", "flags configured baseline differences", "cannot prove business harm",
+        "Composite foreign keys", "grouped sums", "bisect_right", "<= cutpoint", "integer basis points",
+        "total variation distance", "publishes the FAIL bundle before returning exit code 1",
         *TWO_PASS,
     ),
 }
@@ -164,7 +171,7 @@ def check_routes(site, projects):
 # measurements) tied to the reviewed derivatives even if a file is re-hashed.
 FROZEN_MANIFESTS = {
     "media_manifest.json": "795a0dd6752ada334ce728648782e5ec29e8b1fe3a823992c6b88ef03a508b80",
-    "samples_manifest.json": "727ef3de37da0ed57f04fcfd74a836f1c0aa05dd2a9ef2012027eca2ac88e438",
+    "samples_manifest.json": "9030ec14917f0511cadc57d30a906fd1b193997d17a7ef4430ee78a5ebb132a2",
 }
 
 
@@ -191,6 +198,10 @@ def check_outputs(root, projects, pages):
                 name = record["filename"]
                 require_terms(html, (f'href="/assets/samples/{slug}/{name}" download',), slug)
                 require_terms(body, (name, f'{record["bytes"]} bytes', record["sha256"]), slug)
+        if slug == "executive-reporting-engine":
+            pack = f"/assets/samples/{slug}/executive-pack"
+            require_terms(html, (f'<a href="{pack}.pdf"><img src="{pack}-page1.png" '
+                                 'width="1650" height="1275"',), "board preview")
         if slug in EVIDENCE:
             width, height, _ = EVIDENCE[slug]
             for phase in ("before", "after"):
@@ -230,7 +241,8 @@ def verify(root=ROOT):
     return {"projects": len(projects), "files": len(files), "html": len(pages),
             "svg": sum(name.endswith(".svg") for name in files),
             "web_mp4": sum(name.endswith(".mp4") for name in files),
-            "evidence_png": sum(name.endswith(".png") for name in files),
+            "evidence_png": sum(name.startswith("assets/evidence/") for name in files),
+            "preview_png": sum(name.startswith("assets/samples/") and name.endswith(".png") for name in files),
             "samples": sum(name.startswith("assets/samples/") for name in files),
             "min_px": {key: str(value) for key, value in minimum.items()},
             "site_sha256": digest.hexdigest()}

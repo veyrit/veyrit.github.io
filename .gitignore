@@ -16,6 +16,7 @@ dist/
 *.whl
 *.pem
 *.key
+*key*.json
 *.p12
 *.db*
 *.sqlite*

@@ -24,8 +24,13 @@
 <p class="lead">Check a CSV or worksheet against a policy, quarantine rejected rows and apply policy-scoped pseudonymization to selected fields.</p>
 <p>The cleaner validates cells and groups duplicate keys. The scrambler applies keyed rules to accepted rows, checks the results again and publishes a receipt. Unruled columns pass through. Pseudonyms remain linkable within a shared domain and namespace.</p>
 
-<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a></div>
-
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
+<h3>Decide which rows can leave</h3>
+<p>A closed JSON policy sets column types, normalization, key fields and cross-field predicates. The reader rejects XML controls and formula prefixes in text (=, +, -, @, tab or CR). Decimal predicates use 64-digit precision. An order must balance to the cent and ship on or after its order date. If otherwise valid rows share the same normalized composite primary key (order_id, line), every colliding row goes to quarantine. File order cannot decide which one to keep.</p>
+<h3>Preserve the shipping interval</h3>
+<p>The policy separates HMAC-SHA256 uses by purpose. The pseudonym_id rule derives repeatable IDs. The date_shift rule uses rejection sampling to choose an offset for the customer and applies it to both dates. A two-day shipment still takes two days. Comparing shipment dates across customers can give a different ordering.</p>
+<h3>Read and publish bounded files</h3>
+<p>The standard-library XLSX reader caps expansion at 200:1 for members over 64 KiB and XML depth at 32. It rejects &lt;!DOCTYPE declarations, an enabled date1904 epoch and merged cells. On Linux, renameat2(RENAME_NOREPLACE) publishes the directory atomically without replacing an existing destination. The closed-directory verify-receipt check rejects missing or extra files and verifies the output hashes.</p>
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
@@ -56,8 +61,38 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
-
-
+<h3 id="samples">Inspect the synthetic sample</h3>
+<div class="table-scroll" tabindex="0">
+<table><caption>Orders · Shifted dates and rejected rows</caption>
+<thead><tr><th scope="col">Record</th><th scope="col">Scope</th><th scope="col">Outcome</th></tr></thead>
+<tbody><tr><th scope="row">Orders</th><td>20 input rows</td><td>16 accepted · 4 quarantined</td></tr><tr><th scope="row">First accepted row</th><td>2006-08-07 → 2006-08-09</td><td>36.00 + 8.00 = 44.00</td></tr><tr><th scope="row">Source row 5</th><td>order_date</td><td>Expected a valid date in a permitted format.</td></tr><tr><th scope="row">Source row 8</th><td>subtotal</td><td>Fractional digits exceed the declared scale.</td></tr><tr><th scope="row">Source row 13</th><td>predicate:balanced</td><td>Row violates a declared cross-field predicate.</td></tr><tr><th scope="row">Source row 16</th><td>Whole row</td><td>Record width differs from the schema.</td></tr></tbody></table></div>
+<p>The first accepted order keeps its two-day shipping interval. Source row 13 fails the subtotal plus fee check. Open Quarantine in the workbook or the five-column CSV to see each reason and row HMAC. Only clean mode includes the raw JSON array, which begins with the character “[”.</p>
+<p>The sample uses a reproducible synthetic key. The local build runs verify-receipt with that key before discarding it. The public files let you compare hashes and cells. This 20-row example is separate from the 5,000-row stress oracle and the 50,000-row benchmark.</p>
+<h3>Download the sample files</h3>
+<div class="artifact">
+<a href="/assets/samples/data-cleaner-scrambler/scrambled.csv" download>scrambled.csv</a> <span class="file">· 1730 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">7530dd279599bec351ca82ccb00480c6da81b5c8a5725d44a895e580216a0d6d</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/data-cleaner-scrambler/workbook.xlsx" download>workbook.xlsx</a> <span class="file">· 21766 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">9ab1c541b126daebd2bd07a60f13155bdcb3f7be647bde1e396b0286c54cd12f</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/data-cleaner-scrambler/quarantine.csv" download>quarantine.csv</a> <span class="file">· 648 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">31c593c82233dbb3ae5a46554cf67edd9477e141266f075cfe3d4a81d4109e5a</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/data-cleaner-scrambler/receipt.json" download>receipt.json</a> <span class="file">· 1799 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">b0b849c5c93a00eff3c8deffb64a77be6acf4d260d981366b1898a0047556e17</code></div>
+</div>
+<h3>Before and after</h3>
+<div class="evidence"><figure>
+<a href="/assets/evidence/data-cleaner-scrambler/before.png"><img src="/assets/evidence/data-cleaner-scrambler/before.png" width="1000" height="750" loading="lazy" alt="Twelve customer rows and twenty orders include an invalid date, a formula prefix and a row of the wrong width."></a>
+<figcaption><a href="/assets/evidence/data-cleaner-scrambler/before.png">Before · Full image</a></figcaption>
+<div class="digest"><span>Before PNG SHA-256</span><code tabindex="0">9266a8a76744a410983f8b567a5a6ac551bdf639c9750b10d909b7ac5ac2dae0</code></div>
+</figure>
+<figure>
+<a href="/assets/evidence/data-cleaner-scrambler/after.png"><img src="/assets/evidence/data-cleaner-scrambler/after.png" width="1000" height="750" loading="lazy" alt="Nine customers and sixteen orders pass. Three customers and four orders enter quarantine with row HMACs."></a>
+<figcaption><a href="/assets/evidence/data-cleaner-scrambler/after.png">After · Full image</a></figcaption>
+<div class="digest"><span>After PNG SHA-256</span><code tabindex="0">31facb2669567625816b64d61cd6b9c9bdeb5380d42c047ecef00dffca7835f0</code></div>
+</figure></div>
 <h3>Operational limits</h3>
 <p>Date intervals stay exact between dates sharing the same derived entity offset. Cross-entity intervals can shift. The policy determines which identifying values remain.</p>
 <p>Clean mode keeps the original row as a raw JSON array in quarantine. Scramble mode uses HMAC-only quarantine for row contents. Protect clean-mode outputs accordingly.</p>

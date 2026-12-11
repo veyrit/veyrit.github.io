@@ -1,0 +1,75 @@
+{
+  "inspect_dlq": {
+    "admitted_at_unix": 1000,
+    "attempt_count": 1,
+    "data": {
+      "cents": 3100
+    },
+    "dead_lettered_at_unix": 1000,
+    "delivered_at_unix": 0,
+    "delivery_history": [
+      {
+        "attempt_number": 1,
+        "chain_sha256": "fc8b6ea5c2113fa1b9fb76aa587f5e7135643d9d9555f8e5fc1478bde817eae8",
+        "delivery_audit_seq": 4,
+        "event_seq": 4,
+        "http_status": 0,
+        "lease_expires_at_unix": 1015,
+        "lease_token": "74e5b034db728fd8eb1d8b3b7cb104d7",
+        "next_attempt_at_unix": 0,
+        "prev_chain_sha256": "9ac4c3408bb442df6c25e2caafcadcf71f977c85c680d124a4458c5066996a3c",
+        "reason_code": "LEASE_ACQUIRED",
+        "recorded_at_unix": 1000,
+        "transition": "leased",
+        "worker_id": "demo-worker"
+      },
+      {
+        "attempt_number": 1,
+        "chain_sha256": "200def881c83ae3fad0eff5064e9fa6776b07c1221aeddc57ba2f12b871643c0",
+        "delivery_audit_seq": 5,
+        "event_seq": 4,
+        "http_status": 422,
+        "lease_expires_at_unix": 0,
+        "lease_token": "74e5b034db728fd8eb1d8b3b7cb104d7",
+        "next_attempt_at_unix": 0,
+        "prev_chain_sha256": "fc8b6ea5c2113fa1b9fb76aa587f5e7135643d9d9555f8e5fc1478bde817eae8",
+        "reason_code": "TARGET_HTTP_4XX",
+        "recorded_at_unix": 1000,
+        "transition": "dead_lettered",
+        "worker_id": "demo-worker"
+      }
+    ],
+    "delivery_state": "dead_lettered",
+    "dlq_count": 1,
+    "duplicate_count": 0,
+    "entity_id": "order-3",
+    "entity_type": "record",
+    "event_seq": 4,
+    "event_type": "record.updated",
+    "idempotency_key": "order:poison",
+    "ingress_kind": "poll",
+    "key_id": "current",
+    "last_error_code": "TARGET_HTTP_4XX",
+    "last_http_status": 422,
+    "lease_expires_at_unix": 0,
+    "lease_owner": "",
+    "lease_token": "",
+    "next_attempt_at_unix": 0,
+    "occurred_at_unix": 1000,
+    "ordering_namespace": "orders",
+    "payload_sha256": "64d3e5e355073340ca056f74af430d2eb5c51e510e09179bc0cbd93ad400a78d",
+    "replay_generation": 1,
+    "signature_timestamp": 1000,
+    "source_id": "orders_poll",
+    "source_sequence": 1,
+    "terminal_reason_code": "PERMANENT_TARGET_REJECTION"
+  },
+  "operator": "demo-operator",
+  "replay_dlq": {
+    "delivery_audit_seq": 7,
+    "delivery_head_chain_sha256": "4a64940fc30b43c75c5903784f34e8fbba0fb087045762ad7d7b50dc8e65cb69",
+    "dlq_count": 1,
+    "event_seq": 4,
+    "state_after": "pending"
+  }
+}

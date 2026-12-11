@@ -177,6 +177,15 @@ def publish(relative, data):
 
 
 def main():
+    from samples_gate import parse_json
+    # Refresh only the flagship prefix of the shared manifest.
+    path = ROOT / "data/samples_manifest.json"
+    if path.is_symlink() or path.parent.is_symlink():
+        raise ValueError("unsafe sample manifest")
+    existing = parse_json(path.read_bytes())["samples"] if path.exists() else []
+    if len(existing) not in (0, 11, 26):
+        raise ValueError("unexpected existing sample count")
+    utilities = existing[11:]
     outputs, samples = {}, []
     with TemporaryDirectory(dir="/tmp", prefix="veyrit-samples-") as tmp:
         for project in load_registry(ROOT)[:4]:
@@ -189,7 +198,7 @@ def main():
                 outputs.update(evidence(project))
     for relative, data in outputs.items():
         publish(relative, data)
-    encoded = json.dumps({"samples": samples}, indent=2, allow_nan=False) + "\n"
+    encoded = json.dumps({"samples": samples + utilities}, indent=2, allow_nan=False) + "\n"
     publish("data/samples_manifest.json", encoded.encode("utf-8"))
     print(f"Verified {len(samples)} samples and {len(outputs) - len(samples)} evidence images")
 
