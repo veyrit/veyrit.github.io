@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ops Pipeline Dashboard · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Ops Pipeline Dashboard</h1>
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>Stdlib only</span></div>
+<p class="counts">Synthetic data · 117 tests passed · 75 mutations killed</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">Reconcile orders, prices, inventory and returns in SQLite. A batch receipt keeps a replay of the same four feeds from counting the orders twice.</p>
+<p>The runner checks the four feed hashes against a manifest. One transaction records the facts and receipt together. A read-only report supplies the published dashboard.</p>
+<p class="snapshot">Explore the <a href="https://veyrit.github.io/ops-pipeline-dashboard/">published interactive snapshot (2026-12-03 data vintage)</a>.</p>
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Inspect the four inputs.</li>
+<li>Check their manifest hashes.</li>
+<li>Commit the batch in SQLite.</li>
+<li>Replay the same batch and compare receipts.</li>
+<li>Filter the exported evidence rows.</li></ol>
+<a class="action" href="https://github.com/veyrit/ops-pipeline-dashboard/releases/download/v1.0.0/ops-pipeline-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">ops-pipeline-walkthrough.mp4 · 2194457 bytes · 52.000000 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">4c7f99324ad74b80f8a25fdbf6a5124a1815204b8b3a1ee35821ba89b9d493e3</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/ops-pipeline-dashboard-architecture.svg" alt="Architecture of Ops Pipeline Dashboard from input to verified output">
+<figcaption><a href="/assets/diagrams/ops-pipeline-dashboard-architecture.svg">Open full diagram</a> · 5443 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">fcf1588359a402436f7d4eda4224c7c2fcc374517f28037db7983bd157b98cf8</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>Client-side filters narrow evidence rows while headline KPIs and the chart retain full dataset totals. The published snapshot reads exported data and has no connection to a running warehouse.</p>
+<h3>Benchmark evidence</h3>
+<p>Each of 3 trials started with a fresh warehouse and a synthetic batch of 111,000 records (100,000 orders).</p>
+<p>Huawei medians at commit <code tabindex="0">43326e7e6484a63c508e399a78b5737198200166</code> were <strong>1,132.596 ms</strong> for the first batch, <strong>598.160 ms</strong> for identical replay, <strong>326.722 ms</strong> for the read-only report and <strong>317.902 ms</strong> for static export.</p>
+<p>Lenovo Debian 13 medians at commit <code tabindex="0">b2e6b71fe227804e0c4e4376e19ee87fb8f43993</code> were <strong>852.410 ms</strong>, <strong>446.557 ms</strong>, <strong>234.999 ms</strong> and <strong>240.685 ms</strong> respectively.</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/ops-pipeline-dashboard/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p>117 tests passed · 75 mutations killed</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">b2e6b71fe227804e0c4e4376e19ee87fb8f43993</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">3c5345ce6bcc6206c55e017c74927b8a731e547c</code></div>
+<p class="file">ops_pipeline_dashboard-1.0.0-py3-none-any.whl · 51074 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">365c9311d7dab114be996ee2b4d60273d8205342191f89d57bbea758529d6fe3</code></div>
+<p>Command ops-pipeline. This package uses only the CPython 3.13 standard library.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/ops-pipeline-dashboard.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = b2e6b71fe227804e0c4e4376e19ee87fb8f43993
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 3c5345ce6bcc6206c55e017c74927b8a731e547c
+echo &#x27;fcf1588359a402436f7d4eda4224c7c2fcc374517f28037db7983bd157b98cf8  docs/architecture.svg&#x27; | sha256sum -c -
+python3.13 -I -B scripts/architecture.py --check
+python3.13 -I -B scripts/build_wheel.py --verify
+)</code></pre>
+<a href="https://github.com/veyrit/ops-pipeline-dashboard/tree/b2e6b71fe227804e0c4e4376e19ee87fb8f43993">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

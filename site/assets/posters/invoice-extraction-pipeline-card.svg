@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#f5e8d6" stroke="#102e38" stroke-width="0"/>
+<line x1="30" y1="40" x2="50" y2="40" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<line x1="40" y1="30" x2="40" y2="50" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<line x1="30" y1="448" x2="50" y2="448" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<line x1="40" y1="438" x2="40" y2="458" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<line x1="910" y1="40" x2="930" y2="40" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<line x1="920" y1="30" x2="920" y2="50" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<line x1="910" y1="448" x2="930" y2="448" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<line x1="920" y1="438" x2="920" y2="458" stroke="#768e89" stroke-width="2" stroke-linecap="round"/>
+<polygon points="159,70 359,70 422,133 422,413 159,413" fill="#102e38" stroke="#102e38" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="148,60 348,60 411,123 411,403 148,403" fill="#ffffff" stroke="#102e38" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="348,60 348,123 411,123" fill="#ffba62" stroke="#102e38" stroke-width="4" stroke-linejoin="round"/>
+<rect x="176" y="93" width="66" height="36" rx="0" fill="#0f685a" stroke="#102e38" stroke-width="0"/>
+<line x1="176" y1="151" x2="279" y2="151" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<rect x="176" y="188" width="207" height="24" rx="4" fill="#dee7e4" stroke="#102e38" stroke-width="0"/>
+<line x1="188" y1="200" x2="245" y2="200" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="335" y1="200" x2="371" y2="200" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<rect x="176" y="226" width="207" height="24" rx="4" fill="#dee7e4" stroke="#102e38" stroke-width="0"/>
+<line x1="188" y1="238" x2="245" y2="238" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="335" y1="238" x2="371" y2="238" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<rect x="176" y="264" width="207" height="24" rx="4" fill="#dee7e4" stroke="#102e38" stroke-width="0"/>
+<line x1="188" y1="276" x2="245" y2="276" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="335" y1="276" x2="371" y2="276" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="176" y1="315" x2="383" y2="315" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<rect x="279" y="336" width="104" height="34" rx="0" fill="#ffba62" stroke="#102e38" stroke-width="3"/>
+<line x1="411" y1="238" x2="620" y2="238" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="620" y1="141" x2="620" y2="335" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="620" y1="141" x2="693" y2="141" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="680" y1="129" x2="693" y2="141" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="680" y1="153" x2="693" y2="141" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="620" y1="335" x2="693" y2="335" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="680" y1="323" x2="693" y2="335" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="680" y1="347" x2="693" y2="335" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<polygon points="523,162 599,238 523,314 447,238" fill="#92d9ba" stroke="#102e38" stroke-width="4" stroke-linejoin="round"/>
+<line x1="498" y1="224" x2="548" y2="224" stroke="#102e38" stroke-width="8" stroke-linecap="round"/>
+<line x1="498" y1="252" x2="548" y2="252" stroke="#102e38" stroke-width="8" stroke-linecap="round"/>
+<circle cx="771" cy="141" r="56" fill="#0f685a" stroke="#102e38" stroke-width="4"/>
+<line x1="755" y1="141" x2="767" y2="153" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+<line x1="767" y1="153" x2="789" y2="128" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+<circle cx="771" cy="335" r="56" fill="#ffba62" stroke="#102e38" stroke-width="4"/>
+<line x1="771" y1="307" x2="771" y2="339" stroke="#102e38" stroke-width="10" stroke-linecap="round"/>
+<circle cx="771" cy="360" r="6" fill="#102e38" stroke="#102e38" stroke-width="0"/>
+<line x1="30" y1="486" x2="930" y2="486" stroke="#102e38" stroke-width="2" stroke-linecap="round"/>
+<line x1="313" y1="542" x2="343" y2="542" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="330" y1="530" x2="343" y2="542" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="330" y1="554" x2="343" y2="542" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="617" y1="542" x2="647" y2="542" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="634" y1="530" x2="647" y2="542" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<line x1="634" y1="554" x2="647" y2="542" stroke="#102e38" stroke-width="4" stroke-linecap="round"/>
+<text x="176" y="551" text-anchor="middle" font-family="monospace" font-size="25" font-weight="bold" fill="#102e38">TEXT / PDF</text>
+<text x="480" y="551" text-anchor="middle" font-family="monospace" font-size="25" font-weight="bold" fill="#102e38">TAX CHECK</text>
+<text x="784" y="551" text-anchor="middle" font-family="monospace" font-size="25" font-weight="bold" fill="#102e38">ROUTING</text>
+</svg>

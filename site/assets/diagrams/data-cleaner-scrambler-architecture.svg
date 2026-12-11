@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="864" viewBox="0 0 1000 864" role="img" aria-labelledby="title desc">
+<title id="title">Single-dataset validation and pseudonymisation</title>
+<desc id="desc">An operator supplies a policy, private key and output parent. One CSV or worksheet is admitted and validated. Accepted rows can be scrambled. Receipts bind the published artifacts.</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526778"/></marker></defs>
+<rect width="1000" height="864" fill="#fafaf7"/>
+<g font-family="sans-serif" fill="#172b39">
+<text x="30" y="37" font-size="27" font-weight="700" fill="#172b39">From one source table to a verifiable release</text>
+<rect x="24" y="59" width="952" height="76" fill="#eef6ef" stroke="#577c60" stroke-dasharray="7 4" rx="8"/>
+<text x="42" y="86" font-size="18" font-weight="700" fill="#28563b">Operator trust boundary</text>
+<text x="42" y="114" font-size="16" font-weight="400" fill="#172b39">Schema and policy ID</text>
+<text x="362" y="114" font-size="16" font-weight="400" fill="#172b39">Private key (scramble only)</text>
+<text x="699" y="114" font-size="16" font-weight="400" fill="#172b39">Trusted output parent</text>
+<rect x="28" y="160" width="288" height="89" rx="7" stroke="#78909c" fill="#ffffff"/>
+<text x="44" y="187" font-size="18" font-weight="700" fill="#172b39">Policy admission</text>
+<text x="44" y="212" font-size="15" font-weight="400" fill="#172b39">Bounded regular file, strict JSON</text>
+<text x="44" y="233" font-size="15" font-weight="400" fill="#172b39">Closed policy and schema</text>
+<rect x="340" y="160" width="268" height="89" rx="7" stroke="#78909c" fill="#ffffff"/>
+<text x="356" y="187" font-size="18" font-weight="700" fill="#172b39">CSV admission</text>
+<text x="356" y="212" font-size="15" font-weight="400" fill="#172b39">UTF-8, BOM policy, no NUL</text>
+<text x="356" y="233" font-size="15" font-weight="400" fill="#172b39">Quotes, header and limits</text>
+<rect x="632" y="160" width="340" height="89" rx="7" stroke="#78909c" fill="#ffffff"/>
+<text x="648" y="187" font-size="18" font-weight="700" fill="#172b39">XLSX admission</text>
+<text x="648" y="212" font-size="15" font-weight="400" fill="#172b39">ZIP sizes, ratio, paths and links</text>
+<text x="648" y="233" font-size="15" font-weight="400" fill="#172b39">XML depth, DTD ban, sheet links and grid</text>
+<path d="M172 249V264H802V249 M474 249V264" stroke="#526778" stroke-width="2" fill="none"/>
+<path d="M172 264V277" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="280" width="288" height="89" rx="7" stroke="#78909c" fill="#ffffff"/>
+<text x="44" y="307" font-size="18" font-weight="700" fill="#172b39">Per-cell validation</text>
+<text x="44" y="332" font-size="15" font-weight="400" fill="#172b39">Formula and XML character guards</text>
+<text x="44" y="353" font-size="15" font-weight="400" fill="#172b39">Types, bounds and exact decimals</text>
+<rect x="337" y="280" width="282" height="89" rx="7" stroke="#78909c" fill="#ffffff"/>
+<text x="353" y="307" font-size="18" font-weight="700" fill="#172b39">Row predicates</text>
+<text x="353" y="332" font-size="15" font-weight="400" fill="#172b39">compare, sum_equals, require_if</text>
+<text x="353" y="353" font-size="15" font-weight="400" fill="#172b39">First failure sets the diagnostic</text>
+<rect x="632" y="280" width="340" height="89" rx="7" stroke="#78909c" fill="#ffffff"/>
+<text x="648" y="307" font-size="18" font-weight="700" fill="#172b39">Normalized primary key</text>
+<text x="648" y="332" font-size="15" font-weight="400" fill="#172b39">Group passing rows by their key</text>
+<text x="648" y="353" font-size="15" font-weight="400" fill="#172b39">Quarantine the entire duplicate group</text>
+<path d="M316 324H334" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M619 324H629" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="29" y="408" font-size="19" font-weight="700" fill="#172b39">Clean / quarantine split</text>
+<path d="M802 369V396H501V422" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="427" width="448" height="89" rx="7" stroke="#78909c" fill="#eff5fa"/>
+<text x="44" y="454" font-size="18" font-weight="700" fill="#172b39">Clean mode</text>
+<text x="44" y="479" font-size="15" font-weight="400" fill="#172b39">Accepted normalized cells → clean.csv</text>
+<text x="44" y="500" font-size="15" font-weight="400" fill="#172b39">Quarantine includes the original row as JSON.</text>
+<rect x="516" y="427" width="456" height="89" rx="7" stroke="#78909c" fill="#edf6f0"/>
+<text x="532" y="454" font-size="18" font-weight="700" fill="#172b39">Optional keyed scrambler</text>
+<text x="532" y="479" font-size="14" font-weight="400" fill="#172b39">Owner-only, single-link key admission</text>
+<text x="532" y="500" font-size="14" font-weight="400" fill="#172b39">HMAC-SHA256 subkeys by purpose and domain</text>
+<path d="M501 422H252V425" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M501 422H745V425" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M745 516V539" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="516" y="542" width="456" height="110" rx="7" stroke="#78909c" fill="#edf6f0"/>
+<text x="532" y="569" font-size="18" font-weight="700" fill="#172b39">Apply rules, then validate again</text>
+<text x="532" y="594" font-size="14" font-weight="400" fill="#172b39">pseudonym_id, email, date_shift, decimal_perturb, redact</text>
+<text x="532" y="615" font-size="14" font-weight="400" fill="#172b39">Recheck schema, predicates and key uniqueness.</text>
+<text x="532" y="636" font-size="14" font-weight="400" fill="#172b39">Quarantine records a keyed row digest.</text>
+<path d="M252 516V682" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M745 652V682" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="685" width="944" height="89" rx="7" stroke="#78909c" fill="#ffffff"/>
+<text x="44" y="712" font-size="18" font-weight="700" fill="#172b39">Atomic publication in the trusted parent</text>
+<text x="44" y="737" font-size="15" font-weight="400" fill="#172b39">Stage 0600 CSVs, optional workbook and receipt in a private 0700 directory. Re-hash the source and fsync.</text>
+<text x="44" y="758" font-size="15" font-weight="400" fill="#172b39">Publish with Linux renameat2(RENAME_NOREPLACE) and sync the parent.</text>
+<path d="M500 774V792" stroke="#526778" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="46" y="817" font-size="19" font-weight="700" fill="#172b39">verify-receipt</text>
+<text x="217" y="817" font-size="15" font-weight="400" fill="#172b39">Check inventory, sizes and SHA-256. Scramble receipts also require the key and HMAC.</text>
+<text x="217" y="842" font-size="15" font-weight="400" fill="#172b39">An optional policy binds the receipt to the supplied contract.</text>
+</g></svg>

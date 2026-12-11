@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data QA Harness · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Data QA Harness</h1>
+<div class="badges"><span>Tier 2 · v1.0.0</span><span>Stdlib only</span></div>
+<p class="counts">Synthetic data · 922 tests passed · 298 mutations killed</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">Catch missing keys, inconsistent totals and distribution changes before a batch moves downstream. The harness checks related CSV tables against a contract and baseline.</p>
+<p>The contract defines field types, keys and equations across tables. For drift, the harness compares a candidate batch with a frozen reference. Statistical drift flags configured baseline differences and cannot prove business harm.</p>
+
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Read the contract and table bindings.</li>
+<li>Check keys and cross-table totals.</li>
+<li>Save a reference baseline.</li>
+<li>Inspect differences in the next batch.</li>
+<li>Check the bundle and read the quality verdict separately.</li></ol>
+<a class="action" href="https://github.com/veyrit/data-qa-harness/releases/download/v1.0.0/data-qa-harness-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">data-qa-harness-walkthrough.mp4 · 4610354 bytes · 52.000000 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">0e19eedcf405793bf174cf050fbfc495e3bf358c75864b014805acd1fffa67a6</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/data-qa-harness-architecture.svg" alt="Architecture of Data QA Harness from input to verified output">
+<figcaption><a href="/assets/diagrams/data-qa-harness-architecture.svg">Open full diagram</a> · 4722 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">628f580c484993f4f7f45e6d135c6af91e523eba2d47718bf98b4fc428c2f257</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>The harness uses 10 lower order-statistic quantiles (p10..p90 plus p95). For each percentile q it reads the sorted value at the 0-indexed position (q * (n - 1)) // 100.</p>
+<p>A verify-bundle artifact-integrity pass returns rc=0 even on a consistent FAIL bundle. The dataset quality verdict inside the bundle can still block release.</p>
+<p>Under trusted-parent and stable-input assumptions, two-pass verification detects tested metadata, closed-inventory, and byte changes between passes, including 4 ms coarse-clock simulations. Files can still change outside those checks. The verifier takes no atomic multi-file filesystem snapshot and offers no universal kernel guarantee.</p>
+<h3>Benchmark evidence</h3>
+<p>The 50,000-row, 4-table stress oracle has SHA-256 <code tabindex="0">432fca81cfc8463f670060b8a260cff08cc2619a7fcbd1dd036a71dbb8776e90</code>.</p>
+<p>The 3-trial, 50,000-row Huawei benchmark at commit <code tabindex="0">409eecf0a6030910da85d9a31f38f3318fa46bbc</code> measured <strong>2,122 ms</strong> for check_tables (23,559 rows/s, 68,912 KiB), <strong>3,419 ms</strong> for snapshot_baseline (14,623 rows/s, 69,172 KiB) and <strong>3,782 ms</strong> for check_regression (13,220 rows/s, 79,244 KiB).</p>
+<p>Verifying the 3-file regression bundle generated from 50,000 input rows took <strong>1,027 ms</strong> (57,840 KiB peak RSS).</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/data-qa-harness/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p>922 tests passed · 298 mutations killed</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">409eecf0a6030910da85d9a31f38f3318fa46bbc</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">5fe82c703b3308294433adef918f444e21c3d8b5</code></div>
+<p class="file">data_qa_harness-1.0.0-py3-none-any.whl · 110688 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">7822503edb47e7acda0f8e5ae9cdff8a05ffe96c1e9a69447a07635d606f3619</code></div>
+<p>Command data-qa. This package uses only the CPython 3.13 standard library.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/data-qa-harness.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = 409eecf0a6030910da85d9a31f38f3318fa46bbc
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 5fe82c703b3308294433adef918f444e21c3d8b5
+echo &#x27;628f580c484993f4f7f45e6d135c6af91e523eba2d47718bf98b4fc428c2f257  docs/architecture.svg&#x27; | sha256sum -c -
+python3.13 -I -B scripts/verify_candidate.py
+)</code></pre>
+<a href="https://github.com/veyrit/data-qa-harness/tree/409eecf0a6030910da85d9a31f38f3318fa46bbc">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

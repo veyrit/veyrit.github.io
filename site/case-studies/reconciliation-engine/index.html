@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconciliation Engine · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Reconciliation Engine</h1>
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>openpyxl==3.1.5</span></div>
+<p class="counts">Synthetic data · 163 tests passed · 4 mutations killed</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">Find differences between two CSV ledgers. The engine matches rows in memory using USD integer cents and writes the results to an XLSX workbook.</p>
+<p>A matching grand total can hide individual discrepancies. The engine groups records by declared keys, compares the amounts and records coverage alongside the outcomes. A manifest ties the export to the exact bytes of both inputs.</p>
+
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Identify the two source ledgers.</li>
+<li>Choose the key and amount columns.</li>
+<li>Compare the rows in cents.</li>
+<li>Trace exceptions back to the source rows.</li>
+<li>Check the workbook against its manifest.</li></ol>
+<a class="action" href="https://github.com/veyrit/reconciliation-engine/releases/download/v1.0.0/Example-1-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">Example-1-walkthrough.mp4 · 2198428 bytes · 51.966667 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">7fe68f9403b3604de413de12ccb20cee6208903e7f26f8b423fc3cfa151f675b</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/reconciliation-engine-architecture.svg" alt="Architecture of Reconciliation Engine from input to verified output">
+<figcaption><a href="/assets/diagrams/reconciliation-engine-architecture.svg">Open full diagram</a> · 5380 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">8c071d50f06458383d438fda0fd88c9a26c93b8f8ca459a62273ec5672d1edb2</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>The write-only XLSX export uses openpyxl==3.1.5. A shared sheet limits the workbook to 1,048,575 source rows across both files after the header. The benchmark used 100,000 rows per side. The matching step holds both ledgers in memory.</p>
+<p>Reordering rows or columns preserves matching outcomes. The original input hashes can change, and the engine makes no promise of identical XLSX archive bytes.</p>
+<h3>Benchmark evidence</h3>
+<p>The write-only XLSX export used 100,000 synthetic rows per side at commit <code tabindex="0">ac632062ef5378dd0dae3bf6e663c08dcdc10822</code>.</p>
+<p>The Huawei 3-trial median was <strong>57.883 s</strong> (3,455.3 input rows/s, 378.3 MiB peak CLI RSS), compared with a baseline of <strong>65.203 s</strong> and 1,197.4 MiB.</p>
+<p>A single observation on Lenovo Debian 13 took <strong>44.086 s</strong> (4,536.6 input rows/s, 376.2 MiB peak CLI RSS).</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/reconciliation-engine/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p>163 tests passed · 4 mutations killed</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">bfc701ef08d025b62b3740d7251ba56211e2a1b9</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">d501289665512430ac8cf9ff01606a79ce410a63</code></div>
+<p class="file">veyrit_reconciliation_engine-1.0.0-py3-none-any.whl · 19517 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">c990bdacfba5d190e41272d2c6f76484a2701be40acf8b17901f1dd0568532f4</code></div>
+<p>Command veyrit-reconcile. The CSV parser and reconciliation core use the CPython standard library. The XLSX export requirements also pin et_xmlfile==2.0.0.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory. Before running setup, export PIP_FIND_LINKS as the absolute directory of local wheels matching requirements-build.txt and requirements-export.txt.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/reconciliation-engine.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = bfc701ef08d025b62b3740d7251ba56211e2a1b9
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = d501289665512430ac8cf9ff01606a79ce410a63
+echo &#x27;8c071d50f06458383d438fda0fd88c9a26c93b8f8ca459a62273ec5672d1edb2  docs/architecture.svg&#x27; | sha256sum -c -
+bash scripts/setup.sh
+repo=&quot;$PWD&quot;
+cd ..
+&quot;$repo/.venv/bin/python&quot; -I -B &quot;$repo/tests/verify_installed.py&quot; &quot;$repo/tests/fixtures/synthetic&quot;
+)</code></pre>
+<a href="https://github.com/veyrit/reconciliation-engine/tree/bfc701ef08d025b62b3740d7251ba56211e2a1b9">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

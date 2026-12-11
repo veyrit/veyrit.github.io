@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 876" width="1200" height="876" role="img" aria-labelledby="title description">
+<title id="title">Zero-Trust MCP connector architecture</title>
+<desc id="description">Follow one local request from the host through the policy gate and read-only query to the SQLite snapshot. The ledger syncs the decision before the reply. The client validates returned data. A separate custodian retains checkpoints.</desc>
+<rect width="1200" height="876" fill="#f2f4f1"/>
+<g font-family="sans-serif" fill="#142f39">
+<rect x="0" y="0" width="1200" height="116" rx="0" fill="#142f39"/>
+<text x="42" y="39" font-size="17" font-weight="700" fill="#adead9">ZERO-TRUST MCP  /  SYSTEM ARCHITECTURE</text>
+<text x="40" y="89" font-size="39" font-weight="700" fill="#ffffff">One request through the local connector</text>
+<g id="host-to-policy" fill="#25645e">
+<path d="M 105 261 V 286" fill="none" stroke="#25645e" stroke-width="3"/>
+<path d="M 99 284 l 6 11 6 -11 z"/>
+</g>
+<g id="policy-to-engine" fill="#25645e">
+<path d="M 105 419 V 444" fill="none" stroke="#25645e" stroke-width="3"/>
+<path d="M 99 442 l 6 11 6 -11 z"/>
+</g>
+<g id="engine-to-snapshot" fill="#25645e">
+<path d="M 105 627 V 652" fill="none" stroke="#25645e" stroke-width="3"/>
+<path d="M 99 650 l 6 11 6 -11 z"/>
+</g>
+<g id="gate-to-ledger" fill="#25645e">
+<path d="M 745 355 H 815" fill="none" stroke="#25645e" stroke-width="3"/>
+<path d="M 813 348 l 12 7 -12 7 z"/>
+</g>
+<g id="ledger-to-host" fill="#25645e">
+<path d="M 900 295 V 200 H 758" fill="none" stroke="#25645e" stroke-width="3"/>
+<path d="M 760 193 l -12 7 12 7 z"/>
+</g>
+<text x="917" y="184" font-size="17" font-weight="700" fill="#225951">Synced decision</text>
+<text x="917" y="208" font-size="17" font-weight="400" fill="#225951">releases reply</text>
+<g id="host">
+<rect x="40" y="139" width="706" height="122" rx="8" fill="#cad6d0"/>
+<rect x="41" y="140" width="704" height="120" rx="7" fill="#ffffff"/>
+<rect x="61" y="155" width="47" height="30" rx="3" fill="#d7ece1"/>
+<text x="72" y="177" font-size="18" font-weight="700" fill="#145247">01</text>
+<text x="123" y="179" font-size="27" font-weight="700" fill="#142f39">MCP Host / Client Session</text>
+<text x="63" y="210" font-size="17" font-weight="400" fill="#344d56">stdio JSON-RPC 2.0  ·  2026-07-28  ·  16 KiB frame  /  256 KiB reply</text>
+<text x="63" y="234" font-size="17" font-weight="400" fill="#344d56">32-level JSON depth  ·  Full discovery, catalog and result validation</text>
+</g>
+<g id="policy">
+<rect x="40" y="295" width="706" height="124" rx="8" fill="#cad6d0"/>
+<rect x="41" y="296" width="704" height="122" rx="7" fill="#ffffff"/>
+<rect x="61" y="311" width="47" height="30" rx="3" fill="#d7ece1"/>
+<text x="72" y="333" font-size="18" font-weight="700" fill="#145247">02</text>
+<text x="123" y="335" font-size="27" font-weight="700" fill="#142f39">Protocol &amp; Dataset Policy Gate</text>
+<text x="63" y="366" font-size="17" font-weight="400" fill="#344d56">Closed params  ·  60/10s tool-call rate limit</text>
+<text x="63" y="390" font-size="17" font-weight="400" fill="#344d56">Private 0600 DatasetPolicy preflight  ·  Region and summary ceiling bounds</text>
+</g>
+<g id="engine">
+<rect x="40" y="453" width="706" height="174" rx="8" fill="#cad6d0"/>
+<rect x="41" y="454" width="704" height="172" rx="7" fill="#ffffff"/>
+<rect x="61" y="469" width="47" height="30" rx="3" fill="#d7ece1"/>
+<text x="72" y="491" font-size="18" font-weight="700" fill="#145247">03</text>
+<text x="123" y="493" font-size="27" font-weight="700" fill="#142f39">Isolated Admission &amp; Query Engine</text>
+<text x="63" y="524" font-size="17" font-weight="400" fill="#344d56">-I -S subprocess: 100-byte binary header probe</text>
+<text x="63" y="548" font-size="17" font-weight="400" fill="#344d56">mode=ro + query_only  ·  Schema-drift inspection in one read transaction</text>
+<text x="63" y="572" font-size="17" font-weight="400" fill="#344d56">Deny-by-default _authorize: block SQLITE_FUNCTION and private reads</text>
+<text x="63" y="596" font-size="17" font-weight="400" fill="#344d56">Excluded from the projection: private_email and contacts</text>
+</g>
+<g id="snapshot">
+<rect x="40" y="661" width="706" height="158" rx="8" fill="#cad6d0"/>
+<rect x="41" y="662" width="704" height="156" rx="7" fill="#ffffff"/>
+<rect x="61" y="677" width="47" height="30" rx="3" fill="#d7ece1"/>
+<text x="72" y="699" font-size="18" font-weight="700" fill="#145247">04</text>
+<text x="123" y="701" font-size="27" font-weight="700" fill="#142f39">Quiescent SQLite Snapshot</text>
+<text x="63" y="732" font-size="17" font-weight="400" fill="#344d56">main.orders  ·  4 public columns: order_id, region, amount_cents, note</text>
+<text x="63" y="756" font-size="17" font-weight="400" fill="#344d56">region_totals: exact Python integer sums checked against int64 bounds</text>
+<text x="63" y="780" font-size="17" font-weight="400" fill="#344d56">Case-study proof compares every raw byte before and after service</text>
+</g>
+<g id="audit">
+<rect x="826" y="295" width="334" height="524" rx="8" fill="#183d46"/>
+<text x="850" y="335" font-size="16" font-weight="700" fill="#adead9">DECISION RECORD</text>
+<text x="850" y="384" font-size="28" font-weight="700" fill="#ffffff">Tamper-Evident</text>
+<text x="850" y="419" font-size="28" font-weight="700" fill="#ffffff">Audit &amp; Recovery</text>
+<rect x="850" y="444" width="285" height="1" rx="0" fill="#80a6a5"/>
+<text x="850" y="482" font-size="20" font-weight="700" fill="#b2eddb">Durable append</text>
+<text x="850" y="511" font-size="16" font-weight="400" fill="#ffffff">0700 directory / 0600 events.jsonl</text>
+<text x="850" y="534" font-size="16" font-weight="400" fill="#ffffff">fsynced before every reply</text>
+<text x="850" y="590" font-size="20" font-weight="700" fill="#b2eddb">External checkpoint ratchet</text>
+<text x="850" y="619" font-size="16" font-weight="400" fill="#ffffff">Verify the retained prefix before</text>
+<text x="850" y="642" font-size="16" font-weight="400" fill="#ffffff">advancing its trusted head.</text>
+<text x="850" y="698" font-size="20" font-weight="700" fill="#b2eddb">Custodian operations</text>
+<text x="850" y="727" font-size="16" font-weight="400" fill="#ffffff">Canonical export, isolated replay</text>
+<text x="850" y="750" font-size="16" font-weight="400" fill="#ffffff">and bounded torn-tail recovery.</text>
+</g>
+</g>
+</svg>

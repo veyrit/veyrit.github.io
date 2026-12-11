@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business operations systems · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<section class="hero">
+<p class="eyebrow">Systems portfolio &nbsp; / &nbsp; CPython 3.13</p>
+<h1>Deterministic systems for <em>business operations.</em></h1>
+<p class="lead">Financial reconciliation, reliable sync, executive reporting and guardrailed AI data infrastructure. Explore how each system works and where its guarantees end.</p>
+<p>Public datasets are 100% synthetic. Six packages use only the CPython 3.13 standard library. The other two each pin one direct runtime dependency.</p>
+</section>
+<dl class="metrics" aria-label="Verification across the eight releases">
+<div><dt>Released systems</dt><dd>8</dd></div>
+<div><dt>Tests passed</dt><dd>2,834</dd></div>
+<div><dt>Mutations killed</dt><dd>1,206</dd></div>
+<div><dt>Project licenses</dt><dd>MIT</dd></div>
+</dl>
+<section class="tier" id="systems">
+<h2><span>Tier 1</span> — End-to-End Systems</h2>
+<div class="grid">
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/reconciliation-engine-card.svg" alt="Reconciliation Engine workflow">
+<div class="info">
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>openpyxl==3.1.5</span></div>
+<h3>Reconciliation Engine</h3>
+<p>Find differences between two CSV ledgers. The engine matches rows in memory using USD integer cents and writes the results to an XLSX workbook.</p>
+
+<p class="counts">163 tests passed · 4 mutations killed</p>
+<div class="links"><a class="action" href="/case-studies/reconciliation-engine/" aria-label="Read case study for Reconciliation Engine">Read case study →</a>
+<a href="https://github.com/veyrit/reconciliation-engine" aria-label="Reconciliation Engine on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/invoice-extraction-pipeline-card.svg" alt="Invoice Extraction Pipeline workflow">
+<div class="info">
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>pypdf==6.21.4</span></div>
+<h3>Invoice Extraction Pipeline</h3>
+<p>Check invoice totals against the source and route exceptions to a reviewer. The parser accepts the documented USD text format and two single-page text-PDF layouts.</p>
+
+<p class="counts">78 tests passed · 86 mutations killed · 151 CLI checks</p>
+<div class="links"><a class="action" href="/case-studies/invoice-extraction-pipeline/" aria-label="Read case study for Invoice Extraction Pipeline">Read case study →</a>
+<a href="https://github.com/veyrit/invoice-extraction-pipeline" aria-label="Invoice Extraction Pipeline on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/ops-pipeline-dashboard-card.svg" alt="Ops Pipeline Dashboard workflow">
+<div class="info">
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>Stdlib only</span></div>
+<h3>Ops Pipeline Dashboard</h3>
+<p>Reconcile orders, prices, inventory and returns in SQLite. A batch receipt keeps a replay of the same four feeds from counting the orders twice.</p>
+<p class="snapshot">Explore the <a href="https://veyrit.github.io/ops-pipeline-dashboard/">published interactive snapshot (2026-12-03 data vintage)</a>.</p>
+<p class="counts">117 tests passed · 75 mutations killed</p>
+<div class="links"><a class="action" href="/case-studies/ops-pipeline-dashboard/" aria-label="Read case study for Ops Pipeline Dashboard">Read case study →</a>
+<a href="https://github.com/veyrit/ops-pipeline-dashboard" aria-label="Ops Pipeline Dashboard on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/zero-trust-mcp-card.svg" alt="Zero-Trust MCP workflow">
+<div class="info">
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>Stdlib only</span></div>
+<h3>Zero-Trust MCP</h3>
+<p>Two fixed read-only tools, list_orders and region_totals, query a local SQLite rollback-journal snapshot. The connector accepts only those operations.</p>
+
+<p class="counts">306 tests passed · 226 mutations killed</p>
+<div class="links"><a class="action" href="/case-studies/zero-trust-mcp/" aria-label="Read case study for Zero-Trust MCP">Read case study →</a>
+<a href="https://github.com/veyrit/zero-trust-mcp" aria-label="Zero-Trust MCP on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+</div>
+</section>
+<section class="tier" id="utilities">
+<h2><span>Tier 2</span> — Focused Specialist Utilities</h2>
+<div class="grid">
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/data-cleaner-scrambler-card.svg" alt="Data Cleaner &amp; Scrambler workflow">
+<div class="info">
+<div class="badges"><span>Tier 2 · v1.0.0</span><span>Stdlib only</span></div>
+<h3>Data Cleaner &amp; Scrambler</h3>
+<p>Check a CSV or worksheet against a policy, quarantine rejected rows and apply policy-scoped pseudonymization to selected fields.</p>
+
+<p class="counts">399 tests passed · 135 mutations killed</p>
+<div class="links"><a class="action" href="/case-studies/data-cleaner-scrambler/" aria-label="Read case study for Data Cleaner &amp; Scrambler">Read case study →</a>
+<a href="https://github.com/veyrit/data-cleaner-scrambler" aria-label="Data Cleaner &amp; Scrambler on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/webhook-sync-bridge-card.svg" alt="Webhook Sync Bridge workflow">
+<div class="info">
+<div class="badges"><span>Tier 2 · v1.0.1</span><span>Stdlib only</span></div>
+<h3>Webhook Sync Bridge</h3>
+<p>SQLite queues signed events for retry. After a post-POST worker crash, preventing a duplicate target side effect requires the target receiver to persist and honor Idempotency-Key atomically with the effect.</p>
+
+<p class="counts">403 tests passed · 169/169 mutations killed</p>
+<div class="links"><a class="action" href="/case-studies/webhook-sync-bridge/" aria-label="Read case study for Webhook Sync Bridge">Read case study →</a>
+<a href="https://github.com/veyrit/webhook-sync-bridge" aria-label="Webhook Sync Bridge on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/executive-reporting-engine-card.svg" alt="Executive Reporting Engine workflow">
+<div class="info">
+<div class="badges"><span>Tier 2 · v1.0.0</span><span>Stdlib only</span></div>
+<h3>Executive Reporting Engine</h3>
+<p>Reconcile a ledger with its budget and trace variances across a board report. One calculation supplies the JSON summary, XLSX workbook and PDF.</p>
+
+<p class="counts">446 tests passed · 213 mutations killed</p>
+<div class="links"><a class="action" href="/case-studies/executive-reporting-engine/" aria-label="Read case study for Executive Reporting Engine">Read case study →</a>
+<a href="https://github.com/veyrit/executive-reporting-engine" aria-label="Executive Reporting Engine on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+<article class="card">
+<img class="poster" width="960" height="600" src="/assets/posters/data-qa-harness-card.svg" alt="Data QA Harness workflow">
+<div class="info">
+<div class="badges"><span>Tier 2 · v1.0.0</span><span>Stdlib only</span></div>
+<h3>Data QA Harness</h3>
+<p>Catch missing keys, inconsistent totals and distribution changes before a batch moves downstream. The harness checks related CSV tables against a contract and baseline.</p>
+
+<p class="counts">922 tests passed · 298 mutations killed</p>
+<div class="links"><a class="action" href="/case-studies/data-qa-harness/" aria-label="Read case study for Data QA Harness">Read case study →</a>
+<a href="https://github.com/veyrit/data-qa-harness" aria-label="Data QA Harness on GitHub">GitHub ↗</a></div>
+</div>
+</article>
+</div>
+</section>
+<section id="verification" class="scope">
+<h2>Verification &amp; Scope</h2>
+<p>Counts come from the eight tagged releases. A mutation counts as killed when a test catches an intentional change. Each case study names the exact source revision, links the release recording and lists SHA-256 digests for comparison.</p>
+<p>Timings describe synthetic workloads on the named hosts. Hardware, data and measurement methods differ across projects. Start with the operational limits before applying a result to a different workload.</p>
+</section>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

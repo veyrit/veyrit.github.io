@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Extraction Pipeline · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Invoice Extraction Pipeline</h1>
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>pypdf==6.21.4</span></div>
+<p class="counts">Synthetic data · 78 tests passed · 86 mutations killed · 151 CLI checks</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">Check invoice totals against the source and route exceptions to a reviewer. The parser accepts the documented USD text format and two single-page text-PDF layouts.</p>
+<p>Scans, encrypted PDFs and unsupported layouts go to human review. During local replay the pipeline checks proposed fields against independent source evidence before it recomputes the amounts. Reviewers can use a local SQLite queue.</p>
+
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Inspect the synthetic invoices.</li>
+<li>Extract fields from supported inputs.</li>
+<li>Compare proposed fields with the source.</li>
+<li>Recompute subtotal, tax and total.</li>
+<li>Follow both routes in the batch manifest.</li></ol>
+<a class="action" href="https://github.com/veyrit/invoice-extraction-pipeline/releases/download/v1.0.0/invoice-extraction-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">invoice-extraction-walkthrough.mp4 · 1819323 bytes · 52.033333 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">83dccf385b980bca8c9efd280d206a883739e71fc77d285ddf8fb23ebfde6841</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/invoice-extraction-pipeline-architecture.svg" alt="Architecture of Invoice Extraction Pipeline from input to verified output">
+<figcaption><a href="/assets/diagrams/invoice-extraction-pipeline-architecture.svg">Open full diagram</a> · 3384 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">8628fbd9d59987645412a55bdea75aabc2a91b0bc00dea984c79ac7fd5a190fa</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>Tax rounds at the subtotal with SUBTOTAL_HALF_UP or on each line with PER_LINE_HALF_UP. The offline bootstrap uses vendored pypdf==6.21.4.</p>
+<p>The 800 pass / 400 review split describes synthetic fixture composition. It measures neither OCR nor LLM accuracy. Each timing covers one fresh CLI process with normal OS file caches.</p>
+<h3>Benchmark evidence</h3>
+<p>The 1,200-document synthetic batch ran in one fresh CLI process under normal OS file caches.</p>
+<p>The 800 arithmetic passes and 400 human-review routes reflect the synthetic fixture composition.</p>
+<p>Huawei processed <strong>729.060 docs/s</strong> (74,548 KiB peak RSS) and Lenovo Debian 13 processed <strong>1,019.551 docs/s</strong> (72,764 KiB peak RSS).</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/invoice-extraction-pipeline/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p>78 tests passed · 86 mutations killed · 151 CLI checks</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">7f85fc23d11805d3d9b0da12846c8b7d0960fb78</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">652f0f56839fcbd7afa4c3545db0276db4ef93f9</code></div>
+<p class="file">veyrit_invoice_extraction_pipeline-1.0.0-py3-none-any.whl · 90682 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">1c92b13a0d87ec4cc8eba169f08781246fbb692b40e7e7861f5eba4bad27dac9</code></div>
+<p>Command invoice-pipeline. The local bootstrap includes a vendored pypdf 6.21.4 wheel for offline use. Deterministic local replay costs $0 in API spend.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/invoice-extraction-pipeline.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = 7f85fc23d11805d3d9b0da12846c8b7d0960fb78
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 652f0f56839fcbd7afa4c3545db0276db4ef93f9
+echo &#x27;8628fbd9d59987645412a55bdea75aabc2a91b0bc00dea984c79ac7fd5a190fa  docs/architecture.svg&#x27; | sha256sum -c -
+python3.13 -I -B scripts/bootstrap.py
+.venv/bin/python -I -B scripts/verify_mutations.py
+)</code></pre>
+<a href="https://github.com/veyrit/invoice-extraction-pipeline/tree/7f85fc23d11805d3d9b0da12846c8b7d0960fb78">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

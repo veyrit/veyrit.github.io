@@ -1,0 +1,190 @@
+"""Offline release evidence, geometry, navigation and byte-for-byte publication gate."""
+from hashlib import sha256
+from html import unescape
+import json
+from pathlib import Path
+import re
+import sys
+import unicodedata
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_site
+from html_gate import verify_html
+from registry import load_registry
+from svg_gate import verify_svg
+
+
+BANNED = re.compile(
+    r"zero[- ]defect|bulletproof|100\s*%\s*safe|enterprise[- ]grade|nearest[- ]rank|"
+    r"ten deciles|2\s*\^\s*53\s*-\s*1|275,?267\s*rows\s*/\s*s|deliver once|"
+    r"todo|lorem ipsum|coming soon|live warehouse|universal anonymi[sz]ation|"
+    r"byte-identical .?xlsx|all (?:8|eight) (?:projects|repositories|packages) "
+    r"(?:have zero third-party|use only|are (?:pure )?stdlib)|"
+    r"decimal fractions (?:are )?stored exactly", re.I
+)
+INERT = re.compile(r"(?:javascript|sidecar|file)\s*:|<\s*/?\s*(?:script|iframe|object|embed)\b|"
+                   r"(?:\s|/)on[a-z0-9_-]+\s*=", re.I)
+SECTIONS = (
+    "Problem & Operational Scope", "Walkthrough & 5-Scene Summary", "Architecture Diagram",
+    "Verified Benchmarks, Artifacts & Trust Boundaries", "Clean-Room Reproduction & GitHub Repository",
+)
+TWO_PASS = (
+    "trusted-parent and stable-input assumptions", "tested metadata, closed-inventory, and byte changes "
+    "between passes", "4 ms coarse-clock simulations", "no atomic multi-file filesystem snapshot",
+    "no universal kernel guarantee",
+)
+GUARDS = {
+    "reconciliation-engine": (
+        "two CSV ledgers", "in memory", "USD integer cents", "write-only XLSX", "openpyxl==3.1.5",
+        "1,048,575", "100,000 rows per side", "Reordering rows or columns preserves matching outcomes",
+        "no promise of identical XLSX archive bytes",
+    ),
+    "invoice-extraction-pipeline": (
+        "documented USD text format", "two single-page text-PDF layouts",
+        "Scans, encrypted PDFs and unsupported layouts go to human review",
+        "vendored pypdf==6.21.4", "800 pass / 400 review", "synthetic fixture composition",
+        "neither OCR nor LLM accuracy", "SUBTOTAL_HALF_UP", "PER_LINE_HALF_UP",
+        "one fresh CLI process with normal OS file caches",
+    ),
+    "ops-pipeline-dashboard": (
+        "four feeds", "SQLite", "published interactive snapshot (2026-12-03 data vintage)",
+        "Client-side filters narrow evidence rows", "headline KPIs and the chart retain full dataset totals",
+        "Huawei medians at commit 43326e7e6484a63c508e399a78b5737198200166",
+        "Lenovo Debian 13 medians at commit b2e6b71fe227804e0c4e4376e19ee87fb8f43993",
+    ),
+    "zero-trust-mcp": (
+        "Two fixed read-only tools, list_orders and region_totals", "local SQLite rollback-journal snapshot",
+        "per-process rate limit is 60/10s", "downstream AI host", "user authorization",
+        "trusted out-of-band checkpoint", "Huawei 3-trial p50 of 44.237 ms", "reported 18.141 ms",
+    ),
+    "data-cleaner-scrambler": (
+        "policy-scoped pseudonymization", "between dates sharing the same derived entity offset",
+        "Cross-entity intervals can shift", "Unruled columns pass through",
+        "linkable within a shared domain and namespace", "raw JSON array in quarantine",
+        "HMAC-only quarantine", "5,000-row stress", "50,000-row",
+    ),
+    "webhook-sync-bridge": (
+        "post-POST worker crash", "duplicate target side effect",
+        "target receiver to persist and honor Idempotency-Key atomically with the effect",
+        "v1.0.1", "403 tests passed", "169/169 mutations killed", "historical v1.0.0 Step 4",
+        "5,000-event", "webhook_bridge/*.py runtime logic stayed unchanged",
+        "1.0.1 package metadata changed the wheel hash",
+    ),
+    "executive-reporting-engine": (
+        "exec_report computes in exact integer cents (0 floats)", "±900,719,925,474,099 cents",
+        "53-bit binary64 integer-cent domain", "most decimal fractions approximately in IEEE-754 binary64",
+        "rounded to 2 decimal places", r"visible \uXXXX escapes", "182 ms", "historical Step 4",
+        "pre-two-pass verifier hardening", "4-file report pack generated from 50,000 ledger rows",
+        *TWO_PASS,
+    ),
+    "data-qa-harness": (
+        "10 lower order-statistic quantiles", "p10..p90 plus p95", "0-indexed",
+        "(q * (n - 1)) // 100", "1,027 ms", "3-file regression bundle generated from 50,000 input rows",
+        "verify-bundle artifact-integrity pass returns rc=0 even on a consistent FAIL bundle",
+        "dataset quality verdict", "flags configured baseline differences", "cannot prove business harm",
+        *TWO_PASS,
+    ),
+}
+
+
+def screen(text, name):
+    text = unicodedata.normalize("NFKC", text).translate(str.maketrans("‐‑–—−", "-----"))
+    flat = " ".join("".join(c for c in text if unicodedata.category(c) != "Cf").split())
+    if BANNED.search(flat):
+        raise ValueError(f"prohibited copy in {name}")
+
+
+def require_terms(text, terms, where):
+    for term in terms:
+        if term not in text:
+            raise ValueError(f"{where} missing {term!r}")
+
+
+def check_copy(projects, pages):
+    screen(json.dumps(projects, ensure_ascii=False), "registry")
+    for path, text in pages.items():
+        screen(text, path)
+    home = pages["index.html"]
+    require_terms(home, ("100% synthetic", "Six packages use only", "other two each pin one",
+                         "published interactive snapshot (2026-12-03 data vintage)"), "homepage")
+    for p in projects:
+        slug = p["slug"]
+        path = f"case-studies/{slug}/index.html"
+        text = pages[path]
+        positions = [text.find(heading) for heading in SECTIONS]
+        if -1 in positions or sorted(positions) != positions:
+            raise ValueError(f"{slug} missing or misordered sections")
+        evidence = text[:positions[-1]]
+        for key in ("version", "release_commit", "release_tree", "wheel_filename", "wheel_sha256",
+                    "architecture_svg_sha256", "release_mp4_filename", "release_mp4_sha256", "benchmark_summary"):
+            if p[key] not in evidence:
+                raise ValueError(f"{slug} missing {key}")
+        require_terms(evidence, ("Synthetic data", "Open full diagram", f'{p["tests_passed"]} tests passed',
+                                 f'{p["mutations_killed"]} mutations killed',
+                                 *(f'{p[key]} bytes' for key in ("architecture_svg_bytes", "wheel_bytes",
+                                                                 "release_mp4_bytes"))), slug)
+        require_terms(evidence, GUARDS[slug], slug)
+        if p["order"] in (4, 6):
+            lead = GUARDS[slug][:3] if p["order"] == 6 else GUARDS[slug][:2]
+            require_terms(text[positions[0]:positions[1]], lead, slug)
+            require_terms(home, lead, "homepage")
+        require_terms(text[positions[-1]:], ("git clone", p["release_commit"], "sha256sum -c -"), slug)
+
+
+def check_routes(site, projects):
+    home = (site / "index.html").read_text(encoding="utf-8")
+    if home.count('class="poster"') != 8 or home.count('class="card"') != 8:
+        raise ValueError("expected eight poster cards")
+    for p in projects:
+        slug = p["slug"]
+        repo = "https://github.com/veyrit/" + slug
+        case = f"case-studies/{slug}/"
+        html = (site / case / "index.html").read_text(encoding="utf-8")
+        video = f'{repo}/releases/download/{p["version"]}/{p["release_mp4_filename"]}'
+        diagram = f"/assets/diagrams/{slug}-architecture.svg"
+        require_terms(home, (f'href="/{case}"', f'src="/assets/posters/{slug}-card.svg"',
+                             f'href="{repo}"'), "homepage")
+        require_terms(html, (f'href="{video}"', f'src="{diagram}"', f'href="{diagram}"'), slug)
+        if html.count("<li>") != 5 or html.count("<h2>") != 5:
+            raise ValueError(f"{slug} needs five scenes and five sections")
+        if "live_snapshot_url" in p:
+            for source in (home, html):
+                require_terms(source, (f'href="{p["live_snapshot_url"]}"',), slug)
+
+
+def verify(root=ROOT):
+    projects = load_registry(root)
+    site = root / "site"
+    files = build_site.inventory(site)
+    minimum = {}
+    digest = sha256()
+    for name in sorted(files):
+        content = (site / name).read_bytes()
+        digest.update(name.encode() + b"\0" + sha256(content).digest())
+        raw = content.decode("utf-8")
+        if INERT.search(unescape(raw)):
+            raise ValueError(f"active content or unsafe URI in {name}")
+        if name.endswith(".html"):
+            screen(unescape(raw), name)
+        if name.endswith(".svg"):
+            kind = "diagram" if "/diagrams/" in name else "poster" if "/posters/" in name else "mark"
+            for key, gap in verify_svg(content, kind).items():
+                minimum[key] = min(gap, minimum.get(key, gap))
+    pages = verify_html(site)
+    check_copy(projects, pages)
+    check_routes(site, projects)
+    build_site.build(root, check=True)
+    return {"projects": len(projects), "files": len(files), "html": len(pages),
+            "svg": sum(name.endswith(".svg") for name in files),
+            "min_px": {key: str(value) for key, value in minimum.items()},
+            "site_sha256": digest.hexdigest()}
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(verify(), sort_keys=True))
+    except (OSError, ValueError) as exc:
+        sys.exit(f"Site verification failed — {exc}")
+    print("SITE GATES PASS")

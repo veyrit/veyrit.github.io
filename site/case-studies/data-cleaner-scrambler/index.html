@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Cleaner &amp; Scrambler · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Data Cleaner &amp; Scrambler</h1>
+<div class="badges"><span>Tier 2 · v1.0.0</span><span>Stdlib only</span></div>
+<p class="counts">Synthetic data · 399 tests passed · 135 mutations killed</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">Check a CSV or worksheet against a policy, quarantine rejected rows and apply policy-scoped pseudonymization to selected fields.</p>
+<p>The cleaner validates cells and groups duplicate keys. The scrambler applies keyed rules to accepted rows, checks the results again and publishes a receipt. Unruled columns pass through. Pseudonyms remain linkable within a shared domain and namespace.</p>
+
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Read the input policy.</li>
+<li>Check the source table.</li>
+<li>Separate rejected rows.</li>
+<li>Apply the selected scrambling rules.</li>
+<li>Verify the published receipt.</li></ol>
+<a class="action" href="https://github.com/veyrit/data-cleaner-scrambler/releases/download/v1.0.0/data-cleaner-scrambler-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">data-cleaner-scrambler-walkthrough.mp4 · 4734593 bytes · 52.000000 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">b5931b6f56ea2187ba4d63014e54798c544c9c69be83ed3f90ac19f1865c7c0f</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/data-cleaner-scrambler-architecture.svg" alt="Architecture of Data Cleaner &amp; Scrambler from input to verified output">
+<figcaption><a href="/assets/diagrams/data-cleaner-scrambler-architecture.svg">Open full diagram</a> · 7194 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">fef2fc1e578528997584ef5cba3928edd98dcb333958abff6abb5f5da6c2f9c8</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>Date intervals stay exact between dates sharing the same derived entity offset. Cross-entity intervals can shift. The policy determines which identifying values remain.</p>
+<p>Clean mode keeps the original row as a raw JSON array in quarantine. Scramble mode uses HMAC-only quarantine for row contents. Protect clean-mode outputs accordingly.</p>
+<h3>Benchmark evidence</h3>
+<p>The 5,000-row stress oracle has SHA-256 <code tabindex="0">f779e60ed59fa02a7b771c106f9b51ea66d9a7dec0ff89aacac088076826bef9</code>.</p>
+<p>A separate 50,000-row, 3-trial Huawei benchmark at commit <code tabindex="0">411509dac91550d10a2846fe5b1f6d7b47888428</code> measured <strong>2,662.65 ms</strong> for clean_csv, <strong>13,901.071 ms</strong> for clean_xlsx_write_xlsx, <strong>5,633.925 ms</strong> for scramble_csv and <strong>130.033 ms</strong> for verify_receipt.</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/data-cleaner-scrambler/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p>399 tests passed · 135 mutations killed</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">411509dac91550d10a2846fe5b1f6d7b47888428</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">349d6fcdf1ec53d2de24eafcbb794761817b396e</code></div>
+<p class="file">data_cleaner_scrambler-1.0.0-py3-none-any.whl · 105736 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">3f2d85490905dd1026d2aa8424333268a96f80b9b9e86a12f55aeb4ff63b7d26</code></div>
+<p>Command data-scrambler. This package uses only the CPython 3.13 standard library.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/data-cleaner-scrambler.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = 411509dac91550d10a2846fe5b1f6d7b47888428
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 349d6fcdf1ec53d2de24eafcbb794761817b396e
+echo &#x27;fef2fc1e578528997584ef5cba3928edd98dcb333958abff6abb5f5da6c2f9c8  docs/architecture.svg&#x27; | sha256sum -c -
+python3.13 -I -B scripts/verify_candidate.py
+)</code></pre>
+<a href="https://github.com/veyrit/data-cleaner-scrambler/tree/411509dac91550d10a2846fe5b1f6d7b47888428">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

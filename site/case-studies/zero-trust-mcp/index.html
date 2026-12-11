@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Trust MCP · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Zero-Trust MCP</h1>
+<div class="badges"><span>Tier 1 · v1.0.0</span><span>Stdlib only</span></div>
+<p class="counts">Synthetic data · 306 tests passed · 226 mutations killed</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">Two fixed read-only tools, list_orders and region_totals, query a local SQLite rollback-journal snapshot. The connector accepts only those operations.</p>
+<p>An AI host can request individual orders or a regional sum without writing SQL. The connector checks the request against dataset policy, runs a bounded query and records the decision before replying.</p>
+
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Inspect the local snapshot.</li>
+<li>Discover the two tools over stdio.</li>
+<li>List the permitted orders.</li>
+<li>Compare a regional sum with a denied request.</li>
+<li>Check the audit history against a retained checkpoint.</li></ol>
+<a class="action" href="https://github.com/veyrit/zero-trust-mcp/releases/download/v1.0.0/zero-trust-mcp-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">zero-trust-mcp-walkthrough.mp4 · 4952279 bytes · 52.000000 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">f0608b777ed3fd5663713a2ce37a13f2edbd4d0ae720428320f9696e59dec5c5</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/zero-trust-mcp-architecture.svg" alt="Architecture of Zero-Trust MCP from input to verified output">
+<figcaption><a href="/assets/diagrams/zero-trust-mcp-architecture.svg">Open full diagram</a> · 6445 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">fdfc6020de20109c48bd1e7bf66d5553b2decffaf8d9b298ee18ecdc058e53c3</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>The per-process rate limit is 60/10s (60 tool calls per 10 seconds). The connector does no natural-language SQL generation. The downstream AI host remains responsible for user authorization and for handling returned data.</p>
+<p>Detecting a rewritten audit history depends on an independent custodian keeping a trusted out-of-band checkpoint. The local log alone cannot establish that history.</p>
+<h3>Benchmark evidence</h3>
+<p>At commit <code tabindex="0">b665e66a6ab45865fe00ea2b65d6536d759bdb3b</code>, the 1,000-row region_totals summary over stdio MCP had a Huawei 3-trial p50 of <strong>44.237 ms</strong>.</p>
+<p>Lenovo Debian 13 reported <strong>18.141 ms</strong>.</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/zero-trust-mcp/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p>306 tests passed · 226 mutations killed</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">b665e66a6ab45865fe00ea2b65d6536d759bdb3b</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">517f59bc0fabb54be9a2ff519c4de89a4365c8ba</code></div>
+<p class="file">zero_trust_mcp-1.0.0-py3-none-any.whl · 91085 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">159137ab9c2762e4d17fc4d421d00659e7feecb62ba39284e610a25e8e0c4359</code></div>
+<p>Module zt_mcp. This package uses only the CPython 3.13 standard library.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/zero-trust-mcp.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = b665e66a6ab45865fe00ea2b65d6536d759bdb3b
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 517f59bc0fabb54be9a2ff519c4de89a4365c8ba
+echo &#x27;fdfc6020de20109c48bd1e7bf66d5553b2decffaf8d9b298ee18ecdc058e53c3  docs/architecture.svg&#x27; | sha256sum -c -
+python3.13 -I -B scripts/verify_candidate.py
+)</code></pre>
+<a href="https://github.com/veyrit/zero-trust-mcp/tree/b665e66a6ab45865fe00ea2b65d6536d759bdb3b">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

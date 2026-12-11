@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive Reporting Engine · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Executive Reporting Engine</h1>
+<div class="badges"><span>Tier 2 · v1.0.0</span><span>Stdlib only</span></div>
+<p class="counts">Synthetic data · 446 tests passed · 213 mutations killed</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">Reconcile a ledger with its budget and trace variances across a board report. One calculation supplies the JSON summary, XLSX workbook and PDF.</p>
+<p>A reporting policy fixes the period and account mappings. The engine checks that the totals agree across accounts, segments and regions, then reads back the workbook and PDF before publication.</p>
+
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Inspect ledger and budget inputs.</li>
+<li>Apply the reporting cutoff.</li>
+<li>Trace the profit and loss calculation.</li>
+<li>Compare the workbook and PDF.</li>
+<li>Verify the four files together.</li></ol>
+<a class="action" href="https://github.com/veyrit/executive-reporting-engine/releases/download/v1.0.0/executive-reporting-engine-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">executive-reporting-engine-walkthrough.mp4 · 4516242 bytes · 52.000000 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">2b9acb7386b7087c976a3da9a7f3069fb7a39b648425498ea2f3faa8686d57cb</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/executive-reporting-engine-architecture.svg" alt="Architecture of Executive Reporting Engine from input to verified output">
+<figcaption><a href="/assets/diagrams/executive-reporting-engine-architecture.svg">Open full diagram</a> · 4528 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">f1946ae6ddab40659aec4b5954c6510f3b865e74a8cdf191b121008ae1c68d0b</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>exec_report computes in exact integer cents (0 floats). It bounds values to ±900,719,925,474,099 cents within the 53-bit binary64 integer-cent domain. Spreadsheet applications store most decimal fractions approximately in IEEE-754 binary64 and display them rounded to 2 decimal places.</p>
+<p>Non-ASCII PDF text appears as visible \uXXXX escapes.</p>
+<p>Under trusted-parent and stable-input assumptions, two-pass verification detects tested metadata, closed-inventory, and byte changes between passes, including 4 ms coarse-clock simulations. Files can still change outside those checks. The verifier takes no atomic multi-file filesystem snapshot and offers no universal kernel guarantee.</p>
+<h3>Benchmark evidence</h3>
+<p>The 50,000-row stress oracle has SHA-256 <code tabindex="0">160e6dd56e0ca207db10774c48c1d42089369579382986683ee46563c25ecf50</code>.</p>
+<p>The historical Step 4 benchmark on Huawei used 50,000 rows in 3 trials at commit <code tabindex="0">7c976093c28383a7f756c5de7c5563826688f63c</code> (pre-two-pass verifier hardening).</p>
+<p>It measured <strong>940 ms</strong> for reconcile_json (53,194 rows/s, 70,640 KiB), <strong>962 ms</strong> for build_xlsx (51,969 rows/s, 70,320 KiB) and <strong>1,003 ms</strong> for build_full_pack (49,831 rows/s, 70,504 KiB).</p>
+<p>In that historical Step 4 run, verifying the 4-file report pack generated from 50,000 ledger rows took <strong>182 ms</strong> (27,752 KiB peak RSS).</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/executive-reporting-engine/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p>446 tests passed · 213 mutations killed</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">a2952d0c2e8059f5c3622276bb4b1660064e5ae0</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">72cdec41d4f901c1ed554a1e97814ce0a4145eae</code></div>
+<p class="file">executive_reporting_engine-1.0.0-py3-none-any.whl · 107351 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">d4b8dadd40f1ea49d776c4ba8f2f9bf8d206679b035c682d19f29032ca037c02</code></div>
+<p>Command exec-report. This package uses only the CPython 3.13 standard library.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/executive-reporting-engine.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = a2952d0c2e8059f5c3622276bb4b1660064e5ae0
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 72cdec41d4f901c1ed554a1e97814ce0a4145eae
+echo &#x27;f1946ae6ddab40659aec4b5954c6510f3b865e74a8cdf191b121008ae1c68d0b  docs/architecture.svg&#x27; | sha256sum -c -
+python3.13 -I -B scripts/verify_candidate.py
+)</code></pre>
+<a href="https://github.com/veyrit/executive-reporting-engine/tree/a2952d0c2e8059f5c3622276bb4b1660064e5ae0">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

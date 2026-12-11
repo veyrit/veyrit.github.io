@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook Sync Bridge · veyrit</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="V monogram">veyrit</a>
+<nav aria-label="Primary"><a href="/#systems">Systems</a><a href="/#verification">Verification &amp; Scope</a><a href="https://github.com/veyrit/">GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap">
+<article class="study">
+<a href="/#systems">← Systems</a>
+<h1>Webhook Sync Bridge</h1>
+<div class="badges"><span>Tier 2 · v1.0.1</span><span>Stdlib only</span></div>
+<p class="counts">Synthetic data · 403 tests passed · 169/169 mutations killed</p>
+<section id="scope">
+<h2>Problem &amp; Operational Scope</h2>
+<p class="lead">SQLite queues signed events for retry. After a post-POST worker crash, preventing a duplicate target side effect requires the target receiver to persist and honor Idempotency-Key atomically with the effect.</p>
+<p>A signed webhook and a polling job can report the same change. The bridge checks signatures before parsing, records events in SQLite and retries delivery in causal order. A worker can lose its connection after the receiver has applied a change.</p>
+
+</section>
+<section id="walkthrough">
+<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<ol><li>Check a signed webhook.</li>
+<li>Compare it with the signed polling page.</li>
+<li>Inspect the inbox and entity watermark.</li>
+<li>Trace a retry with the same key.</li>
+<li>Reconcile delivery history and dead letters.</li></ol>
+<a class="action" href="https://github.com/veyrit/webhook-sync-bridge/releases/download/v1.0.1/webhook-sync-bridge-walkthrough.mp4">Download release MP4 ↗</a>
+<p class="file">webhook-sync-bridge-walkthrough.mp4 · 4618771 bytes · 52.000000 s</p>
+<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">0fad0230c7a169dd6f3ec4336478e918449e123289663d7dc50bbfda2e8008d8</code></div>
+</section>
+<section id="architecture">
+<h2>Architecture Diagram</h2>
+<figure><img src="/assets/diagrams/webhook-sync-bridge-architecture.svg" alt="Architecture of Webhook Sync Bridge from input to verified output">
+<figcaption><a href="/assets/diagrams/webhook-sync-bridge-architecture.svg">Open full diagram</a> · 7082 bytes</figcaption></figure>
+<div class="digest"><span>Diagram SHA-256</span><code tabindex="0">80541d7f005f01de7b90bbf88c7ddb66d63fffadcdfedb78d43288cbf9f07f4c</code></div>
+</section>
+<section id="verification">
+<h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3>Operational limits</h3>
+<p>Delivery attempts are at least once. A fencing token protects local settlement. Only the target can recognize an already applied request after a lost response. The local store requires SQLite 3.37.0 or newer.</p>
+<h3>Benchmark evidence</h3>
+<p>The 5,017-operation stress oracle has SHA-256 <code tabindex="0">abaad9289d6cb7eaba7512f8161441836cd4d8c1d6e7f8b683c15f703d9c8d9c</code>.</p>
+<p>The 5,000-event timings come from a historical v1.0.0 Step 4 benchmark on Huawei (3 trials at commit <code tabindex="0">2d46225560076188ed315657a5df109adddf9b09</code>).</p>
+<p>The webhook_bridge/*.py runtime logic stayed unchanged in v1.0.1, while the 1.0.1 package metadata changed the wheel hash.</p>
+<p>signed_webhook_ingestion took <strong>4,881.767 ms</strong> (1,024.219 events/s, 33,412 KiB), signed_poll_sync took <strong>569.271 ms</strong> (8,783.157 events/s, 43,984 KiB), fenced_target_delivery took <strong>62,069.493 ms</strong> (80.555 events/s, 67,448 KiB) and dual_chain_verification took <strong>427.677 ms</strong> (11,691.055 events/s, 35,732 KiB).</p>
+<h3>Release evidence</h3>
+<p><a href="https://github.com/veyrit/webhook-sync-bridge/releases/tag/v1.0.1">v1.0.1 release ↗</a> · MIT · CPython 3.13</p>
+<p>403 tests passed · 169/169 mutations killed</p>
+<div class="digest"><span>Release commit</span><code tabindex="0">4c2f12f1cddc71a768885e87d70615df519d8bad</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">9a38fe1f05dbeca9b768847490d5b8af28448f78</code></div>
+<p class="file">webhook_sync_bridge-1.0.1-py3-none-any.whl · 89179 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">4116e5d6a407ae6aff459a5febf25913dd8416860b980f2ddb43485bd9383662</code></div>
+<p>Command webhook-bridge. This package uses only the CPython 3.13 standard library.</p>
+</section>
+<section id="reproduce">
+<h2>Clean-Room Reproduction &amp; GitHub Repository</h2>
+<p>Start in a Linux shell with Git and CPython 3.13. The clone needs network access. The checks use the pinned source in a fresh temporary directory.</p>
+<pre tabindex="0"><code>(
+set -eu
+export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
+work=$(mktemp -d)
+cd &quot;$work&quot;
+git clone --branch v1.0.1 --depth 1 https://github.com/veyrit/webhook-sync-bridge.git source
+cd source
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = 4c2f12f1cddc71a768885e87d70615df519d8bad
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 9a38fe1f05dbeca9b768847490d5b8af28448f78
+echo &#x27;80541d7f005f01de7b90bbf88c7ddb66d63fffadcdfedb78d43288cbf9f07f4c  docs/architecture.svg&#x27; | sha256sum -c -
+python3.13 -I -B scripts/verify_candidate.py
+)</code></pre>
+<a href="https://github.com/veyrit/webhook-sync-bridge/tree/4c2f12f1cddc71a768885e87d70615df519d8bad">View the release source on GitHub ↗</a>
+</section>
+</article>
+</main>
+<footer><div class="wrap bar"><span>© 2026 veyrit</span><a href="/#systems">All systems ↑</a></div></footer>
+</body>
+</html>

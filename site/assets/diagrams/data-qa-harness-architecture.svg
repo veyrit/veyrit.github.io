@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 540" role="img" aria-labelledby="title desc">
+<title id="title">Warehouse quality gate</title>
+<desc id="desc">Follow the arrows through six stages, from named CSV feeds to the CI verdict.</desc>
+<text x="25" y="42" font-size="24" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#102E3E">How a warehouse batch reaches its release verdict</text>
+<rect x="24" y="70" width="546" height="116" fill="#F2F6F8" stroke="#375965" stroke-width="2"/>
+<text x="45" y="103" font-size="19" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#102E3E">Closed QA Contract</text>
+<text x="45" y="132" font-size="18" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#102E3E">+ Multi-Table CSVs</text>
+<text x="45" y="164" font-size="14" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#1E625C">Named table bindings and declared types</text>
+<rect x="650" y="70" width="546" height="116" fill="#F2F6F8" stroke="#375965" stroke-width="2"/>
+<text x="671" y="103" font-size="19" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#102E3E">O_NOFOLLOW Admission</text>
+<text x="671" y="132" font-size="18" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#102E3E">&amp; Formula / Framing Guard</text>
+<text x="671" y="164" font-size="14" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#1E625C">Record input sizes and SHA-256 digests</text>
+<rect x="650" y="234" width="546" height="116" fill="#F2F6F8" stroke="#375965" stroke-width="2"/>
+<text x="671" y="267" font-size="19" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#102E3E">Schema, Keys, Predicates</text>
+<text x="671" y="296" font-size="18" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#102E3E">&amp; Cross-Table Equations</text>
+<text x="671" y="328" font-size="14" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#1E625C">Join rows and reconcile grouped totals</text>
+<rect x="24" y="234" width="546" height="116" fill="#EDF7F4" stroke="#375965" stroke-width="2"/>
+<text x="45" y="267" font-size="19" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#102E3E">Golden Baseline &amp; Exact-Rational</text>
+<text x="45" y="296" font-size="18" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#102E3E">TVD / Quantile Drift</text>
+<text x="45" y="328" font-size="14" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#1E625C">Compare key survival and frozen bucket counts</text>
+<rect x="24" y="398" width="546" height="116" fill="#F2F6F8" stroke="#375965" stroke-width="2"/>
+<text x="45" y="431" font-size="19" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#102E3E">Two-Pass Stage Verify</text>
+<text x="45" y="460" font-size="18" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#102E3E">&amp; renameat2(RENAME_NOREPLACE)</text>
+<text x="45" y="492" font-size="14" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#1E625C">Re-read staged files before publication</text>
+<rect x="650" y="398" width="546" height="116" fill="#102E3E" stroke="#375965" stroke-width="2"/>
+<text x="671" y="431" font-size="19" font-family="sans-serif" font-weight="700" text-anchor="start" fill="#FFFFFF">Closed-Directory verify-bundle</text>
+<text x="671" y="460" font-size="18" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#FFFFFF">&amp; 0/1/2 CI Exit Gate</text>
+<text x="671" y="492" font-size="14" font-family="sans-serif" font-weight="400" text-anchor="start" fill="#FFFFFF">Check artifact digests and external bindings</text>
+<line x1="572" y1="128" x2="634" y2="128" stroke="#1E625C" stroke-width="3"/>
+<path d="M 632 118 L 646 128 L 632 138 Z" fill="#1E625C" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<line x1="923" y1="188" x2="923" y2="218" stroke="#1E625C" stroke-width="3"/>
+<path d="M 913 216 L 923 230 L 933 216 Z" fill="#1E625C" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<line x1="648" y1="292" x2="586" y2="292" stroke="#1E625C" stroke-width="3"/>
+<path d="M 588 282 L 574 292 L 588 302 Z" fill="#1E625C" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<line x1="297" y1="352" x2="297" y2="382" stroke="#1E625C" stroke-width="3"/>
+<path d="M 287 380 L 297 394 L 307 380 Z" fill="#1E625C" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<line x1="572" y1="456" x2="634" y2="456" stroke="#1E625C" stroke-width="3"/>
+<path d="M 632 446 L 646 456 L 632 466 Z" fill="#1E625C" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+</svg>
