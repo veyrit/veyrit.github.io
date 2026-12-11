@@ -1,0 +1,81 @@
+{
+  "samples": [
+    {
+      "slug": "reconciliation-engine",
+      "release_commit": "bfc701ef08d025b62b3740d7251ba56211e2a1b9",
+      "filename": "example1-left.csv",
+      "bytes": 75,
+      "sha256": "73dd0c8c2686b62277156540dcf26577ce752b84bbf0285bdcf4071584f35417"
+    },
+    {
+      "slug": "reconciliation-engine",
+      "release_commit": "bfc701ef08d025b62b3740d7251ba56211e2a1b9",
+      "filename": "example1-right.csv",
+      "bytes": 74,
+      "sha256": "bb08f64ab9dabb4a1bf78a219fb28850ff3aacdc863712c61451d8d81eeffd06"
+    },
+    {
+      "slug": "reconciliation-engine",
+      "release_commit": "bfc701ef08d025b62b3740d7251ba56211e2a1b9",
+      "filename": "reconciliation.xlsx",
+      "bytes": 8153,
+      "sha256": "227661e2ccd735b39e0f54cbd4baf596875bda1aa757006f87a99217cec90e03"
+    },
+    {
+      "slug": "reconciliation-engine",
+      "release_commit": "bfc701ef08d025b62b3740d7251ba56211e2a1b9",
+      "filename": "manifest.json",
+      "bytes": 2286,
+      "sha256": "d687281e1d83777523b652e1ad5a396b8f28e088c8d21ccb0549f057d380865d"
+    },
+    {
+      "slug": "invoice-extraction-pipeline",
+      "release_commit": "7f85fc23d11805d3d9b0da12846c8b7d0960fb78",
+      "filename": "invoice-labeled.pdf",
+      "bytes": 1032,
+      "sha256": "e86655388d7197b7ec93ac37bfd143c336372acadf9556c8529d7d201df824d9"
+    },
+    {
+      "slug": "invoice-extraction-pipeline",
+      "release_commit": "7f85fc23d11805d3d9b0da12846c8b7d0960fb78",
+      "filename": "subtotal-mismatch.txt",
+      "bytes": 84,
+      "sha256": "5b509ea2a67af84b81fc91407ef7b8b7f71dc317720fcb1a2cc3ddbbf4193835"
+    },
+    {
+      "slug": "invoice-extraction-pipeline",
+      "release_commit": "7f85fc23d11805d3d9b0da12846c8b7d0960fb78",
+      "filename": "batch-manifest.json",
+      "bytes": 3586,
+      "sha256": "5cdeb3be046aaa5ec03c26b38562c823742ac8449576ce280cdc902177d22152"
+    },
+    {
+      "slug": "ops-pipeline-dashboard",
+      "release_commit": "b2e6b71fe227804e0c4e4376e19ee87fb8f43993",
+      "filename": "batch-receipt.json",
+      "bytes": 434,
+      "sha256": "ca0df6961ba5df3a8c8f52c0b4b54000a11a5bb70421baa3635385ddd8e1d486"
+    },
+    {
+      "slug": "ops-pipeline-dashboard",
+      "release_commit": "b2e6b71fe227804e0c4e4376e19ee87fb8f43993",
+      "filename": "reconciliation-report.json",
+      "bytes": 923,
+      "sha256": "b46ce469f409a67d721976705d0118b930cae3261360e426e95e797dd3e120c1"
+    },
+    {
+      "slug": "zero-trust-mcp",
+      "release_commit": "b665e66a6ab45865fe00ea2b65d6536d759bdb3b",
+      "filename": "denied-drift-audit.json",
+      "bytes": 1247,
+      "sha256": "10de023e023f49ada53d56b98ba80236c0d8e12b00753419b3483f88e6465cd1"
+    },
+    {
+      "slug": "zero-trust-mcp",
+      "release_commit": "b665e66a6ab45865fe00ea2b65d6536d759bdb3b",
+      "filename": "admitted-session-audit.json",
+      "bytes": 8252,
+      "sha256": "42a1fcf9d05f26f0174afdce098969ad6eb76cb5377ef8c7a57991d8634e76ca"
+    }
+  ]
+}

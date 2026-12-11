@@ -12,7 +12,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site
 from html_gate import verify_html
+from media_gate import verify_media
 from registry import load_registry
+from samples_gate import EVIDENCE, verify_samples
 from svg_gate import verify_svg
 
 
@@ -39,17 +41,19 @@ GUARDS = {
     "reconciliation-engine": (
         "two CSV ledgers", "in memory", "USD integer cents", "write-only XLSX", "openpyxl==3.1.5",
         "1,048,575", "100,000 rows per side", "Reordering rows or columns preserves matching outcomes",
-        "no promise of identical XLSX archive bytes",
+        "no promise of identical XLSX archive bytes", "txn_id", "(account, ref)", "quarantine",
+        "signed difference", "partial subtotal", "literal $0.00", "manifest.json",
     ),
     "invoice-extraction-pipeline": (
         "documented USD text format", "two single-page text-PDF layouts",
         "Scans, encrypted PDFs and unsupported layouts go to human review",
         "vendored pypdf==6.21.4", "800 pass / 400 review", "synthetic fixture composition",
         "neither OCR nor LLM accuracy", "SUBTOTAL_HALF_UP", "PER_LINE_HALF_UP",
-        "one fresh CLI process with normal OS file caches",
+        "one fresh CLI process with normal OS file caches", "Invented fields", "append-only SQLite",
+        "source_document_id", "new content hash", "fresh decision",
     ),
     "ops-pipeline-dashboard": (
-        "four feeds", "SQLite", "published interactive snapshot (2026-12-03 data vintage)",
+        "four feeds", "atomic SQLite transaction", "cumulative over-return", "Net order value", "published interactive snapshot (2026-12-03 data vintage)",
         "Client-side filters narrow evidence rows", "headline KPIs and the chart retain full dataset totals",
         "Huawei medians at commit 43326e7e6484a63c508e399a78b5737198200166",
         "Lenovo Debian 13 medians at commit b2e6b71fe227804e0c4e4376e19ee87fb8f43993",
@@ -57,6 +61,8 @@ GUARDS = {
     "zero-trust-mcp": (
         "Two fixed read-only tools, list_orders and region_totals", "local SQLite rollback-journal snapshot",
         "per-process rate limit is 60/10s", "downstream AI host", "user authorization",
+        "closed schema", "SQLite authorizer", "four public columns", "denies SQL functions",
+        "VM step budget", "16 KiB", "256 KiB", "fsync", "torn-tail recovery",
         "trusted out-of-band checkpoint", "Huawei 3-trial p50 of 44.237 ms", "reported 18.141 ms",
     ),
     "data-cleaner-scrambler": (
@@ -154,6 +160,48 @@ def check_routes(site, projects):
                 require_terms(source, (f'href="{p["live_snapshot_url"]}"',), slug)
 
 
+# Keep evidence that the offline parser cannot reconstruct (including the audio
+# measurements) tied to the reviewed derivatives even if a file is re-hashed.
+FROZEN_MANIFESTS = {
+    "media_manifest.json": "795a0dd6752ada334ce728648782e5ec29e8b1fe3a823992c6b88ef03a508b80",
+    "samples_manifest.json": "727ef3de37da0ed57f04fcfd74a836f1c0aa05dd2a9ef2012027eca2ac88e438",
+}
+
+
+def check_outputs(root, projects, pages):
+    _, media = verify_media(root, projects)
+    _, samples, previews = verify_samples(root, projects)
+    for p in projects:
+        slug = p["slug"]
+        key = f"case-studies/{slug}/index.html"
+        html = (root / "site" / key).read_text(encoding="utf-8")
+        body = pages[key]
+        recording = body[body.index(SECTIONS[1]):body.index(SECTIONS[2])]
+        web = media[slug]
+        require_terms(recording, (web["web_sha256"], f'{web["web_bytes"]} bytes',
+                                  p["release_mp4_sha256"], f'{p["release_mp4_bytes"]} bytes',
+                                  "Lossless faststart remux" if p["order"] <= 3 else
+                                  "H.264 High yuv420p web transcode"), slug)
+        if slug in samples:
+            caption, headers, rows = previews[slug]
+            # Check every visible cell in order, independently of the HTML generator.
+            table = " ".join([caption, *headers, *(cell for row in rows for cell in row)])
+            require_terms(body, (table,), f"{slug} preview")
+            for record in samples[slug]:
+                name = record["filename"]
+                require_terms(html, (f'href="/assets/samples/{slug}/{name}" download',), slug)
+                require_terms(body, (name, f'{record["bytes"]} bytes', record["sha256"]), slug)
+        if slug in EVIDENCE:
+            width, height, _ = EVIDENCE[slug]
+            for phase in ("before", "after"):
+                require_terms(body, (p[f"{phase}_png_sha256"],), slug)
+                require_terms(html, (f'src="/assets/evidence/{slug}/{phase}.png" '
+                                     f'width="{width}" height="{height}"',), slug)
+    for name, digest in FROZEN_MANIFESTS.items():
+        if sha256((root / "data" / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"frozen provenance changed in {name}")
+
+
 def verify(root=ROOT):
     projects = load_registry(root)
     site = root / "site"
@@ -163,6 +211,8 @@ def verify(root=ROOT):
     for name in sorted(files):
         content = (site / name).read_bytes()
         digest.update(name.encode() + b"\0" + sha256(content).digest())
+        if name.endswith((".mp4", ".png", ".xlsx", ".pdf")):
+            continue  # Binary payloads have dedicated structural and digest checks below.
         raw = content.decode("utf-8")
         if INERT.search(unescape(raw)):
             raise ValueError(f"active content or unsafe URI in {name}")
@@ -175,9 +225,13 @@ def verify(root=ROOT):
     pages = verify_html(site)
     check_copy(projects, pages)
     check_routes(site, projects)
+    check_outputs(root, projects, pages)
     build_site.build(root, check=True)
     return {"projects": len(projects), "files": len(files), "html": len(pages),
             "svg": sum(name.endswith(".svg") for name in files),
+            "web_mp4": sum(name.endswith(".mp4") for name in files),
+            "evidence_png": sum(name.endswith(".png") for name in files),
+            "samples": sum(name.startswith("assets/samples/") for name in files),
             "min_px": {key: str(value) for key, value in minimum.items()},
             "site_sha256": digest.hexdigest()}
 

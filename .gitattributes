@@ -1,0 +1,7 @@
+# Keep downloaded release evidence byte-identical across checkouts.
+site/assets/samples/** -text
+site/assets/samples/**/*.pdf binary
+site/assets/samples/**/*.xlsx binary
+site/assets/evidence/**/*.png binary
+site/assets/media/**/*.mp4 binary
+data/*_manifest.json text eol=lf

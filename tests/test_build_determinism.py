@@ -1,4 +1,4 @@
-"""Rebuild from the eight frozen inputs. Exercise the filesystem gate in disposable trees."""
+"""Rebuild from the frozen release assets. Exercise the filesystem gate in disposable trees."""
 import os
 import shutil
 import subprocess
@@ -20,7 +20,8 @@ class BuildTests(SiteTest):
     def test_rebuild_from_diagrams_only(self):
         original = self.snapshot()
         for path in original:
-            if not path.startswith("assets/diagrams/"):
+            # Keep the eight diagrams and the new frozen binary and sample inputs.
+            if not path.startswith(("assets/diagrams/", "assets/media/", "assets/samples/", "assets/evidence/")):
                 (self.site / path).unlink()
         for mask in ("022", "002"):
             with self.subTest(mask=mask):
@@ -31,9 +32,9 @@ class BuildTests(SiteTest):
 
     def test_clean_check(self):
         before = {name: (self.site / name).stat().st_mtime_ns for name in inventory(self.site)}
-        self.assertEqual(len(build(self.root, check=True)), 29)
+        self.assertEqual(len(build(self.root, check=True)), 52)
         summary = verify(self.root)
-        self.assertEqual((summary["files"], summary["svg"], summary["html"]), (29, 17, 10))
+        self.assertEqual((summary["files"], summary["svg"], summary["html"]), (52, 17, 10))
         self.assertEqual(before, {name: (self.site / name).stat().st_mtime_ns for name in inventory(self.site)})
 
     def test_bytes(self):

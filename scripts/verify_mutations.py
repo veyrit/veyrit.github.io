@@ -17,6 +17,9 @@ BUILD = "test_build_determinism.BuildTests."
 COPY = "test_epistemic_guardrails.CopyTests."
 SVG = "test_svg_geometry.GeometryTests."
 REGISTRY = "test_registry.RegistryTests."
+MEDIA = "test_media_gate.MediaTests."
+SAMPLES = "test_samples_and_pngs.SampleTests."
+PLAYER = "test_video_and_tables.PlayerTests."
 MUTATIONS = (
     ("html_gate", "if target not in files:", "if False:", HTML + "test_missing_link"),
     ("html_gate", "if fragment and fragment not in ids.get(target, set()):",
@@ -44,6 +47,24 @@ MUTATIONS = (
     ("verify_site", "if INERT.search(unescape(raw)):", "if False:", BUILD + "test_global_uri"),
     ("registry", "if sha256(canonical).hexdigest() != PINS[slug]:", "if False:",
      REGISTRY + "test_valid_shape_wrong_evidence"),
+    ("media_gate", 'if kinds.index(b"moov") >= kinds.index(b"mdat"):', "if False:", MEDIA + "test_faststart"),
+    ("media_gate", "if config[1] != 100:", "if False:", MEDIA + "test_profile"),
+    ("media_gate", 'if unpack_from(">HH", entry, 24) != (1920, 1200):', "if False:", MEDIA + "test_dimensions"),
+    ("media_gate", 'if sha256(content).hexdigest() != record["web_sha256"]:', "if False:",
+     MEDIA + "test_media_digest"),
+    ("samples_gate", 'if struct.unpack_from(">II", content, 16) != (width, height):', "if False:",
+     SAMPLES + "test_png_dimensions"),
+    ("samples_gate", "if sha256(content).hexdigest() != digest:", "if False:", SAMPLES + "test_png_digest"),
+    ("samples_gate", 'if not isinstance(record, dict) or record.get("sha256") != sha256(content).hexdigest():',
+     "if False:", SAMPLES + "test_sample_digest"),
+    ("samples_gate", 'if sha256(canonical(doc)).hexdigest() != recorded:', "if False:",
+     SAMPLES + "test_invoice_manifest_body"),
+    ("verify_site", 'require_terms(body, (table,), f"{slug} preview")', "pass", SAMPLES + "test_published_preview"),
+    ("html_gate", "if fields != required_player:", "if False:", PLAYER + "test_required_attributes"),
+    ("html_gate", 'if fields != {"src": self.media_url, "type": "video/mp4"}:', "if False:",
+     PLAYER + "test_wrong_source"),
+    ("html_gate", "if self.cells != self.columns:", "if False:", PLAYER + "test_ragged_row"),
+    ("html_gate", "if not self.scrolling_table():", "if False:", PLAYER + "test_table_wrapper"),
 )
 
 

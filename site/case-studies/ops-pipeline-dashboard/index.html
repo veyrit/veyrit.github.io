@@ -24,17 +24,34 @@
 <p class="lead">Reconcile orders, prices, inventory and returns in SQLite. A batch receipt keeps a replay of the same four feeds from counting the orders twice.</p>
 <p>The runner checks the four feed hashes against a manifest. One transaction records the facts and receipt together. A read-only report supplies the published dashboard.</p>
 <p class="snapshot">Explore the <a href="https://veyrit.github.io/ops-pipeline-dashboard/">published interactive snapshot (2026-12-03 data vintage)</a>.</p>
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
+<h3>What survives a retry</h3>
+<p>The runner captures orders, prices, inventory and returns, and checks each feed against its manifest. One atomic SQLite transaction commits the facts and batch receipt. An identical replay returns the existing receipt without counting any order twice. Conflicting content under the same batch ID fails admission.</p>
+<h3>When a return counts</h3>
+<p>Gross order value uses the recorded sale prices. The report groups all returns for each order before deducting any value. A cumulative over-return or an unknown order withholds the entire deduction for that order. The facts remain visible, so a later return can reverse earlier recognition and a late order can resolve an exception.</p>
+<h3>From gross to net</h3>
+<p>Net order value subtracts only recognized returns at the original sale prices. Catalog discrepancies generate alerts without repricing sales. Return records change neither the physical inventory observations nor the amount of cash transferred.</p>
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
+<video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/ops-pipeline-dashboard-card.svg">
+  <source src="/assets/media/ops-pipeline-dashboard/walkthrough-web.mp4" type="video/mp4">
+  <a href="/assets/media/ops-pipeline-dashboard/walkthrough-web.mp4">Download web-compatible MP4</a>
+</video>
+<p class="file">Silent walkthrough · 52.000000 s · 1920 × 1200 · 30 fps</p>
+<h3>Five scenes</h3>
 <ol><li>Inspect the four inputs.</li>
 <li>Check their manifest hashes.</li>
 <li>Commit the batch in SQLite.</li>
 <li>Replay the same batch and compare receipts.</li>
 <li>Filter the exported evidence rows.</li></ol>
-<a class="action" href="https://github.com/veyrit/ops-pipeline-dashboard/releases/download/v1.0.0/ops-pipeline-walkthrough.mp4">Download release MP4 ↗</a>
+<h3>Recording provenance</h3>
+<p>Lossless faststart remux with the original video and audio streams.</p>
+<p class="file"><a href="/assets/media/ops-pipeline-dashboard/walkthrough-web.mp4" download>walkthrough-web.mp4</a> · 2188390 bytes</p>
+<div class="digest"><span>Web MP4 SHA-256</span><code tabindex="0">d495e41c71196013abb36b481e4e9b7a7688ecb02a212b054f210ad1419ddec9</code></div>
+<a class="action" href="https://github.com/veyrit/ops-pipeline-dashboard/releases/download/v1.0.0/ops-pipeline-walkthrough.mp4">Download original release MP4 ↗</a>
 <p class="file">ops-pipeline-walkthrough.mp4 · 2194457 bytes · 52.000000 s</p>
-<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">4c7f99324ad74b80f8a25fdbf6a5124a1815204b8b3a1ee35821ba89b9d493e3</code></div>
+<div class="digest"><span>Release MP4 SHA-256</span><code tabindex="0">4c7f99324ad74b80f8a25fdbf6a5124a1815204b8b3a1ee35821ba89b9d493e3</code></div>
 </section>
 <section id="architecture">
 <h2>Architecture Diagram</h2>
@@ -44,6 +61,32 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3 id="samples">Inspect the synthetic sample</h3>
+<div class="table-scroll" tabindex="0">
+<table><caption>Batch demo-001 · Reconciliation</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Count</th><th scope="col">Value or exceptions</th></tr></thead>
+<tbody><tr><th scope="row">Orders</th><td>3 orders · 5 units</td><td>$42.00</td></tr><tr><th scope="row">Recognized returns</th><td>3 units</td><td>$26.00</td></tr><tr><th scope="row">Net order value</th><td>2 units</td><td>$16.00</td></tr><tr><th scope="row">Prices</th><td>2 exceptions</td><td>O-002 · price mismatch / O-003 · missing price</td></tr><tr><th scope="row">Inventory</th><td>3 exceptions</td><td>SKU-A · out of stock / SKU-B · low stock / SKU-C · missing inventory</td></tr><tr><th scope="row">Returns</th><td>2 exceptions</td><td>O-003 · return exceeds order / O-404 · return order missing</td></tr></tbody></table></div>
+<p>O-001 and O-002 account for all three recognized return units. O-003 claims two against one sold. O-404 has no corresponding order. Both stay in the exception report. Deducting $26.00 from $42.00 leaves $16.00 net.</p>
+<p>These downloads cover the initial demo-001 batch. The second screenshot shows the warehouse after additional evidence arrived. Replaying demo-001 alone leaves its receipt and reconciliation report unchanged.</p>
+<h3>Download the sample files</h3>
+<div class="artifact">
+<a href="/assets/samples/ops-pipeline-dashboard/batch-receipt.json" download>batch-receipt.json</a> <span class="file">· 434 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">ca0df6961ba5df3a8c8f52c0b4b54000a11a5bb70421baa3635385ddd8e1d486</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/ops-pipeline-dashboard/reconciliation-report.json" download>reconciliation-report.json</a> <span class="file">· 923 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">b46ce469f409a67d721976705d0118b930cae3261360e426e95e797dd3e120c1</code></div>
+</div>
+<h3>Before and after</h3>
+<div class="evidence"><figure>
+<a href="/assets/evidence/ops-pipeline-dashboard/before.png"><img src="/assets/evidence/ops-pipeline-dashboard/before.png" width="1000" height="750" loading="lazy" alt="Three orders, five units and $42.00 gross with two price alerts, three inventory alerts and two return exceptions."></a>
+<figcaption><a href="/assets/evidence/ops-pipeline-dashboard/before.png">Before · Full image</a></figcaption>
+<div class="digest"><span>Before PNG SHA-256</span><code tabindex="0">7e322aa8ea424d1c830209c88746c591a6cd9234d7b483d2b1f12fee753605e0</code></div>
+</figure>
+<figure>
+<a href="/assets/evidence/ops-pipeline-dashboard/after.png"><img src="/assets/evidence/ops-pipeline-dashboard/after.png" width="1000" height="750" loading="lazy" alt="Four orders, seven units and $62.00 gross with a price mismatch and one excessive return still open."></a>
+<figcaption><a href="/assets/evidence/ops-pipeline-dashboard/after.png">After · Full image</a></figcaption>
+<div class="digest"><span>After PNG SHA-256</span><code tabindex="0">33461592421c7be08a2f88f18f12f369318a50b5bf720ddcba10ebb9f1e3b7a2</code></div>
+</figure></div>
 <h3>Operational limits</h3>
 <p>Client-side filters narrow evidence rows while headline KPIs and the chart retain full dataset totals. The published snapshot reads exported data and has no connection to a running warehouse.</p>
 <h3>Benchmark evidence</h3>

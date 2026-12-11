@@ -1,0 +1,100 @@
+{
+  "schema_version": 4,
+  "key_fields": [
+    "txn_id"
+  ],
+  "date_fields": [],
+  "source_headers": {
+    "left": [
+      "txn_id",
+      "amount",
+      "currency"
+    ],
+    "right": [
+      "currency",
+      "txn_id",
+      "amount"
+    ]
+  },
+  "source_metadata_columns": {
+    "side": "side",
+    "source_ref": "source_ref"
+  },
+  "diagnostics": [],
+  "outcomes": [
+    {
+      "key": [
+        "TX-101"
+      ],
+      "disposition": "Paired, equal amounts",
+      "left_ref": "L1",
+      "right_ref": "R3",
+      "pair_difference_cents": 0,
+      "contribution_cents": 0,
+      "amount_status": "equal",
+      "date_comparisons": {}
+    },
+    {
+      "key": [
+        "TX-102"
+      ],
+      "disposition": "Paired, changed amount",
+      "left_ref": "L2",
+      "right_ref": "R2",
+      "pair_difference_cents": 63,
+      "contribution_cents": 63,
+      "amount_status": "outside tolerance",
+      "date_comparisons": {}
+    },
+    {
+      "key": [
+        "TX-103"
+      ],
+      "disposition": "Quarantine, missing right counterpart",
+      "left_ref": "L3",
+      "right_ref": null,
+      "pair_difference_cents": null,
+      "contribution_cents": 1605,
+      "amount_status": null,
+      "date_comparisons": {}
+    },
+    {
+      "key": [
+        "TX-104"
+      ],
+      "disposition": "Quarantine, missing left counterpart",
+      "left_ref": null,
+      "right_ref": "R1",
+      "pair_difference_cents": null,
+      "contribution_cents": -990,
+      "amount_status": null,
+      "date_comparisons": {}
+    }
+  ],
+  "inputs": {
+    "left": {
+      "sha256": "73dd0c8c2686b62277156540dcf26577ce752b84bbf0285bdcf4071584f35417"
+    },
+    "right": {
+      "sha256": "bb08f64ab9dabb4a1bf78a219fb28850ff3aacdc863712c61451d8d81eeffd06"
+    }
+  },
+  "workbook": {
+    "filename": "reconciliation.xlsx",
+    "sha256": "227661e2ccd735b39e0f54cbd4baf596875bda1aa757006f87a99217cec90e03"
+  },
+  "summary": {
+    "currency": "USD",
+    "tolerance_cents": 0,
+    "left_total_cents": 18015,
+    "right_total_cents": 17337,
+    "ledger_difference_cents": 678,
+    "left_row_count": 3,
+    "right_row_count": 3,
+    "outcome_count": 4,
+    "left_known_subtotal_cents": 18015,
+    "right_known_subtotal_cents": 17337,
+    "left_usable_row_count": 3,
+    "right_usable_row_count": 3
+  }
+}

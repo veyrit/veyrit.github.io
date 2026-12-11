@@ -78,8 +78,25 @@ pre, code { font: .9rem/1.65 var(--mono); white-space: pre; }
 pre { background: var(--ink); color: white; margin-block: 1.4rem; padding: 1rem; }
 pre code { overflow: visible; }
 p code { display: inline-block; vertical-align: middle; background: var(--paper); padding-inline: .25rem; }
+.walkthrough { width: 100%; height: auto; aspect-ratio: 16 / 10; display: block; background: var(--ink); border-radius: .75rem; }
+.study .snapshot { padding: 1rem; border-left: .3rem solid var(--accent); background: #e2f2eb; }
+.study .links { margin: 1rem 0 2rem; }
+.study .action { margin-top: 1rem; }
+.table-scroll { border: 1px solid var(--line); border-radius: .6rem; margin: 1rem 0; }
+table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: .89rem; overflow-wrap: normal; }
+caption, th, td { text-align: left; padding: .75rem .8rem; vertical-align: top; }
+caption { font-weight: 650; background: var(--ink); color: white; }
+thead { background: #e2f2eb; }
+tbody tr { border-top: 1px solid var(--line); }
+tbody tr:nth-child(even), .artifact { background: var(--paper); }
+.artifact { padding: .85rem 1rem; margin-top: .7rem; border-radius: .6rem; }
+.artifact .digest { margin: .4rem 0 0; }
+.artifact code { padding: .45rem; background: var(--card); }
+.evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.evidence figure { min-width: 0; }
+.evidence img { padding: 0; aspect-ratio: 4 / 3; border-radius: .55rem; }
 @media (max-width: 48rem) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid, .evidence { grid-template-columns: minmax(0, 1fr); }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metrics div { padding-block: 1rem; }
   dt, nav { font-size: .8rem; }
@@ -94,5 +111,9 @@ p code { display: inline-block; vertical-align: middle; background: var(--paper)
   figure, .card, .digest { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
   pre, code, .table-scroll { white-space: pre-wrap; overflow: visible; }
+  .walkthrough, .study .links { display: none; }
+  table { min-width: 0; font-size: 9pt; overflow-wrap: anywhere; }
+  th, td { padding: .4rem; }
+  caption { background: white; color: black; }
   .poster, figure img { max-height: 40vh; object-fit: contain; }
 }

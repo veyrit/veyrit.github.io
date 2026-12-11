@@ -24,17 +24,29 @@
 <p class="lead">Check a CSV or worksheet against a policy, quarantine rejected rows and apply policy-scoped pseudonymization to selected fields.</p>
 <p>The cleaner validates cells and groups duplicate keys. The scrambler applies keyed rules to accepted rows, checks the results again and publishes a receipt. Unruled columns pass through. Pseudonyms remain linkable within a shared domain and namespace.</p>
 
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a></div>
+
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
+<video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/data-cleaner-scrambler-card.svg">
+  <source src="/assets/media/data-cleaner-scrambler/walkthrough-web.mp4" type="video/mp4">
+  <a href="/assets/media/data-cleaner-scrambler/walkthrough-web.mp4">Download web-compatible MP4</a>
+</video>
+<p class="file">Silent walkthrough · 52.000000 s · 1920 × 1200 · 30 fps</p>
+<h3>Five scenes</h3>
 <ol><li>Read the input policy.</li>
 <li>Check the source table.</li>
 <li>Separate rejected rows.</li>
 <li>Apply the selected scrambling rules.</li>
 <li>Verify the published receipt.</li></ol>
-<a class="action" href="https://github.com/veyrit/data-cleaner-scrambler/releases/download/v1.0.0/data-cleaner-scrambler-walkthrough.mp4">Download release MP4 ↗</a>
+<h3>Recording provenance</h3>
+<p>H.264 High yuv420p web transcode with faststart and the original audio stream.</p>
+<p class="file"><a href="/assets/media/data-cleaner-scrambler/walkthrough-web.mp4" download>walkthrough-web.mp4</a> · 1801257 bytes</p>
+<div class="digest"><span>Web MP4 SHA-256</span><code tabindex="0">138b2dbdd2e85a4289b6f93ab4a96bd65b7e8bacd31edef5c19f8e49bc6ca65e</code></div>
+<a class="action" href="https://github.com/veyrit/data-cleaner-scrambler/releases/download/v1.0.0/data-cleaner-scrambler-walkthrough.mp4">Download original release MP4 ↗</a>
 <p class="file">data-cleaner-scrambler-walkthrough.mp4 · 4734593 bytes · 52.000000 s</p>
-<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">b5931b6f56ea2187ba4d63014e54798c544c9c69be83ed3f90ac19f1865c7c0f</code></div>
+<div class="digest"><span>Release MP4 SHA-256</span><code tabindex="0">b5931b6f56ea2187ba4d63014e54798c544c9c69be83ed3f90ac19f1865c7c0f</code></div>
 </section>
 <section id="architecture">
 <h2>Architecture Diagram</h2>
@@ -44,6 +56,8 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+
+
 <h3>Operational limits</h3>
 <p>Date intervals stay exact between dates sharing the same derived entity offset. Cross-entity intervals can shift. The policy determines which identifying values remain.</p>
 <p>Clean mode keeps the original row as a raw JSON array in quarantine. Scramble mode uses HMAC-only quarantine for row contents. Protect clean-mode outputs accordingly.</p>

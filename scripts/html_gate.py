@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
+from registry import PINS
+
 
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 BLOCKED = set("script iframe object embed base style noscript template svg math".split())
@@ -17,11 +19,23 @@ DANGEROUS = re.compile(r"(?:javascript|file|sidecar|vbscript|data):", re.I)
 SNAPSHOT = "https://veyrit.github.io/ops-pipeline-dashboard/"
 
 
+CASES = {f"case-studies/{slug}/index.html": slug for slug in PINS}
+FLAGSHIPS = set(list(PINS)[:4])
+TABLE_CHILDREN = {"table": {"caption", "thead", "tbody"}, "thead": {"tr"},
+                  "tbody": {"tr"}, "tr": {"th", "td"}}
+TABLE_PARTS = set.union(*TABLE_CHILDREN.values()) | {"tfoot", "colgroup", "col"}
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.path = path
         self.stack = []
+        self.fields = []
+        self.slug = CASES.get(path)
+        self.media_url = f"/assets/media/{self.slug}/walkthrough-web.mp4"
+        self.video_children = []
+        self.tables = 0
         self.seen = set()
         self.ids = set()
         self.links = []
@@ -60,7 +74,82 @@ class Page(HTMLParser):
     def unknown_decl(self, data):
         self.fail("unexpected declaration")
 
+    def player(self, tag, parent, fields):
+        if tag == "video" and self.path == "index.html":
+            self.fail("homepage video")
+        if tag == "video" and self.path == "404.html":
+            self.fail("404 video")
+        if tag == "video" and self.slug:
+            self.once("video")
+            required_player = {
+                "class": "walkthrough", "controls": "", "playsinline": "", "preload": "none",
+                "width": "1920", "height": "1200", "poster": f"/assets/posters/{self.slug}-card.svg",
+            }
+            if fields != required_player:
+                self.fail("invalid video attributes")
+        if tag == "source":
+            if parent != "video":
+                self.fail("misplaced source")
+            if fields != {"src": self.media_url, "type": "video/mp4"}:
+                self.fail("invalid video source")
+        if parent == "video":
+            self.video_children.append(tag)
+            if tag == "a" and fields.get("href") != self.media_url:
+                self.fail("invalid video fallback")
+
+    def scrolling_table(self):
+        return (self.stack[-1] == "div" and "table-scroll" in self.fields[-1].get("class", "").split()
+                and self.fields[-1].get("tabindex") == "0")
+
+    def table(self, tag, parent, fields):
+        """Validate the generated, rectangular, single-header-row table subset."""
+        if parent in TABLE_CHILDREN or tag in TABLE_PARTS:
+            if tag not in TABLE_CHILDREN.get(parent, set()):
+                self.fail(f"misplaced {tag} in {parent}")
+        if tag == "table":
+            if "table" in self.stack:
+                self.fail("nested table")
+            if not self.scrolling_table():
+                self.fail("table needs a keyboard-accessible scroll wrapper")
+            self.tables += 1
+            self.parts = []
+            self.columns = 0
+            self.body_rows = 0
+        elif parent == "table":
+            self.parts.append(tag)
+        elif tag == "tr":
+            self.cells = 0
+        elif parent == "tr":
+            header = self.stack[-2] == "thead"
+            scope = "col" if header else "row" if self.cells == 0 else None
+            if tag != ("th" if scope else "td") or fields.get("scope") != scope:
+                self.fail("wrong table cell or header scope")
+            if "colspan" in fields or "rowspan" in fields:
+                self.fail("spanning cells are unsupported")
+            self.cells += 1
+
+    def close_table_part(self, tag):
+        if tag == "tr":
+            if self.stack[-1] == "thead":
+                if self.columns or self.cells < 2:
+                    self.fail("expected one table header row with at least two columns")
+                self.columns = self.cells
+            else:
+                if self.cells != self.columns:
+                    self.fail("ragged table row")
+                self.body_rows += 1
+        elif tag == "table":
+            if self.parts != ["caption", "thead", "tbody"] or not self.columns or not self.body_rows:
+                self.fail("incomplete table")
+
     def handle_data(self, data):
+        if self.stack and self.stack[-1] in TABLE_CHILDREN and data.strip():
+            self.fail("unexpected text outside table cells")
+        if re.search(r"[a-fA-F0-9]{64}", data):
+            if not any(fields.get("tabindex") == "0" and (tag in {"code", "pre"} or
+                       "table-scroll" in fields.get("class", "").split())
+                       for tag, fields in zip(self.stack, self.fields)):
+                self.fail("digest needs a keyboard-accessible scroll wrapper")
         if "title" in self.stack:
             self.title.append(data)
         elif "body" in self.stack:
@@ -71,8 +160,6 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in BLOCKED:
             self.fail(f"blocked <{tag}>")
-        if tag == "video" and self.path == "index.html":
-            self.fail("homepage video")
         parent = self.stack[-1] if self.stack else None
         if tag in {"html", "head", "body", "title", "main", "h1"}:
             self.once(tag)
@@ -97,6 +184,8 @@ class Page(HTMLParser):
         fields = {key: value or "" for key, value in attrs}
         if len(fields) != len(attrs):
             self.fail("duplicate attribute")
+        self.player(tag, parent, fields)
+        self.table(tag, parent, fields)
         if tag == "html" and fields.get("lang") != "en":
             self.fail("require lang=en")
         if tag == "meta":
@@ -131,6 +220,7 @@ class Page(HTMLParser):
                 self.fail(f"unexpected URL in {key}")
         if tag not in VOID:
             self.stack.append(tag)
+            self.fields.append(fields)
 
     def handle_startendtag(self, tag, attrs):
         if tag not in VOID:
@@ -140,6 +230,10 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if not self.stack or self.stack.pop() != tag:
             self.fail(f"unexpected </{tag}>")
+        self.fields.pop()
+        self.close_table_part(tag)
+        if tag == "video" and self.slug and self.video_children != ["source", "a"]:
+            self.fail("expected one video source followed by its fallback link")
         if tag in BLOCK:
             self.text.append(" ")
 
@@ -190,17 +284,45 @@ def css_links(css):
         yield next(group for group in token.groups() if group is not None)
 
 
+def verify_styles(css):
+    """Check the shared screen rules used by players and keyboard-scrollable content."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"@media\s+print\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", css)
+    rules = {}
+    for selectors, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        for selector in selectors.split(","):
+            rule = rules.setdefault(selector.strip(), {})
+            for item in declarations.split(";"):
+                name, _, value = item.partition(":")
+                rule[name.strip()] = "".join(value.split())
+    for selector in ("pre", "code", ".table-scroll"):
+        rule = rules.get(selector, {})
+        if rule.get("overflow-x") != "auto" or rule.get("max-width") != "100%":
+            raise ValueError(f"missing horizontal scrolling for {selector}")
+    video = rules.get(".walkthrough", {})
+    required = {"width": "100%", "height": "auto", "aspect-ratio": "16/10", "display": "block"}
+    if not required.items() <= video.items():
+        raise ValueError("missing responsive player styles")
+
+
 def verify_html(site: Path) -> dict[str, str]:
     files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
     texts, ids, links = {}, {}, []
     for path in sorted(files):
         if path.endswith(".html"):
+            if path not in CASES and path not in {"index.html", "404.html"}:
+                raise ValueError(f"unexpected page {path}")
             page = Page(path)
             texts[path] = page.parse((site / path).read_text(encoding="utf-8"))
+            if page.slug and "video" not in page.seen:
+                raise ValueError(f"{path} missing walkthrough")
+            if page.slug in FLAGSHIPS and not page.tables:
+                raise ValueError(f"{path} missing preview table")
             ids[path] = page.ids
             links.extend((path, value, anchor) for value, anchor in page.links)
         if path.endswith(".css"):
             css = (site / path).read_text(encoding="utf-8")
+            verify_styles(css)
             links.extend((path, url, False) for url in css_links(css))
     for source, url, anchor in links:
         resolve(source, url, anchor, files, ids)

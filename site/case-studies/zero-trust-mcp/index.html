@@ -24,17 +24,34 @@
 <p class="lead">Two fixed read-only tools, list_orders and region_totals, query a local SQLite rollback-journal snapshot. The connector accepts only those operations.</p>
 <p>An AI host can request individual orders or a regional sum without writing SQL. The connector checks the request against dataset policy, runs a bounded query and records the decision before replying.</p>
 
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
+<h3>Admit the schema before reading</h3>
+<p>A closed schema check and the read share one transaction. An unexpected column such as currency blocks admission. The SQLite authorizer restricts reads to four public columns of main.orders (order_id, region, amount_cents and note) and denies SQL functions. Python groups the rows and sums integer cents. Private email and the contacts table stay outside the projection.</p>
+<h3>Bound the work and the reply</h3>
+<p>The query has a VM step budget with a progress check every 100 instructions, a 100-callback budget and a one-second deadline. The connector also caps rows, input frames at 16 KiB and replies at 256 KiB. A note can contain text that looks like an instruction. The downstream host must treat that text as data.</p>
+<h3>A decision before a reply</h3>
+<p>The writer appends each allow or deny decision to events.jsonl, links it to the previous digest and calls fsync before replying. A sync error stops service. Durability depends on storage honoring fsync. Under an exclusive lock, torn-tail recovery checks the complete prefix and retained checkpoint before discarding a short unfinished fragment. A malformed complete line or a fork blocks recovery.</p>
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
+<video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/zero-trust-mcp-card.svg">
+  <source src="/assets/media/zero-trust-mcp/walkthrough-web.mp4" type="video/mp4">
+  <a href="/assets/media/zero-trust-mcp/walkthrough-web.mp4">Download web-compatible MP4</a>
+</video>
+<p class="file">Silent walkthrough · 52.000000 s · 1920 × 1200 · 30 fps</p>
+<h3>Five scenes</h3>
 <ol><li>Inspect the local snapshot.</li>
 <li>Discover the two tools over stdio.</li>
 <li>List the permitted orders.</li>
 <li>Compare a regional sum with a denied request.</li>
 <li>Check the audit history against a retained checkpoint.</li></ol>
-<a class="action" href="https://github.com/veyrit/zero-trust-mcp/releases/download/v1.0.0/zero-trust-mcp-walkthrough.mp4">Download release MP4 ↗</a>
+<h3>Recording provenance</h3>
+<p>H.264 High yuv420p web transcode with faststart and the original audio stream.</p>
+<p class="file"><a href="/assets/media/zero-trust-mcp/walkthrough-web.mp4" download>walkthrough-web.mp4</a> · 1858318 bytes</p>
+<div class="digest"><span>Web MP4 SHA-256</span><code tabindex="0">75ecfb5cba36d04af6a5fc93a74b8091b55708ac6b0eb9026eacbfc6ad738a58</code></div>
+<a class="action" href="https://github.com/veyrit/zero-trust-mcp/releases/download/v1.0.0/zero-trust-mcp-walkthrough.mp4">Download original release MP4 ↗</a>
 <p class="file">zero-trust-mcp-walkthrough.mp4 · 4952279 bytes · 52.000000 s</p>
-<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">f0608b777ed3fd5663713a2ce37a13f2edbd4d0ae720428320f9696e59dec5c5</code></div>
+<div class="digest"><span>Release MP4 SHA-256</span><code tabindex="0">f0608b777ed3fd5663713a2ce37a13f2edbd4d0ae720428320f9696e59dec5c5</code></div>
 </section>
 <section id="architecture">
 <h2>Architecture Diagram</h2>
@@ -44,6 +61,32 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3 id="samples">Inspect the synthetic sample</h3>
+<div class="table-scroll" tabindex="0">
+<table><caption>JSON-RPC · Two snapshot checks</caption>
+<thead><tr><th scope="col">Evidence</th><th scope="col">Drift denied</th><th scope="col">Session admitted</th></tr></thead>
+<tbody><tr><th scope="row">Schema</th><td>Unexpected currency</td><td>order_id, region, amount_cents, note</td></tr><tr><th scope="row">Result</th><td>request_denied</td><td>5 turns · 4 replies</td></tr><tr><th scope="row">list_orders</th><td>0 rows</td><td>Order IDs 2, 4</td></tr><tr><th scope="row">region_totals</th><td>No summary</td><td>12 orders · $177.50</td></tr><tr><th scope="row">Audit log</th><td>deny</td><td>8 allow · 6 deny across the full log</td></tr></tbody></table></div>
+<p>The drifted snapshot returned request_denied, with zero rows and zero private fields disclosed. Its denial event has its own chain. On the admitted snapshot, list_orders returned two southern IDs. A separate region_totals call covered both regions in the 1,000–2,000 cent range. The JSON-escaped note in the sample illustrates untrusted input.</p>
+<p>The interruption test used a separate nine-entry checkpoint on the admitted ledger. Recovery removed a 19-byte fragment. Five more turns produced four replies and a silent cancellation, extending that ledger to 14 entries. The audit counts include its earlier decisions. The export binds the event chain, while the replay report records the reply digest separately.</p>
+<h3>Download the sample files</h3>
+<div class="artifact">
+<a href="/assets/samples/zero-trust-mcp/denied-drift-audit.json" download>denied-drift-audit.json</a> <span class="file">· 1247 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">10de023e023f49ada53d56b98ba80236c0d8e12b00753419b3483f88e6465cd1</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/zero-trust-mcp/admitted-session-audit.json" download>admitted-session-audit.json</a> <span class="file">· 8252 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">42a1fcf9d05f26f0174afdce098969ad6eb76cb5377ef8c7a57991d8634e76ca</code></div>
+</div>
+<h3>Before and after</h3>
+<div class="evidence"><figure>
+<a href="/assets/evidence/zero-trust-mcp/before.png"><img src="/assets/evidence/zero-trust-mcp/before.png" width="1200" height="900" loading="lazy" alt="Schema drift denies the call with zero rows or private fields disclosed. A separate interrupted log has a 19-byte tail."></a>
+<figcaption><a href="/assets/evidence/zero-trust-mcp/before.png">Before · Full image</a></figcaption>
+<div class="digest"><span>Before PNG SHA-256</span><code tabindex="0">6b2ec99b53f6c811b993ee931a4e194c5b2ce74507632dfaa28a5624d0ce8683</code></div>
+</figure>
+<figure>
+<a href="/assets/evidence/zero-trust-mcp/after.png"><img src="/assets/evidence/zero-trust-mcp/after.png" width="1200" height="900" loading="lazy" alt="The admitted summary covers twelve orders totaling 17,750 cents. Recovery and replay advance the checkpoint from 9 to 14."></a>
+<figcaption><a href="/assets/evidence/zero-trust-mcp/after.png">After · Full image</a></figcaption>
+<div class="digest"><span>After PNG SHA-256</span><code tabindex="0">1054886099467de39330e16787afb7306048e2c3cf1ba8bc34f7e0503b172b63</code></div>
+</figure></div>
 <h3>Operational limits</h3>
 <p>The per-process rate limit is 60/10s (60 tool calls per 10 seconds). The connector does no natural-language SQL generation. The downstream AI host remains responsible for user authorization and for handling returned data.</p>
 <p>Detecting a rewritten audit history depends on an independent custodian keeping a trusted out-of-band checkpoint. The local log alone cannot establish that history.</p>

@@ -24,17 +24,34 @@
 <p class="lead">Check invoice totals against the source and route exceptions to a reviewer. The parser accepts the documented USD text format and two single-page text-PDF layouts.</p>
 <p>Scans, encrypted PDFs and unsupported layouts go to human review. During local replay the pipeline checks proposed fields against independent source evidence before it recomputes the amounts. Reviewers can use a local SQLite queue.</p>
 
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
+<h3>How a proposal earns a pass</h3>
+<p>The local reader parses pipe-delimited UTF-8 text or positioned text in a labeled or two-column PDF. The batch can also replay a proposed extraction. It checks the exact field names and types, the original invoice SHA-256, and the ordered items and totals against an independent reading of the source. Invented fields fail this check even when their amounts add up.</p>
+<h3>A one-cent rounding decision</h3>
+<p>Take two five-cent items taxed at 10%. SUBTOTAL_HALF_UP rounds once on ten cents, giving one cent of tax. PER_LINE_HALF_UP rounds each half-cent up before addition, giving two cents. The validator follows the invoice’s declared method. An arithmetic pass leaves purchasing approval and payment to the operator.</p>
+<h3>What happens after review</h3>
+<p>The append-only SQLite review history binds each note and decision to a source_document_id and a content hash. A terminal decision requires a reason. Submitting identical bytes preserves that decision. A revised invoice under the same ID has a new content hash and gets a fresh decision without rewriting the old one.</p>
 </section>
 <section id="walkthrough">
 <h2>Walkthrough &amp; 5-Scene Summary</h2>
+<video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/invoice-extraction-pipeline-card.svg">
+  <source src="/assets/media/invoice-extraction-pipeline/walkthrough-web.mp4" type="video/mp4">
+  <a href="/assets/media/invoice-extraction-pipeline/walkthrough-web.mp4">Download web-compatible MP4</a>
+</video>
+<p class="file">Silent walkthrough · 52.033333 s · 1920 × 1200 · 30 fps</p>
+<h3>Five scenes</h3>
 <ol><li>Inspect the synthetic invoices.</li>
 <li>Extract fields from supported inputs.</li>
 <li>Compare proposed fields with the source.</li>
 <li>Recompute subtotal, tax and total.</li>
 <li>Follow both routes in the batch manifest.</li></ol>
-<a class="action" href="https://github.com/veyrit/invoice-extraction-pipeline/releases/download/v1.0.0/invoice-extraction-walkthrough.mp4">Download release MP4 ↗</a>
+<h3>Recording provenance</h3>
+<p>Lossless faststart remux with the original video and audio streams.</p>
+<p class="file"><a href="/assets/media/invoice-extraction-pipeline/walkthrough-web.mp4" download>walkthrough-web.mp4</a> · 1813260 bytes</p>
+<div class="digest"><span>Web MP4 SHA-256</span><code tabindex="0">12ee6d6e4437118367b8fa894de303428b8351a0fbcec074738e0bf6094e14a6</code></div>
+<a class="action" href="https://github.com/veyrit/invoice-extraction-pipeline/releases/download/v1.0.0/invoice-extraction-walkthrough.mp4">Download original release MP4 ↗</a>
 <p class="file">invoice-extraction-walkthrough.mp4 · 1819323 bytes · 52.033333 s</p>
-<div class="digest"><span>MP4 SHA-256</span><code tabindex="0">83dccf385b980bca8c9efd280d206a883739e71fc77d285ddf8fb23ebfde6841</code></div>
+<div class="digest"><span>Release MP4 SHA-256</span><code tabindex="0">83dccf385b980bca8c9efd280d206a883739e71fc77d285ddf8fb23ebfde6841</code></div>
 </section>
 <section id="architecture">
 <h2>Architecture Diagram</h2>
@@ -44,6 +61,25 @@
 </section>
 <section id="verification">
 <h2>Verified Benchmarks, Artifacts &amp; Trust Boundaries</h2>
+<h3 id="samples">Inspect the synthetic sample</h3>
+<div class="table-scroll" tabindex="0">
+<table><caption>Batch manifest · USD arithmetic</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Line sum</th><th scope="col">Subtotal</th><th scope="col">Tax</th><th scope="col">Total</th><th scope="col">Route</th></tr></thead>
+<tbody><tr><th scope="row">invoice_labeled.pdf</th><td>$0.10</td><td>$0.10</td><td>$0.01</td><td>$0.11</td><td>Arithmetic pass</td></tr><tr><th scope="row">invoice_table.pdf</th><td>$0.10</td><td>$0.10</td><td>$0.01</td><td>$0.11</td><td>Arithmetic pass</td></tr><tr><th scope="row">tax_subtotal_half_up.txt</th><td>$0.10</td><td>$0.10</td><td>$0.01</td><td>$0.11</td><td>Arithmetic pass</td></tr><tr><th scope="row">subtotal_mismatch.txt</th><td>$100.00</td><td>$101.00</td><td>—</td><td>—</td><td>Human review</td></tr></tbody></table></div>
+<p>The two PDFs and the tax example pass. In the fourth document, $60.25 and $39.75 sum to $100.00 against a printed subtotal of $101.00. The missing tax and total declarations also appear in its human_review diagnostics. A dash means the batch could not compute that field.</p>
+<p>The manifest records all four source hashes. Download the labeled PDF and mismatch text below to check one example from each route. The download names use hyphens where the original fixture names use underscores.</p>
+<h3>Download the sample files</h3>
+<div class="artifact">
+<a href="/assets/samples/invoice-extraction-pipeline/invoice-labeled.pdf" download>invoice-labeled.pdf</a> <span class="file">· 1032 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">e86655388d7197b7ec93ac37bfd143c336372acadf9556c8529d7d201df824d9</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/invoice-extraction-pipeline/subtotal-mismatch.txt" download>subtotal-mismatch.txt</a> <span class="file">· 84 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">5b509ea2a67af84b81fc91407ef7b8b7f71dc317720fcb1a2cc3ddbbf4193835</code></div>
+</div><div class="artifact">
+<a href="/assets/samples/invoice-extraction-pipeline/batch-manifest.json" download>batch-manifest.json</a> <span class="file">· 3586 bytes</span>
+<div class="digest"><span>SHA-256</span><code tabindex="0">5cdeb3be046aaa5ec03c26b38562c823742ac8449576ce280cdc902177d22152</code></div>
+</div>
+
 <h3>Operational limits</h3>
 <p>Tax rounds at the subtotal with SUBTOTAL_HALF_UP or on each line with PER_LINE_HALF_UP. The offline bootstrap uses vendored pypdf==6.21.4.</p>
 <p>The 800 pass / 400 review split describes synthetic fixture composition. It measures neither OCR nor LLM accuracy. Each timing covers one fresh CLI process with normal OS file caches.</p>

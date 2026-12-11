@@ -1,0 +1,46 @@
+{
+  "checkpoint": {
+    "byte_length": 2766,
+    "checkpoint_version": 1,
+    "events_sha256": "c2352ba1040af8a72046783aeed5c4f34bd03660b651a7f8d23da57f5eec1505",
+    "head": "f09d8b053ae5a5da7917d6fb4b8617d109df1c7805f2da49f4cfb984548135c2",
+    "sequence": 9
+  },
+  "denial": {
+    "decision": "deny",
+    "isError": true,
+    "private_fields_disclosed": 0,
+    "reason": "request_denied",
+    "rows_disclosed": 0
+  },
+  "drift": {
+    "added_column": "currency",
+    "contacts_rows": 1,
+    "declared_type": "TEXT",
+    "populated_private_fields": 32
+  },
+  "events": [
+    {
+      "decision": "deny",
+      "frame": "complete",
+      "method": "tools/call",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "request_sha256": "2a578d37ff7f7332dcf1ec7c995cde9d1aeda0cc16fe9f7bd4d382b11dfb27bd",
+      "seq": 1,
+      "sha256": "34ba79cda057a11d9452b9d6f2845d5d197eec086729c5993e4d56fd10090c17"
+    }
+  ],
+  "interruption": {
+    "server_blocked": true,
+    "tail_bytes": 19,
+    "verify_blocked": true
+  },
+  "preflight": {
+    "admitted": false
+  },
+  "snapshot": {
+    "bytes": 12288,
+    "fingerprint": "f87bd2f0670b64134a07afa890c0c51b30111b11ff1ddd0369bce6bbeb57a3a0",
+    "unchanged": true
+  }
+}
