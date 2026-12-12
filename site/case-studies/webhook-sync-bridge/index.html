@@ -26,20 +26,20 @@
 
 <div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#samples">Inspect sample outputs ↓</a></div>
 <h3>One order, two ways in</h3>
-<p>Raw-byte HMAC verification happens before JSON parsing. The keyring accepts active and retiring keys during rotation. Push webhooks and signed polling share entity watermarks, so a late version cannot displace a newer one. For each page of a multi-page poll, one SQLite transaction commits events, audit entries and the cursor. An interrupted poll can resume at the last committed page.</p>
+<p>Raw-byte HMAC verification happens before JSON parsing. The keyring accepts active and retiring keys during rotation. When push and poll feeds share a configured ordering namespace and comparable monotonic sequence numbers, entity watermarks prevent an older version from displacing a newer one. For each page of a multi-page poll, one SQLite transaction commits events, audit entries and the cursor. An interrupted poll can resume at the last committed page.</p>
 <h3>Which worker can settle a delivery?</h3>
 <p>Every lease gets a fresh random fencing token. Settlement checks the owner, attempt and token against the current lease. A stale worker cannot settle a replacement worker’s attempt. The delivery audit sequence increases monotonically. A retry after a lost response keeps the original Idempotency-Key.</p>
 <h3>Inspect and replay a rejection</h3>
 <p>A permanent target rejection puts the event in the dead-letter queue (DLQ). An operator can inspect the response and delivery history, correct the target and request replay. Separate hash-chained admission and delivery ledgers retain the decisions and state transitions. The verify-ledger result includes both chain heads.</p>
 </section>
 <section id="walkthrough">
-<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<h2>Walkthrough</h2>
 <video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/webhook-sync-bridge-card.svg">
   <source src="/assets/media/webhook-sync-bridge/walkthrough-web.mp4" type="video/mp4">
   <a href="/assets/media/webhook-sync-bridge/walkthrough-web.mp4">Download web-compatible MP4</a>
 </video>
 <p class="file">Silent walkthrough · 52.000000 s · 1920 × 1200 · 30 fps</p>
-<h3>Five scenes</h3>
+<h3>Workflow summary</h3>
 <ol><li>Check a signed webhook.</li>
 <li>Compare it with the signed polling page.</li>
 <li>Inspect the inbox and entity watermark.</li>
@@ -89,6 +89,9 @@
 </figure></div>
 <h3>Operational limits</h3>
 <p>Delivery attempts are at least once. A fencing token protects local settlement. Only the target can recognize an already applied request after a lost response. The local store requires SQLite 3.37.0 or newer.</p>
+<p>The released bridge restricts poll and delivery HTTP URLs to loopback peers (127.0.0.1, localhost or ::1).</p>
+<p>Detecting privileged SQLite database rewrites requires external retention of both hash-chain heads and the delivery policy.</p>
+<p>Causal delivery creates per-entity head-of-line blocking. Newer events for an entity wait behind an unfinished or dead-lettered predecessor until recovery or operator replay settles it.</p>
 <h3>Benchmark evidence</h3>
 <p>The 5,017-operation stress oracle has SHA-256 <code tabindex="0">abaad9289d6cb7eaba7512f8161441836cd4d8c1d6e7f8b683c15f703d9c8d9c</code>.</p>
 <p>The 5,000-event timings come from a historical v1.0.0 Step 4 benchmark on Huawei (3 trials at commit <code tabindex="0">2d46225560076188ed315657a5df109adddf9b09</code>).</p>

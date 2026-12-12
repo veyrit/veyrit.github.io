@@ -11,27 +11,30 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site
-from docs_gate import verify_docs
+from docs_gate import U6_BOUNDARIES, verify_docs
 from html_gate import verify_html
 from layout_gate import verify_layout
 from media_gate import verify_media
 from registry import load_registry
 from samples_gate import EVIDENCE, verify_samples
+from studies import U8_TERMINOLOGY_NOTE
 from svg_gate import verify_svg
 
 
+U8_PAGE = "case-studies/data-qa-harness/index.html"
 BANNED = re.compile(
     r"zero[- ]defect|bulletproof|100\s*%\s*safe|enterprise[- ]grade|nearest[- ]rank|"
     r"ten deciles|2\s*\^\s*53\s*-\s*1|275,?267\s*rows\s*/\s*s|deliver once|"
     r"todo|lorem ipsum|coming soon|live warehouse|universal anonymi[sz]ation|"
     r"byte-identical .?xlsx|all (?:8|eight) (?:projects|repositories|packages) "
     r"(?:have zero third-party|use only|are (?:pure )?stdlib)|"
+    r"forcing full-file downloads|26 synthetic sample artifacts\s*\(\s*plus\b|"
     r"decimal fractions (?:are )?stored exactly", re.I
 )
 INERT = re.compile(r"(?:javascript|sidecar|file)\s*:|<\s*/?\s*(?:script|iframe|object|embed)\b|"
                    r"(?:\s|/)on[a-z0-9_-]+\s*=", re.I)
 SECTIONS = (
-    "Problem & Operational Scope", "Walkthrough & 5-Scene Summary", "Architecture Diagram",
+    "Problem & Operational Scope", "Walkthrough", "Architecture Diagram",
     "Verified Benchmarks, Artifacts & Trust Boundaries", "Clean-Room Reproduction & GitHub Repository",
 )
 TWO_PASS = (
@@ -83,6 +86,7 @@ GUARDS = {
         "1.0.1 package metadata changed the wheel hash", "Raw-byte HMAC", "retiring keys",
         "entity watermarks", "fresh random fencing token", "repeatable lease nonces", "at least 8 px",
         "hash-chained admission and delivery ledgers", "dead-letter queue", "verify-ledger",
+        *U6_BOUNDARIES,
     ),
     "executive-reporting-engine": (
         "exec_report computes in exact integer cents (0 floats)", "±900,719,925,474,099 cents",
@@ -111,6 +115,14 @@ def screen(text, name):
         raise ValueError(f"prohibited copy in {name}")
 
 
+def screen_page(text, path):
+    # Exempt one literal correction before normalization. Any additional
+    # occurrence, including one split across HTML tags, still reaches screen.
+    if path == U8_PAGE:
+        text = text.replace(U8_TERMINOLOGY_NOTE, " ", 1)
+    screen(text, path)
+
+
 def require_terms(text, terms, where):
     for term in terms:
         if term not in text:
@@ -120,7 +132,7 @@ def require_terms(text, terms, where):
 def check_copy(projects, pages):
     screen(json.dumps(projects, ensure_ascii=False), "registry")
     for path, text in pages.items():
-        screen(text, path)
+        screen_page(text, path)
     home = pages["index.html"]
     require_terms(home, ("100% synthetic", "Six packages use only", "other two each pin one",
                          "published interactive snapshot (2026-12-03 data vintage)"), "homepage")
@@ -131,6 +143,10 @@ def check_copy(projects, pages):
         positions = [text.find(heading) for heading in SECTIONS]
         if -1 in positions or sorted(positions) != positions:
             raise ValueError(f"{slug} missing or misordered sections")
+        walkthrough = text[positions[1]:positions[2]]
+        require_terms(walkthrough, ("Workflow summary",), slug)
+        if path == U8_PAGE:
+            require_terms(walkthrough, (U8_TERMINOLOGY_NOTE,), slug)
         evidence = text[:positions[-1]]
         for key in ("version", "release_commit", "release_tree", "wheel_filename", "wheel_sha256",
                     "architecture_svg_sha256", "release_mp4_filename", "release_mp4_sha256", "benchmark_summary"):
@@ -163,8 +179,11 @@ def check_routes(site, projects):
         require_terms(home, (f'href="/{case}"', f'src="/assets/posters/{slug}-card.svg"',
                              f'href="{repo}"'), "homepage")
         require_terms(html, (f'href="{video}"', f'src="{diagram}"', f'href="{diagram}"'), slug)
+        note = f"\n<p>{U8_TERMINOLOGY_NOTE}</p>" if case + "index.html" == U8_PAGE else ""
+        require_terms(html, ("<h2>Walkthrough</h2>",
+                             f"30 fps</p>{note}\n<h3>Workflow summary</h3>"), slug)
         if html.count("<li>") != 5 or html.count("<h2>") != 5:
-            raise ValueError(f"{slug} needs five scenes and five sections")
+            raise ValueError(f"{slug} needs five workflow steps and five sections")
         if "live_snapshot_url" in p:
             for source in (home, html):
                 require_terms(source, (f'href="{p["live_snapshot_url"]}"',), slug)
@@ -232,7 +251,7 @@ def verify(root=ROOT):
         if INERT.search(unescape(raw)):
             raise ValueError(f"active content or unsafe URI in {name}")
         if name.endswith(".html"):
-            screen(unescape(raw), name)
+            screen_page(unescape(raw), name)
         if name.endswith(".svg"):
             kind = "diagram" if "/diagrams/" in name else "poster" if "/posters/" in name else "mark"
             for key, gap in verify_svg(content, kind).items():

@@ -14,7 +14,7 @@ from registry import PINS, load_registry
 from media_gate import media_path, verify_media
 from samples_gate import EVIDENCE, sample_paths, verify_samples
 from svg_gate import svg_size
-from studies import ENGINEERING, EVIDENCE_TEXT, SAMPLE_NOTES, STUDIES
+from studies import ENGINEERING, EVIDENCE_TEXT, SAMPLE_NOTES, STUDIES, U8_TERMINOLOGY_NOTE
 
 GITHUB = "https://github.com/veyrit/"
 TIERS = ("End-to-End Systems", "Focused Specialist Utilities")
@@ -149,6 +149,7 @@ echo '{p["architecture_svg_sha256"]}  docs/architecture.svg' | sha256sum -c -
 
 def player(slug, web):
     path = "/" + web["web_path"]
+    note = f"\n<p>{escape(U8_TERMINOLOGY_NOTE)}</p>" if slug == "data-qa-harness" else ""
     method = ("Lossless faststart remux with the original video and audio streams."
               if web["transform"] == "lossless_faststart_remux" else
               "H.264 High yuv420p web transcode with faststart and the original audio stream.")
@@ -156,8 +157,8 @@ def player(slug, web):
   <source src="{path}" type="video/mp4">
   <a href="{path}">Download web-compatible MP4</a>
 </video>
-<p class="file">Silent walkthrough · {web["web_duration_s"]} s · 1920 × 1200 · 30 fps</p>
-<h3>Five scenes</h3>""", f"""<h3>Recording provenance</h3>
+<p class="file">Silent walkthrough · {web["web_duration_s"]} s · 1920 × 1200 · 30 fps</p>{note}
+<h3>Workflow summary</h3>""", f"""<h3>Recording provenance</h3>
 <p>{method}</p>
 <p class="file"><a href="{path}" download>walkthrough-web.mp4</a> · {web["web_bytes"]} bytes</p>
 {digest("Web MP4 SHA-256", web["web_sha256"])}"""
@@ -255,7 +256,7 @@ def case_study(p, web, records, preview, diagram_size):
 {engineering}
 </section>
 <section id="walkthrough">
-<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<h2>Walkthrough</h2>
 {playback}
 <ol>{scenes}</ol>
 {provenance}

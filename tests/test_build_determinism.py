@@ -14,12 +14,15 @@ class BuildTests(SiteTest):
 
     def test_rebuild_from_diagrams_only(self):
         original = self.snapshot()
-        for path in original:
-            # Keep the eight diagrams and the new frozen binary and sample inputs.
-            if not path.startswith(("assets/diagrams/", "assets/media/", "assets/samples/", "assets/evidence/")):
-                (self.site / path).unlink()
+        inputs = ("assets/diagrams/", "assets/media/", "assets/samples/", "assets/evidence/")
+        frozen = {name for name in original if name.startswith(inputs)}
         for mask in ("022", "002"):
             with self.subTest(mask=mask):
+                for name in original.keys() - frozen:
+                    (self.site / name).unlink()
+                self.assertEqual(inventory(self.site, partial=True), frozen)
+                self.assertFalse((self.site / "index.html").exists())
+                self.assertFalse((self.site / "case-studies/data-qa-harness/index.html").exists())
                 result = subprocess.run([sys.executable, "-I", "-B", self.root / "scripts/build_site.py"],
                                         cwd=self.root, umask=int(mask, 8), capture_output=True, timeout=20)
                 self.assertEqual(result.returncode, 0, result.stderr)

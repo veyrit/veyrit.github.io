@@ -19,6 +19,13 @@ TWO_PASS = (
     "multi-file filesystem snapshot and offers no universal kernel guarantee."
 )
 
+U8_TERMINOLOGY_NOTE = (
+    "Terminology correction: The original recording says “nearest-rank quantiles.” "
+    "The released algorithm uses lower order-statistic selection at zero-based index "
+    "(q * (n - 1)) // 100. The on-screen label is inaccurate; this clarification does "
+    "not change the algorithm or its recorded outputs."
+)
+
 STUDIES = {
     "reconciliation-engine": Study(
         "Reconciliation Engine",
@@ -112,7 +119,14 @@ STUDIES = {
          "Reconcile delivery history and dead letters."),
         ("Delivery attempts are at least once. A fencing token protects local settlement. "
          "Only the target can recognize an already applied request after a lost response. "
-         "The local store requires SQLite 3.37.0 or newer.",),
+         "The local store requires SQLite 3.37.0 or newer.",
+         "The released bridge restricts poll and delivery HTTP URLs to loopback peers "
+         "(127.0.0.1, localhost or ::1).",
+         "Detecting privileged SQLite database rewrites requires external retention of both "
+         "hash-chain heads and the delivery policy.",
+         "Causal delivery creates per-entity head-of-line blocking. Newer events for an entity "
+         "wait behind an unfinished or dead-lettered predecessor until recovery or operator "
+         "replay settles it."),
         "python3.13 -I -B scripts/verify_candidate.py",
     ),
     "executive-reporting-engine": Study(
@@ -245,8 +259,9 @@ ENGINEERING = {
     "webhook-sync-bridge": (
         ("One order, two ways in",
          "Raw-byte HMAC verification happens before JSON parsing. The keyring accepts active "
-         "and retiring keys during rotation. Push webhooks and signed polling share entity "
-         "watermarks, so a late version cannot displace a newer one. For each page of a "
+         "and retiring keys during rotation. When push and poll feeds share a configured "
+         "ordering namespace and comparable monotonic sequence numbers, entity watermarks "
+         "prevent an older version from displacing a newer one. For each page of a "
          "multi-page poll, one SQLite transaction commits events, audit entries and the cursor. "
          "An interrupted poll can resume at the last committed page."),
         ("Which worker can settle a delivery?",

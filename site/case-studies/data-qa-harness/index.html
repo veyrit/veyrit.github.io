@@ -33,13 +33,14 @@
 <p>check-regression measures categorical and numeric total variation distance (TVD), null spikes, median shifts and missing keys in integer basis points. One basis point is 0.01 percentage point. A failed rule blocks this batch. The runner atomically publishes the FAIL bundle before returning exit code 1, leaving the evidence available for a separate two-pass integrity check.</p>
 </section>
 <section id="walkthrough">
-<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<h2>Walkthrough</h2>
 <video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/data-qa-harness-card.svg">
   <source src="/assets/media/data-qa-harness/walkthrough-web.mp4" type="video/mp4">
   <a href="/assets/media/data-qa-harness/walkthrough-web.mp4">Download web-compatible MP4</a>
 </video>
 <p class="file">Silent walkthrough · 52.000000 s · 1920 × 1200 · 30 fps</p>
-<h3>Five scenes</h3>
+<p>Terminology correction: The original recording says “nearest-rank quantiles.” The released algorithm uses lower order-statistic selection at zero-based index (q * (n - 1)) // 100. The on-screen label is inaccurate; this clarification does not change the algorithm or its recorded outputs.</p>
+<h3>Workflow summary</h3>
 <ol><li>Read the contract and table bindings.</li>
 <li>Check keys and cross-table totals.</li>
 <li>Save a reference baseline.</li>

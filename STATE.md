@@ -1,17 +1,22 @@
 # Stage 9 status
 
-Slice 4 is the release candidate staged on `main` for independent read-only
-`agy` Auditor review. Its parent is `311aab77e3db9c5662ab3f2e8ef206d18fb203c2`.
-Slice 5 requires explicit `publish` authorization before GitHub creation or
-deployment. No commit, tag, remote creation or push is authorized here.
+The v1.0.1 forward patch is staged on `main` for independent read-only
+Auditor review. Its parent is `0fbb15e0d17f1b785fa13850dc3ef5da991b6320`.
+The v1.0.0 tag, closeout branch, manifests and release assets are unchanged.
+No commit, tag or push is authorized.
 
-Run `python3.13 -I -B scripts/verify_candidate.py` with the environment
-in `README.md`. It runs 199 tests, 69 mutations, site and documentation
-checks, then 74 public routes and eight video range checks over loopback.
-The gate needs no browser, sibling repositories or original recordings.
-The first 148 tests and 54 mutations remain covered.
+The patch qualifies U6 ordering and delivery limits, corrects the U8 recording
+beside the player, and updates all eight walkthrough headings. The rebuild
+test starts from frozen inputs under each umask.
 
-The separate Huawei Firefox smoke check covered all ten pages at 390x844,
-1440x900 and 1920x1200. See `docs/CLAIMS.md` for the evidence boundaries.
-Live Pages headers, coexistence with the dashboard snapshot and physical
-Lenovo Debian 13 verification remain for Slice 5.
+Run `python3.13 -I -B scripts/verify_candidate.py` with the environment in
+`README.md`. The gate covers 210 tests, 75 mutations, 74 routes and eight
+video range checks. The separate Firefox check covered the full U6 and U8
+pages at 390 px wide with no horizontal document overflow.
+
+| Input | SHA-256 |
+| --- | --- |
+| `data/portfolio_registry.json` | `d2af39dc7f53dba7f1f7010521d783377bc4e5226d73f0460e981b67d6f131b9` |
+| `data/media_manifest.json` | `795a0dd6752ada334ce728648782e5ec29e8b1fe3a823992c6b88ef03a508b80` |
+| `data/samples_manifest.json` | `9030ec14917f0511cadc57d30a906fd1b193997d17a7ef4430ee78a5ebb132a2` |
+| `site_sha256` | `ba54e7cf0e0d3547573c12aa693b97cfc2fc34be3b960be55e54bf14b5743ff5` |

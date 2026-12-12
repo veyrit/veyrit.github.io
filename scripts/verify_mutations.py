@@ -123,6 +123,14 @@ MUTATIONS = (
     ("docs_gate", "if INERT.search(decoded):", "if False:", DOCS + "test_unsafe_uri"),
     ("docs_gate", "if text.splitlines().count(row) != 1:", "if False:", DOCS + "test_site_digest"),
     ("docs_gate", "if entries != expected:", "if False:", DOCS + "test_releases"),
+    ("verify_site", "        *U6_BOUNDARIES,", "", COPY + "test_bridge_boundaries"),
+    ("docs_gate", ", *U6_BOUNDARIES)", ")", COPY + "test_bridge_claims"),
+    ("verify_site", "require_terms(walkthrough, (U8_TERMINOLOGY_NOTE,), slug)", "pass",
+     COPY + "test_u8_note_required"),
+    ("verify_site", 'text.replace(U8_TERMINOLOGY_NOTE, " ", 1)', 'text.replace(U8_TERMINOLOGY_NOTE, " ")',
+     COPY + "test_u8_single_note"),
+    ("verify_site", "if path == U8_PAGE:\n        text =", "if True:\n        text =", COPY + "test_u8_other_pages"),
+    ("verify_site", "screen_page(unescape(raw), name)", "pass", COPY + "test_u8_raw"),
 )
 
 

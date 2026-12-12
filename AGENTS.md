@@ -71,11 +71,12 @@ dependency. Never extend the site's dependency statement to all repositories.
 Every case study follows this order.
 
 1. Problem & Operational Scope
-2. Walkthrough & 5-Scene Summary
+2. Walkthrough
 3. Architecture Diagram
 4. Verified Benchmarks, Artifacts & Trust Boundaries
 5. Clean-Room Reproduction & GitHub Repository
 
+Use “Workflow summary” above the five ordered steps in each walkthrough.
 Give the release tag, full 40-character commit and tree SHAs, artifact names,
 byte counts and complete SHA-256 digests for the wheel, architecture and release
 MP4. Link the exact GitHub Release download. Attribute timings by host, workload,
@@ -142,6 +143,11 @@ measurements as historical v1.0.0 Step 4 results. Show v1.0.1 at
 mutations. The `webhook_bridge/*.py` runtime logic was unchanged. The 1.0.1
 package metadata changed the wheel hash.
 
+Qualify cross-feed ordering with a shared configured ordering namespace
+and comparable monotonic sequence numbers. Document loopback-only HTTP
+peers, external retention of both hash-chain heads and the delivery policy,
+and per-entity blocking behind unfinished or dead-lettered predecessors.
+
 ### U7 · executive-reporting-engine
 
 `exec_report` computes in exact integer cents with zero floats. It bounds
@@ -157,7 +163,9 @@ including “275,267 rows/s” and “275267 rows/s”.
 ### U8 · data-qa-harness
 
 Use “10 lower order-statistic quantiles” for p10..p90 plus p95, with 0-indexed
-`(q * (n - 1)) // 100`. Reject “nearest-rank” and “ten deciles”. Report
+`(q * (n - 1)) // 100`. Reject “ten deciles”. Allow “nearest-rank” only in
+the single verbatim `U8_TERMINOLOGY_NOTE` correcting the recording, immediately
+after the silent walkthrough details on U8. Report
 1,027 ms for verifying the 3-file regression bundle generated from 50,000 input
 rows. A `verify-bundle` artifact-integrity pass can return `rc=0` even on a
 consistent FAIL bundle. Dataset quality is a separate result. Statistical drift

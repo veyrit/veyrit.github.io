@@ -33,13 +33,13 @@
 <p>The append-only SQLite review history binds each note and decision to a source_document_id and a content hash. A terminal decision requires a reason. Submitting identical bytes preserves that decision. A revised invoice under the same ID has a new content hash and gets a fresh decision without rewriting the old one.</p>
 </section>
 <section id="walkthrough">
-<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<h2>Walkthrough</h2>
 <video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/invoice-extraction-pipeline-card.svg">
   <source src="/assets/media/invoice-extraction-pipeline/walkthrough-web.mp4" type="video/mp4">
   <a href="/assets/media/invoice-extraction-pipeline/walkthrough-web.mp4">Download web-compatible MP4</a>
 </video>
 <p class="file">Silent walkthrough · 52.033333 s · 1920 × 1200 · 30 fps</p>
-<h3>Five scenes</h3>
+<h3>Workflow summary</h3>
 <ol><li>Inspect the synthetic invoices.</li>
 <li>Extract fields from supported inputs.</li>
 <li>Compare proposed fields with the source.</li>

@@ -33,13 +33,13 @@
 <p>The writer appends each allow or deny decision to events.jsonl, links it to the previous digest and calls fsync before replying. A sync error stops service. Durability depends on storage honoring fsync. Under an exclusive lock, torn-tail recovery checks the complete prefix and retained checkpoint before discarding a short unfinished fragment. A malformed complete line or a fork blocks recovery.</p>
 </section>
 <section id="walkthrough">
-<h2>Walkthrough &amp; 5-Scene Summary</h2>
+<h2>Walkthrough</h2>
 <video class="walkthrough" controls playsinline preload="none" width="1920" height="1200" poster="/assets/posters/zero-trust-mcp-card.svg">
   <source src="/assets/media/zero-trust-mcp/walkthrough-web.mp4" type="video/mp4">
   <a href="/assets/media/zero-trust-mcp/walkthrough-web.mp4">Download web-compatible MP4</a>
 </video>
 <p class="file">Silent walkthrough · 52.000000 s · 1920 × 1200 · 30 fps</p>
-<h3>Five scenes</h3>
+<h3>Workflow summary</h3>
 <ol><li>Inspect the local snapshot.</li>
 <li>Discover the two tools over stdio.</li>
 <li>List the permitted orders.</li>

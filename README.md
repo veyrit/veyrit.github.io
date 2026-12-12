@@ -35,6 +35,19 @@ operational limits.
 The project’s separate [published interactive snapshot (2026-12-03 data vintage)](https://veyrit.github.io/ops-pipeline-dashboard/)
 keeps its own Pages route.
 
+## What the checks cover
+
+The site includes 26 synthetic sample artifacts (including the 8-page PDF page-1 preview) and 12 evidence cards.
+
+`scripts/svg_gate.py` uses `Fraction` bounding boxes to check `>= 8 px` clearance
+from strokes and edges on the generated poster SVGs and `site/assets/mark.svg`.
+The eight imported architecture.svg diagrams undergo separate checks for XML
+safety and exact byte/SHA-256 identity against their locked upstream releases.
+
+`+faststart` places `moov` before `mdat`. Each web video carries its complete
+`moov` atom in the first 64 KiB. This keeps a late `moov` atom from
+delaying playback startup or requiring extra tail range seeks before metadata parses.
+
 ## Verify an offline copy
 
 From a clean checkout or export, use CPython 3.13 with a writable temporary
@@ -77,7 +90,7 @@ updating the digests in both documents.
 | `data/portfolio_registry.json` | `d2af39dc7f53dba7f1f7010521d783377bc4e5226d73f0460e981b67d6f131b9` |
 | `data/media_manifest.json` | `795a0dd6752ada334ce728648782e5ec29e8b1fe3a823992c6b88ef03a508b80` |
 | `data/samples_manifest.json` | `9030ec14917f0511cadc57d30a906fd1b193997d17a7ef4430ee78a5ebb132a2` |
-| `site_sha256` | `cb4dc1dfbf69e7a19184d7e921372f7638e863a0d75037c728d35af715882c01` |
+| `site_sha256` | `ba54e7cf0e0d3547573c12aa693b97cfc2fc34be3b960be55e54bf14b5743ff5` |
 
 ## Publication
 

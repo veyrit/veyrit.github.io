@@ -15,6 +15,20 @@ COMMON = (
     "Two packages each pin one direct runtime dependency.", "openpyxl==3.1.5", "pypdf==6.21.4",
     "/case-studies/ops-pipeline-dashboard/", "published interactive snapshot (2026-12-03 data vintage)",
     SNAPSHOT, "scripts/verify_candidate.py",
+    "26 synthetic sample artifacts (including the 8-page PDF page-1 preview) and 12 evidence cards",
+    "+faststart", "moov before mdat", "first 64 KiB",
+    "delaying playback startup or requiring extra tail range seeks before metadata parses",
+    "scripts/svg_gate.py", "Fraction", "generated poster SVGs", "mark.svg", "8 px",
+    "imported architecture.svg diagrams", "XML safety", "exact byte/SHA-256 identity",
+)
+U6_BOUNDARIES = (
+    "When push and poll feeds share a configured ordering namespace and comparable monotonic "
+    "sequence numbers, entity watermarks prevent an older version from displacing a newer one.",
+    "poll and delivery HTTP URLs to loopback peers (127.0.0.1, localhost or ::1)",
+    "Detecting privileged SQLite database rewrites requires external retention of both "
+    "hash-chain heads and the delivery policy",
+    "per-entity head-of-line blocking", "Newer events for an entity wait behind an unfinished "
+    "or dead-lettered predecessor until recovery or operator replay settles it",
 )
 # Critical qualifications must remain in the relevant section, even where
 # more than one project mentions the same concept or benchmark host.
@@ -39,7 +53,7 @@ BOUNDARIES = {
                                "raw JSON arrays", "HMACs only", "5,000-row stress oracle", "50,000-row"),
     "webhook-sync-bridge": ("post-POST worker crash", "target receiver to persist and honor Idempotency-Key "
                             "atomically with the effect", "historical v1.0.0 Step 4",
-                            "runtime logic stayed unchanged", "changed the wheel hash"),
+                            "runtime logic stayed unchanged", "changed the wheel hash", *U6_BOUNDARIES),
     "executive-reporting-engine": ("exact integer cents with 0 floats", "±900,719,925,474,099 cents",
                                    "53-bit binary64 integer-cent domain", "approximately in IEEE-754 binary64",
                                    "rounded to 2 decimal places", "before two-pass verifier hardening",

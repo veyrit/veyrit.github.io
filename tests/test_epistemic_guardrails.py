@@ -1,8 +1,17 @@
 """Test visible evidence independently from the byte equality check."""
 from support import SiteTest
+from docs_gate import DOCUMENTS, check_releases, verify_docs
 from html_gate import verify_html
 from registry import load_registry
-from verify_site import check_copy, check_routes, screen
+from verify_site import U8_PAGE, U8_TERMINOLOGY_NOTE, check_copy, check_routes, screen, verify
+
+
+BRIDGE_TERMS = (
+    "configured ordering namespace", "comparable monotonic sequence numbers",
+    "loopback peers", "127.0.0.1", "localhost", "::1", "privileged SQLite database rewrites",
+    "external retention", "both hash-chain heads", "delivery policy", "head-of-line blocking",
+    "unfinished", "dead-lettered predecessor", "operator replay settles it",
+)
 
 
 class CopyTests(SiteTest):
@@ -99,3 +108,91 @@ class CopyTests(SiteTest):
                     edited = edited.replace("Operational limits", "Operational limits " + condition)
                 with self.assertRaisesRegex(ValueError, "Idempotency-Key"):
                     check_copy(self.records, self.pages | {key: edited})
+
+    def test_bridge_boundaries(self):
+        for term in BRIDGE_TERMS:
+            with self.subTest(term=term):
+                self.missing(self.records[5], term)
+
+    def test_bridge_claims(self):
+        text = (self.root / "docs/CLAIMS.md").read_text()
+        check_releases(text, self.records, False)
+        for term in BRIDGE_TERMS:
+            with self.subTest(term=term):
+                self.assertIn(term, text)
+                with self.assertRaisesRegex(ValueError, "webhook-sync-bridge missing"):
+                    check_releases(text.replace(term, "omission"), self.records, False)
+
+    def test_walkthrough_headings(self):
+        for path in self.pages:
+            if path.startswith("case-studies/"):
+                with self.subTest(path=path):
+                    html = (self.site / path).read_text()
+                    self.assertEqual(html.count("<h2>Walkthrough</h2>"), 1)
+                    self.assertEqual(html.count("<h3>Workflow summary</h3>"), 1)
+                    self.assertLess(html.index("<h2>Walkthrough</h2>"), html.index("<video "))
+                    self.assertLess(html.index("</video>"), html.index("<h3>Workflow summary</h3>"))
+
+    def test_u8_note_verbatim(self):
+        expected = (
+            "Terminology correction: The original recording says “nearest-rank quantiles.” "
+            "The released algorithm uses lower order-statistic selection at zero-based index "
+            "(q * (n - 1)) // 100. The on-screen label is inaccurate; this clarification does "
+            "not change the algorithm or its recorded outputs."
+        )
+        self.assertEqual(U8_TERMINOLOGY_NOTE, expected)
+        html = (self.site / U8_PAGE).read_text()
+        self.assertEqual(html.count(expected), 1)
+        self.assertIn(f"30 fps</p>\n<p>{expected}</p>\n<h3>Workflow summary</h3>", html)
+
+    def test_u8_note_required(self):
+        text = self.pages[U8_PAGE]
+        for replacement in ("", "A corrected label.", U8_TERMINOLOGY_NOTE.replace("inaccurate", "accurate")):
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                edited = text.replace(U8_TERMINOLOGY_NOTE, replacement)
+                check_copy(self.records, self.pages | {U8_PAGE: edited})
+
+    def test_u8_note_in_walkthrough_only(self):
+        without = self.pages[U8_PAGE].replace(U8_TERMINOLOGY_NOTE, "")
+        for moved in (U8_TERMINOLOGY_NOTE + " " + without, without + " " + U8_TERMINOLOGY_NOTE):
+            with self.subTest(moved=moved[:30]), self.assertRaisesRegex(ValueError, "Terminology correction"):
+                check_copy(self.records, self.pages | {U8_PAGE: moved})
+
+    def test_u8_single_note(self):
+        for extra in (U8_TERMINOLOGY_NOTE, "nearest-rank", "Nearest‑Rank"):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "prohibited copy"):
+                check_copy(self.records, self.pages | {U8_PAGE: self.pages[U8_PAGE] + " " + extra})
+
+    def test_u8_raw(self):
+        path = self.site / U8_PAGE
+        html = path.read_text()
+        # An attribute is absent from the extracted page text.
+        for extra in ("nearest&#45;rank", U8_TERMINOLOGY_NOTE):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "prohibited copy"):
+                path.write_text(html.replace("<main ", f'<main title="{extra}" ', 1))
+                verify(self.root)
+
+    def test_u8_other_pages(self):
+        for path, text in self.pages.items():
+            if path != U8_PAGE:
+                with self.subTest(path=path), self.assertRaisesRegex(ValueError, "prohibited copy"):
+                    check_copy(self.records, self.pages | {path: text + " " + U8_TERMINOLOGY_NOTE})
+
+    def test_u8_no_general_exemption(self):
+        with self.assertRaisesRegex(ValueError, "prohibited copy"):
+            screen(U8_TERMINOLOGY_NOTE, U8_PAGE)
+        self.records[7]["extra"] = U8_TERMINOLOGY_NOTE
+        with self.assertRaisesRegex(ValueError, "prohibited copy in registry"):
+            check_copy(self.records, self.pages)
+
+    def test_prohibited_document_claims(self):
+        digest = verify(self.root)["site_sha256"]
+        for name in DOCUMENTS:
+            path = self.root / name
+            original = path.read_text()
+            for phrase in (U8_TERMINOLOGY_NOTE, "forcing full-file downloads",
+                           "26 synthetic sample artifacts (plus another preview)"):
+                with self.subTest(name=name, phrase=phrase), self.assertRaisesRegex(ValueError, "prohibited copy"):
+                    path.write_text(original + "\n" + phrase)
+                    verify_docs(self.root, self.records, digest)
+            path.write_text(original)
