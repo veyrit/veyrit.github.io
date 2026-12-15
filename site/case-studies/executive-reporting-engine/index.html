@@ -103,7 +103,7 @@ alt="Q4 executive scorecard with $229,570 operating income, a 51.94% operating m
 </figure></div>
 <h3>Operational limits</h3>
 <p>exec_report computes in exact integer cents (0 floats). It bounds values to ±900,719,925,474,099 cents within the 53-bit binary64 integer-cent domain. Spreadsheet applications store most decimal fractions approximately in IEEE-754 binary64 and display them rounded to 2 decimal places.</p>
-<p>Non-ASCII PDF text appears as visible \uXXXX escapes.</p>
+<p>Non-ASCII PDF text uses visible \uXXXX escapes up to U+FFFF and \UXXXXXXXX escapes above it.</p>
 <p>Under trusted-parent and stable-input assumptions, two-pass verification detects tested metadata, closed-inventory, and byte changes between passes, including 4 ms coarse-clock simulations. Files can still change outside those checks. The verifier takes no atomic multi-file filesystem snapshot and offers no universal kernel guarantee.</p>
 <h3>Benchmark evidence</h3>
 <p>The 50,000-row stress oracle has SHA-256 <code tabindex="0">160e6dd56e0ca207db10774c48c1d42089369579382986683ee46563c25ecf50</code>.</p>

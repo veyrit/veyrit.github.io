@@ -87,9 +87,10 @@
 <p>The write-only XLSX export uses openpyxl==3.1.5. A shared sheet limits the workbook to 1,048,575 source rows across both files after the header. The benchmark used 100,000 rows per side. The matching step holds both ledgers in memory.</p>
 <p>Reordering rows or columns preserves matching outcomes. The original input hashes can change, and the engine makes no promise of identical XLSX archive bytes.</p>
 <h3>Benchmark evidence</h3>
-<p>The write-only XLSX export used 100,000 synthetic rows per side at commit <code tabindex="0">ac632062ef5378dd0dae3bf6e663c08dcdc10822</code>.</p>
-<p>The Huawei 3-trial median was <strong>57.883 s</strong> (3,455.3 input rows/s, 378.3 MiB peak CLI RSS), compared with a baseline of <strong>65.203 s</strong> and 1,197.4 MiB.</p>
-<p>A single observation on Lenovo Debian 13 took <strong>44.086 s</strong> (4,536.6 input rows/s, 376.2 MiB peak CLI RSS).</p>
+<p>The full schema v4 CLI ran from startup through export on 100,000 synthetic rows per side.</p>
+<p>Huawei Step 67 re-read and hashed both inputs before each trial without flushing OS caches.</p>
+<p>The three-trial median with the write-only writer was <strong>57.883 s</strong> (3,455.3 input rows/s, 378.3 MiB peak CLI RSS), compared with a baseline of <strong>65.203 s</strong> and 1,197.4 MiB.</p>
+<p>A single Lenovo Debian 13 run at commit <code tabindex="0">ac632062ef5378dd0dae3bf6e663c08dcdc10822</code> took <strong>44.086 s</strong> (4,536.6 input rows/s, 376.2 MiB peak CLI RSS).</p>
 <h3>Release evidence</h3>
 <p><a href="https://github.com/veyrit/reconciliation-engine/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
 <p>163 tests passed · 4 mutations killed</p>

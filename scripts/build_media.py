@@ -1,4 +1,5 @@
 """Local Huawei preparation only. The build and offline gates never read these sources."""
+import argparse
 from hashlib import sha256
 import json
 import os
@@ -24,7 +25,13 @@ TAKES = {
     "data-cleaner-scrambler": "veyrit-utility5-step6/take-fc6267ae2988418395f8c801f38d0e49",
     "webhook-sync-bridge": "veyrit-utility6-v1.0.1/take-abd0344ca3d246218a988e1fd042eed6",
     "executive-reporting-engine": "veyrit-utility7-step6/take-9ac86cfc51f24630a4a3f403a6c6d573",
-    "data-qa-harness": "veyrit-utility8-step6/take-3f7a2ffa2d444de68c737a828fdcc4be",
+}
+PRIVATE_TAKES = {
+    "data-qa-harness": (
+        ROOT.parent
+        / "data-qa-harness/.git/utility8-v1.0.1-recording/takes/f7288def9c3e40948eb54a4ff1eeb193"
+        / "clips/c19f2ebaf47e785e3c3d25868122dddf3a10522b953e6c10bdb0278be2c58e92"
+    ),
 }
 
 
@@ -33,7 +40,8 @@ def source_copy(project, work):
     # F3's published filename differs from the local take. The bytes are identical.
     name = ("ops-dashboard-walkthrough.mp4" if slug == "ops-pipeline-dashboard"
             else project["release_mp4_filename"])
-    source = VIDEOS / TAKES[slug] / name
+    source = (PRIVATE_TAKES[slug] / name if slug in PRIVATE_TAKES
+              else VIDEOS / TAKES[slug] / name)
     with os.fdopen(os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME), "rb") as handle:
         info = os.fstat(handle.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_size != project["release_mp4_bytes"]:
@@ -149,19 +157,38 @@ def prepare(project, source):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slug", help="prepare only one project while verifying and preserving the other seven")
+    selected = parser.parse_args().slug
     projects = load_registry(ROOT)
+    if selected is not None and selected not in {p["slug"] for p in projects}:
+        raise ValueError(f"unknown project slug {selected!r}")
+    manifest_path = ROOT / "data/media_manifest.json"
+    existing_by_slug = {}
+    if selected is not None:
+        existing_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        existing_by_slug = {r["slug"]: r for r in existing_manifest["media"]}
+
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="veyrit-media-") as directory:
-        inputs = []
+        results = []
         for project in projects:
-            work = Path(directory) / project["slug"]
+            slug = project["slug"]
+            if selected is not None and slug != selected:
+                record = existing_by_slug[slug]
+                data = (ROOT / "site" / record["web_path"]).read_bytes()
+                verify_record(record, project, data)
+                results.append((record, data))
+                continue
+            work = Path(directory) / slug
             work.mkdir()
-            inputs.append(source_copy(project, work))
-        results = [prepare(p, path) for p, path in zip(projects, inputs, strict=True)]
+            source = source_copy(project, work)
+            results.append(prepare(project, source))
 
     # Keep the published tree untouched until every take passes verification.
     manifest = {"media": [record for record, _ in results]}
-    files = {ROOT / "site" / record["web_path"]: data for record, data in results}
-    files[ROOT / "data/media_manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
+    files = {ROOT / "site" / record["web_path"]: data for record, data in results
+             if selected is None or record["slug"] == selected}
+    files[manifest_path] = (json.dumps(manifest, indent=2) + "\n").encode()
     for path in files:
         if path.resolve() != path or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
             raise ValueError(f"unsafe destination {path}")
@@ -171,7 +198,7 @@ def main():
             path.write_bytes(data)
         if path.read_bytes() != data:
             raise ValueError(f"failed to publish {path}")
-    print(f"{len(results)} walkthroughs passed ffprobe and astats (-inf dBFS)")
+    print(f"{1 if selected else len(results)} walkthrough(s) prepared; all {len(results)} records verified")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@
 <article class="study">
 <a href="/#systems">← Systems</a>
 <h1>Data QA Harness</h1>
-<div class="badges"><span>Tier 2 · v1.0.0</span><span>Stdlib only</span></div>
+<div class="badges"><span>Tier 2 · v1.0.1</span><span>Stdlib only</span></div>
 <p class="counts">Synthetic data · 922 tests passed · 298 mutations killed</p>
 <section id="scope">
 <h2>Problem &amp; Operational Scope</h2>
@@ -39,7 +39,6 @@
   <a href="/assets/media/data-qa-harness/walkthrough-web.mp4">Download web-compatible MP4</a>
 </video>
 <p class="file">Silent walkthrough · 52.000000 s · 1920 × 1200 · 30 fps</p>
-<p>Terminology correction: The original recording says “nearest-rank quantiles.” The released algorithm uses lower order-statistic selection at zero-based index (q * (n - 1)) // 100. The on-screen label is inaccurate; this clarification does not change the algorithm or its recorded outputs.</p>
 <h3>Workflow summary</h3>
 <ol><li>Read the contract and table bindings.</li>
 <li>Check keys and cross-table totals.</li>
@@ -47,12 +46,12 @@
 <li>Inspect differences in the next batch.</li>
 <li>Check the bundle and read the quality verdict separately.</li></ol>
 <h3>Recording provenance</h3>
-<p>H.264 High yuv420p web transcode with faststart and the original audio stream.</p>
-<p class="file"><a href="/assets/media/data-qa-harness/walkthrough-web.mp4" download>walkthrough-web.mp4</a> · 1982104 bytes</p>
-<div class="digest"><span>Web MP4 SHA-256</span><code tabindex="0">303bfa87ef0a00b07844b90c729bca7b7e8745062e1831b7ed8eaf3cdfe299a9</code></div>
-<a class="action" href="https://github.com/veyrit/data-qa-harness/releases/download/v1.0.0/data-qa-harness-walkthrough.mp4">Download original release MP4 ↗</a>
-<p class="file">data-qa-harness-walkthrough.mp4 · 4610354 bytes · 52.000000 s</p>
-<div class="digest"><span>Release MP4 SHA-256</span><code tabindex="0">0e19eedcf405793bf174cf050fbfc495e3bf358c75864b014805acd1fffa67a6</code></div>
+<p>Lossless faststart remux with the original video and audio streams.</p>
+<p class="file"><a href="/assets/media/data-qa-harness/walkthrough-web.mp4" download>walkthrough-web.mp4</a> · 1997698 bytes</p>
+<div class="digest"><span>Web MP4 SHA-256</span><code tabindex="0">c8d13b1941ee759754148123ac9ff8cf7400f0c4654825ec284b88b8a5d30c50</code></div>
+<a class="action" href="https://github.com/veyrit/data-qa-harness/releases/download/v1.0.1/data-qa-harness-walkthrough.mp4">Download original release MP4 ↗</a>
+<p class="file">data-qa-harness-walkthrough.mp4 · 1997735 bytes · 52.000000 s</p>
+<div class="digest"><span>Release MP4 SHA-256</span><code tabindex="0">c19f2ebaf47e785e3c3d25868122dddf3a10522b953e6c10bdb0278be2c58e92</code></div>
 </section>
 <section id="architecture">
 <h2>Architecture Diagram</h2>
@@ -103,12 +102,12 @@
 <p>The 3-trial, 50,000-row Huawei benchmark at commit <code tabindex="0">409eecf0a6030910da85d9a31f38f3318fa46bbc</code> measured <strong>2,122 ms</strong> for check_tables (23,559 rows/s, 68,912 KiB), <strong>3,419 ms</strong> for snapshot_baseline (14,623 rows/s, 69,172 KiB) and <strong>3,782 ms</strong> for check_regression (13,220 rows/s, 79,244 KiB).</p>
 <p>Verifying the 3-file regression bundle generated from 50,000 input rows took <strong>1,027 ms</strong> (57,840 KiB peak RSS).</p>
 <h3>Release evidence</h3>
-<p><a href="https://github.com/veyrit/data-qa-harness/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
+<p><a href="https://github.com/veyrit/data-qa-harness/releases/tag/v1.0.1">v1.0.1 release ↗</a> · MIT · CPython 3.13</p>
 <p>922 tests passed · 298 mutations killed</p>
-<div class="digest"><span>Release commit</span><code tabindex="0">409eecf0a6030910da85d9a31f38f3318fa46bbc</code></div>
-<div class="digest"><span>Release tree</span><code tabindex="0">5fe82c703b3308294433adef918f444e21c3d8b5</code></div>
-<p class="file">data_qa_harness-1.0.0-py3-none-any.whl · 110688 bytes</p>
-<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">7822503edb47e7acda0f8e5ae9cdff8a05ffe96c1e9a69447a07635d606f3619</code></div>
+<div class="digest"><span>Release commit</span><code tabindex="0">4a26ec50b72dacf31a799c2ee529694751ac28e0</code></div>
+<div class="digest"><span>Release tree</span><code tabindex="0">3ceb800f8da3b7544d7bedbbe0d200cb6bec87c7</code></div>
+<p class="file">data_qa_harness-1.0.1-py3-none-any.whl · 110688 bytes</p>
+<div class="digest"><span>Wheel SHA-256</span><code tabindex="0">5857efd8e50029b0fd60f37374a02659be71e745c04e2ff0b8ccd0603cc4e149</code></div>
 <p>Command data-qa. This package uses only the CPython 3.13 standard library.</p>
 </section>
 <section id="reproduce">
@@ -119,14 +118,14 @@ set -eu
 export GIT_PAGER=cat PIP_NO_INDEX=1 PYTHONDONTWRITEBYTECODE=1
 work=$(mktemp -d)
 cd &quot;$work&quot;
-git clone --branch v1.0.0 --depth 1 https://github.com/veyrit/data-qa-harness.git source
+git clone --branch v1.0.1 --depth 1 https://github.com/veyrit/data-qa-harness.git source
 cd source
-test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = 409eecf0a6030910da85d9a31f38f3318fa46bbc
-test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 5fe82c703b3308294433adef918f444e21c3d8b5
+test &quot;$(git --no-optional-locks rev-parse HEAD)&quot; = 4a26ec50b72dacf31a799c2ee529694751ac28e0
+test &quot;$(git --no-optional-locks rev-parse &#x27;HEAD^{tree}&#x27;)&quot; = 3ceb800f8da3b7544d7bedbbe0d200cb6bec87c7
 echo &#x27;628f580c484993f4f7f45e6d135c6af91e523eba2d47718bf98b4fc428c2f257  docs/architecture.svg&#x27; | sha256sum -c -
 python3.13 -I -B scripts/verify_candidate.py
 )</code></pre>
-<a href="https://github.com/veyrit/data-qa-harness/tree/409eecf0a6030910da85d9a31f38f3318fa46bbc">View the release source on GitHub ↗</a>
+<a href="https://github.com/veyrit/data-qa-harness/tree/4a26ec50b72dacf31a799c2ee529694751ac28e0">View the release source on GitHub ↗</a>
 </section>
 </article>
 </main>

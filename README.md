@@ -25,7 +25,7 @@ export. The invoice pipeline vendors `pypdf==6.21.4` for offline use.
 | 5 | 2 | [data-cleaner-scrambler](https://veyrit.github.io/case-studies/data-cleaner-scrambler/) | `v1.0.0` | `411509dac91550d10a2846fe5b1f6d7b47888428` | Stdlib only | 399 / 135 |
 | 6 | 2 | [webhook-sync-bridge](https://veyrit.github.io/case-studies/webhook-sync-bridge/) | `v1.0.1` | `4c2f12f1cddc71a768885e87d70615df519d8bad` | Stdlib only | 403 / 169 |
 | 7 | 2 | [executive-reporting-engine](https://veyrit.github.io/case-studies/executive-reporting-engine/) | `v1.0.0` | `a2952d0c2e8059f5c3622276bb4b1660064e5ae0` | Stdlib only | 446 / 213 |
-| 8 | 2 | [data-qa-harness](https://veyrit.github.io/case-studies/data-qa-harness/) | `v1.0.0` | `409eecf0a6030910da85d9a31f38f3318fa46bbc` | Stdlib only | 922 / 298 |
+| 8 | 2 | [data-qa-harness](https://veyrit.github.io/case-studies/data-qa-harness/) | `v1.0.1` | `4a26ec50b72dacf31a799c2ee529694751ac28e0` | Stdlib only | 922 / 298 |
 
 The counts are tests passed and mutations killed at the listed releases.
 See [the claims register](docs/CLAIMS.md) for measurement conditions and
@@ -87,10 +87,10 @@ updating the digests in both documents.
 
 | Input | SHA-256 |
 | --- | --- |
-| `data/portfolio_registry.json` | `d2af39dc7f53dba7f1f7010521d783377bc4e5226d73f0460e981b67d6f131b9` |
-| `data/media_manifest.json` | `795a0dd6752ada334ce728648782e5ec29e8b1fe3a823992c6b88ef03a508b80` |
-| `data/samples_manifest.json` | `9030ec14917f0511cadc57d30a906fd1b193997d17a7ef4430ee78a5ebb132a2` |
-| `site_sha256` | `ba54e7cf0e0d3547573c12aa693b97cfc2fc34be3b960be55e54bf14b5743ff5` |
+| `data/portfolio_registry.json` | `55c066ad8756ca50e7d8a1de9ed227d9c7a7cb9eab4d740b99169c5d56ba7156` |
+| `data/media_manifest.json` | `f04344738e64d88843b4fc0dcefed764cd222631f6d1fbe5ab3474bb963090d6` |
+| `data/samples_manifest.json` | `d28b980ad42492a70cd4ed1cc282d2c035a85dde7f62f06646947d9291b1c008` |
+| `site_sha256` | `7865a1b68d046704e35d8a95938c497d6b22cd58ba60a0d42cc3081ac9130520` |
 
 ## Publication
 

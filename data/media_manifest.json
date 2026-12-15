@@ -151,13 +151,13 @@
       "slug": "data-qa-harness",
       "source_filename": "data-qa-harness-walkthrough.mp4",
       "release_filename": "data-qa-harness-walkthrough.mp4",
-      "source_bytes": 4610354,
-      "source_sha256": "0e19eedcf405793bf174cf050fbfc495e3bf358c75864b014805acd1fffa67a6",
-      "source_profile": "High 4:4:4 Predictive",
+      "source_bytes": 1997735,
+      "source_sha256": "c19f2ebaf47e785e3c3d25868122dddf3a10522b953e6c10bdb0278be2c58e92",
+      "source_profile": "High",
       "source_faststart": true,
       "web_path": "assets/media/data-qa-harness/walkthrough-web.mp4",
-      "web_bytes": 1982104,
-      "web_sha256": "303bfa87ef0a00b07844b90c729bca7b7e8745062e1831b7ed8eaf3cdfe299a9",
+      "web_bytes": 1997698,
+      "web_sha256": "c8d13b1941ee759754148123ac9ff8cf7400f0c4654825ec284b88b8a5d30c50",
       "web_profile": "High",
       "web_avc_profile_idc": 100,
       "web_pix_fmt": "yuv420p",
@@ -166,7 +166,7 @@
       "web_frames": 1560,
       "web_duration_s": "52.000000",
       "web_faststart": true,
-      "transform": "h264_high_yuv420p_faststart_transcode"
+      "transform": "lossless_faststart_remux"
     }
   ]
 }

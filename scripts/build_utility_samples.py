@@ -1,4 +1,5 @@
 """Local preparation only. Run each released utility in a disposable private export."""
+import argparse
 from hashlib import sha256
 import json
 import os
@@ -96,11 +97,43 @@ def main():
     from report_sample import prepare_report
     from qa_sample import prepare_qa
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slug", help="reproduce only one utility while verifying and preserving the other 22 sample records")
+    selected = parser.parse_args().slug
+
     projects = load_registry(ROOT)
+    utility_slugs = {p["slug"] for p in projects[4:]}
+    if selected is not None and selected not in utility_slugs:
+        raise ValueError(f"unknown utility slug {selected!r}")
+
+    existing_by_slug = {}
+    if selected is not None:
+        existing_all = parse_json((ROOT / "data/samples_manifest.json").read_bytes())["samples"]
+        for item in existing_all[11:]:
+            existing_by_slug.setdefault(item["slug"], []).append(item)
+
     records, outputs = flagship_records(), {}
     prepare = (prepare_cleaner, prepare_bridge, prepare_report, prepare_qa)
     for p, generate in zip(projects[4:], prepare, strict=True):
         slug = p["slug"]
+        if selected is not None and slug != selected:
+            kept = existing_by_slug[slug]
+            if [r["filename"] for r in kept] != list(SAMPLES[slug]):
+                raise ValueError(f"existing sample order mismatch for {slug}")
+            blobs = {}
+            for item in kept:
+                fp = ROOT / "site/assets/samples" / slug / item["filename"]
+                raw = fp.read_bytes()
+                if (item["release_commit"] != p["release_commit"] or len(raw) != item["bytes"]
+                        or sha256(raw).hexdigest() != item["sha256"]):
+                    raise ValueError(f"frozen utility sample changed for {slug}/{item['filename']}")
+                blobs[item["filename"]] = raw
+                records.append(item)
+            preview(slug, blobs)
+            for phase, data in evidence(p):
+                if (ROOT / phase).read_bytes() != data:
+                    raise ValueError(f"frozen utility evidence changed at {phase}")
+            continue
         with TemporaryDirectory(dir="/tmp", prefix="veyrit-utility-") as tmp:
             samples = generate(export(Path(tmp), p))
         if set(samples) != set(SAMPLES[slug]):

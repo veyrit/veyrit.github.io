@@ -43,8 +43,8 @@ Auditor review. No commit, tag, push or deployment is authorized in this slice.
    support `scripts/build_site.py --check`, `scripts/verify_site.py` and
    `scripts/verify_mutations.py`.
 2. **Web media and flagships.** Record sources and derivatives in
-   `data/media_manifest.json`. Leave `~/Videos/` untouched. Remux F1–F3 H.264
-   High MP4s losslessly with `-c copy -movflags +faststart`. From F4 and U5–U8
+   `data/media_manifest.json`. Leave `~/Videos/` untouched. Remux H.264
+   High MP4s (F1–F3 and U8 v1.0.1) losslessly with `-c copy -movflags +faststart`. From F4 and U5–U7
    High 4:4:4 Predictive MP4s create high-clarity H.264 High derivatives using
    `-profile:v high -pix_fmt yuv420p -movflags +faststart` at `1920x1200@30`
    with `-inf dBFS` silence. Use same-origin `walkthrough-web.mp4` for case
@@ -63,7 +63,7 @@ Auditor review. No commit, tag, push or deployment is authorized in this slice.
 
 ## Editorial and evidence rules for every slice
 
-Describe only the shipped versions. U6 is v1.0.1 and the other seven are
+Describe only the shipped versions. U6 and U8 are v1.0.1 and the other six are
 v1.0.0. Label public data as synthetic. Six packages use only the CPython
 3.13 standard library. F1 and F2 each have one pinned direct runtime
 dependency. Never extend the site's dependency statement to all repositories.
@@ -144,9 +144,11 @@ mutations. The `webhook_bridge/*.py` runtime logic was unchanged. The 1.0.1
 package metadata changed the wheel hash.
 
 Qualify cross-feed ordering with a shared configured ordering namespace
-and comparable monotonic sequence numbers. Document loopback-only HTTP
-peers, external retention of both hash-chain heads and the delivery policy,
-and per-entity blocking behind unfinished or dead-lettered predecessors.
+and comparable monotonic sequence numbers. Document literal IPv4
+`http://127.0.0.1:<port>/<path>` HTTP peers, external retention of both
+hash-chain heads to detect privileged SQLite rewrites, separate delivery-policy
+retention to check historical lease and retry schedules, and per-entity
+blocking behind unfinished or dead-lettered predecessors.
 
 ### U7 · executive-reporting-engine
 
@@ -154,8 +156,8 @@ and per-entity blocking behind unfinished or dead-lettered predecessors.
 values to ±900,719,925,474,099 cents within the 53-bit binary64 integer-cent
 domain. Spreadsheet applications store most decimal fractions approximately
 in IEEE-754 binary64 and display them rounded to two decimal places. Never
-claim “2^53 - 1 significand bits” or exact decimal fraction storage. PDF text
-shows visible `\uXXXX` escapes for non-ASCII characters. Attribute 182 ms to
+claim “2^53 - 1 significand bits” or exact decimal fraction storage. Non-ASCII PDF text
+uses visible `\uXXXX` escapes up to `U+FFFF` and `\UXXXXXXXX` escapes above it. Attribute 182 ms to
 historical Step 4 before two-pass verifier hardening, verifying a 4-file report
 pack generated from 50,000 ledger rows. Omit pack verification throughput
 including “275,267 rows/s” and “275267 rows/s”.
@@ -163,9 +165,8 @@ including “275,267 rows/s” and “275267 rows/s”.
 ### U8 · data-qa-harness
 
 Use “10 lower order-statistic quantiles” for p10..p90 plus p95, with 0-indexed
-`(q * (n - 1)) // 100`. Reject “ten deciles”. Allow “nearest-rank” only in
-the single verbatim `U8_TERMINOLOGY_NOTE` correcting the recording, immediately
-after the silent walkthrough details on U8. Report
+`(q * (n - 1)) // 100`. Reject “ten deciles”, “nearest-rank” and obsolete
+recording-correction notes throughout the site, including the U8 walkthrough. Report
 1,027 ms for verifying the 3-file regression bundle generated from 50,000 input
 rows. A `verify-bundle` artifact-integrity pass can return `rc=0` even on a
 consistent FAIL bundle. Dataset quality is a separate result. Statistical drift

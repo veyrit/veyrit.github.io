@@ -89,8 +89,8 @@
 </figure></div>
 <h3>Operational limits</h3>
 <p>Delivery attempts are at least once. A fencing token protects local settlement. Only the target can recognize an already applied request after a lost response. The local store requires SQLite 3.37.0 or newer.</p>
-<p>The released bridge restricts poll and delivery HTTP URLs to loopback peers (127.0.0.1, localhost or ::1).</p>
-<p>Detecting privileged SQLite database rewrites requires external retention of both hash-chain heads and the delivery policy.</p>
+<p>Poll and delivery URLs require the literal IPv4 loopback address in the form http://127.0.0.1:&lt;port&gt;/&lt;path&gt;, with an explicit port and a permitted path.</p>
+<p>Detecting privileged SQLite database rewrites requires external retention of both hash-chain heads. Keep the delivery policy to check historical lease and retry schedules.</p>
 <p>Causal delivery creates per-entity head-of-line blocking. Newer events for an entity wait behind an unfinished or dead-lettered predecessor until recovery or operator replay settles it.</p>
 <h3>Benchmark evidence</h3>
 <p>The 5,017-operation stress oracle has SHA-256 <code tabindex="0">abaad9289d6cb7eaba7512f8161441836cd4d8c1d6e7f8b683c15f703d9c8d9c</code>.</p>

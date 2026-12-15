@@ -19,13 +19,6 @@ TWO_PASS = (
     "multi-file filesystem snapshot and offers no universal kernel guarantee."
 )
 
-U8_TERMINOLOGY_NOTE = (
-    "Terminology correction: The original recording says “nearest-rank quantiles.” "
-    "The released algorithm uses lower order-statistic selection at zero-based index "
-    "(q * (n - 1)) // 100. The on-screen label is inaccurate; this clarification does "
-    "not change the algorithm or its recorded outputs."
-)
-
 STUDIES = {
     "reconciliation-engine": Study(
         "Reconciliation Engine",
@@ -120,10 +113,10 @@ STUDIES = {
         ("Delivery attempts are at least once. A fencing token protects local settlement. "
          "Only the target can recognize an already applied request after a lost response. "
          "The local store requires SQLite 3.37.0 or newer.",
-         "The released bridge restricts poll and delivery HTTP URLs to loopback peers "
-         "(127.0.0.1, localhost or ::1).",
+         "Poll and delivery URLs require the literal IPv4 loopback address in the form "
+         "http://127.0.0.1:<port>/<path>, with an explicit port and a permitted path.",
          "Detecting privileged SQLite database rewrites requires external retention of both "
-         "hash-chain heads and the delivery policy.",
+         "hash-chain heads. Keep the delivery policy to check historical lease and retry schedules.",
          "Causal delivery creates per-entity head-of-line blocking. Newer events for an entity "
          "wait behind an unfinished or dead-lettered predecessor until recovery or operator "
          "replay settles it."),
@@ -143,7 +136,7 @@ STUDIES = {
          "±900,719,925,474,099 cents within the 53-bit binary64 integer-cent domain. "
          "Spreadsheet applications store most decimal fractions approximately in IEEE-754 "
          "binary64 and display them rounded to 2 decimal places.",
-         r"Non-ASCII PDF text appears as visible \uXXXX escapes.", TWO_PASS),
+         r"Non-ASCII PDF text uses visible \uXXXX escapes up to U+FFFF and \UXXXXXXXX escapes above it.", TWO_PASS),
         "python3.13 -I -B scripts/verify_candidate.py",
     ),
     "data-qa-harness": Study(

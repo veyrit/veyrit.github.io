@@ -120,16 +120,22 @@ def media_path(slug):
 def verify_record(record, p, content):
     slug = p["slug"]
     release = p["release_mp4_filename"]
+    profile = p["release_mp4_profile"]
+    if profile == "High":
+        expected_transform = "lossless_faststart_remux"
+    elif profile == "High 4:4:4 Predictive":
+        expected_transform = "h264_high_yuv420p_faststart_transcode"
+    else:
+        raise ValueError(f"{slug} unsupported source profile")
     # The local dashboard take and its GitHub asset have different names but identical bytes.
     local = "ops-dashboard-walkthrough.mp4" if slug == "ops-pipeline-dashboard" else release
     expected = dict(slug=slug, source_filename=local, release_filename=release,
                     source_bytes=p["release_mp4_bytes"], source_sha256=p["release_mp4_sha256"],
-                    source_profile=p["release_mp4_profile"], source_faststart=p["release_mp4_faststart"],
+                    source_profile=profile, source_faststart=p["release_mp4_faststart"],
                     web_path=media_path(slug), web_bytes=len(content), web_profile="High",
                     web_avc_profile_idc=100, web_pix_fmt="yuv420p", web_width=1920, web_height=1200,
                     web_frames=p["release_mp4_frames"], web_duration_s=p["release_mp4_duration_s"],
-                    web_faststart=True, transform=("lossless_faststart_remux" if p["order"] <= 3
-                                                   else "h264_high_yuv420p_faststart_transcode"))
+                    web_faststart=True, transform=expected_transform)
     if not isinstance(record, dict) or set(record) != set(expected) | {"web_sha256"}:
         raise ValueError(f"{slug} invalid media record")
     for key, value in expected.items():

@@ -91,8 +91,8 @@
 <p>The per-process rate limit is 60/10s (60 tool calls per 10 seconds). The connector does no natural-language SQL generation. The downstream AI host remains responsible for user authorization and for handling returned data.</p>
 <p>Detecting a rewritten audit history depends on an independent custodian keeping a trusted out-of-band checkpoint. The local log alone cannot establish that history.</p>
 <h3>Benchmark evidence</h3>
-<p>At commit <code tabindex="0">b665e66a6ab45865fe00ea2b65d6536d759bdb3b</code>, the 1,000-row region_totals summary over stdio MCP had a Huawei 3-trial p50 of <strong>44.237 ms</strong>.</p>
-<p>Lenovo Debian 13 reported <strong>18.141 ms</strong>.</p>
+<p>At commit <code tabindex="0">84fce25ca552a6819f903c706b06a3d26376b3c0</code>, the 1,000-row region_totals summary over stdio MCP had a Huawei 3-trial p50 of <strong>44.237 ms</strong>.</p>
+<p>Lenovo Debian 13 reported <strong>18.141 ms</strong> at commit <code tabindex="0">b665e66a6ab45865fe00ea2b65d6536d759bdb3b</code>.</p>
 <h3>Release evidence</h3>
 <p><a href="https://github.com/veyrit/zero-trust-mcp/releases/tag/v1.0.0">v1.0.0 release ↗</a> · MIT · CPython 3.13</p>
 <p>306 tests passed · 226 mutations killed</p>

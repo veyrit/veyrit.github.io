@@ -11,19 +11,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site
-from docs_gate import U6_BOUNDARIES, verify_docs
+from docs_gate import U6_BOUNDARIES, check_u6_forbidden, verify_docs
 from html_gate import verify_html
 from layout_gate import verify_layout
 from media_gate import verify_media
 from registry import load_registry
 from samples_gate import EVIDENCE, verify_samples
-from studies import U8_TERMINOLOGY_NOTE
 from svg_gate import verify_svg
 
 
 U8_PAGE = "case-studies/data-qa-harness/index.html"
+U6_PAGE = "case-studies/webhook-sync-bridge/index.html"
 BANNED = re.compile(
     r"zero[- ]defect|bulletproof|100\s*%\s*safe|enterprise[- ]grade|nearest[- ]rank|"
+    r"terminology correction\s*:\s*the original recording|"
     r"ten deciles|2\s*\^\s*53\s*-\s*1|275,?267\s*rows\s*/\s*s|deliver once|"
     r"todo|lorem ipsum|coming soon|live warehouse|universal anonymi[sz]ation|"
     r"byte-identical .?xlsx|all (?:8|eight) (?:projects|repositories|packages) "
@@ -45,7 +46,10 @@ TWO_PASS = (
 GUARDS = {
     "reconciliation-engine": (
         "two CSV ledgers", "in memory", "USD integer cents", "write-only XLSX", "openpyxl==3.1.5",
-        "1,048,575", "100,000 rows per side", "Reordering rows or columns preserves matching outcomes",
+        "1,048,575", "full schema v4 CLI", "startup through export", "100,000 synthetic rows per side",
+        "Huawei Step 67", "without flushing OS caches", "57.883 s", "65.203 s",
+        "Lenovo Debian 13 run at commit ac632062ef5378dd0dae3bf6e663c08dcdc10822 took 44.086 s",
+        "Reordering rows or columns preserves matching outcomes",
         "no promise of identical XLSX archive bytes", "txn_id", "(account, ref)", "quarantine",
         "signed difference", "partial subtotal", "literal $0.00", "manifest.json",
     ),
@@ -68,7 +72,9 @@ GUARDS = {
         "per-process rate limit is 60/10s", "downstream AI host", "user authorization",
         "closed schema", "SQLite authorizer", "four public columns", "denies SQL functions",
         "VM step budget", "16 KiB", "256 KiB", "fsync", "torn-tail recovery",
-        "trusted out-of-band checkpoint", "Huawei 3-trial p50 of 44.237 ms", "reported 18.141 ms",
+        "trusted out-of-band checkpoint",
+        "At commit 84fce25ca552a6819f903c706b06a3d26376b3c0, the 1,000-row region_totals summary over stdio MCP had a Huawei 3-trial p50 of 44.237 ms.",
+        "Lenovo Debian 13 reported 18.141 ms at commit b665e66a6ab45865fe00ea2b65d6536d759bdb3b.",
     ),
     "data-cleaner-scrambler": (
         "policy-scoped pseudonymization", "between dates sharing the same derived entity offset",
@@ -91,14 +97,17 @@ GUARDS = {
     "executive-reporting-engine": (
         "exec_report computes in exact integer cents (0 floats)", "±900,719,925,474,099 cents",
         "53-bit binary64 integer-cent domain", "most decimal fractions approximately in IEEE-754 binary64",
-        "rounded to 2 decimal places", r"visible \uXXXX escapes", "182 ms", "historical Step 4",
+        "rounded to 2 decimal places",
+        r"Non-ASCII PDF text uses visible \uXXXX escapes up to U+FFFF and \UXXXXXXXX escapes above it.",
+        "182 ms", "historical Step 4",
         "pre-two-pass verifier hardening", "4-file report pack generated from 50,000 ledger rows",
         "four-sheet XLSX", "eight-page PDF", "summary.json", "atomic publication", "verify-pack",
         *TWO_PASS,
     ),
     "data-qa-harness": (
         "10 lower order-statistic quantiles", "p10..p90 plus p95", "0-indexed",
-        "(q * (n - 1)) // 100", "1,027 ms", "3-file regression bundle generated from 50,000 input rows",
+        "(q * (n - 1)) // 100", "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+        "1,027 ms", "3-file regression bundle generated from 50,000 input rows",
         "verify-bundle artifact-integrity pass returns rc=0 even on a consistent FAIL bundle",
         "dataset quality verdict", "flags configured baseline differences", "cannot prove business harm",
         "Composite foreign keys", "grouped sums", "bisect_right", "<= cutpoint", "integer basis points",
@@ -115,14 +124,6 @@ def screen(text, name):
         raise ValueError(f"prohibited copy in {name}")
 
 
-def screen_page(text, path):
-    # Exempt one literal correction before normalization. Any additional
-    # occurrence, including one split across HTML tags, still reaches screen.
-    if path == U8_PAGE:
-        text = text.replace(U8_TERMINOLOGY_NOTE, " ", 1)
-    screen(text, path)
-
-
 def require_terms(text, terms, where):
     for term in terms:
         if term not in text:
@@ -132,7 +133,9 @@ def require_terms(text, terms, where):
 def check_copy(projects, pages):
     screen(json.dumps(projects, ensure_ascii=False), "registry")
     for path, text in pages.items():
-        screen_page(text, path)
+        screen(text, path)
+        if path == U6_PAGE:
+            check_u6_forbidden(text, path)
     home = pages["index.html"]
     require_terms(home, ("100% synthetic", "Six packages use only", "other two each pin one",
                          "published interactive snapshot (2026-12-03 data vintage)"), "homepage")
@@ -145,8 +148,6 @@ def check_copy(projects, pages):
             raise ValueError(f"{slug} missing or misordered sections")
         walkthrough = text[positions[1]:positions[2]]
         require_terms(walkthrough, ("Workflow summary",), slug)
-        if path == U8_PAGE:
-            require_terms(walkthrough, (U8_TERMINOLOGY_NOTE,), slug)
         evidence = text[:positions[-1]]
         for key in ("version", "release_commit", "release_tree", "wheel_filename", "wheel_sha256",
                     "architecture_svg_sha256", "release_mp4_filename", "release_mp4_sha256", "benchmark_summary"):
@@ -178,10 +179,12 @@ def check_routes(site, projects):
         diagram = f"/assets/diagrams/{slug}-architecture.svg"
         require_terms(home, (f'href="/{case}"', f'src="/assets/posters/{slug}-card.svg"',
                              f'href="{repo}"'), "homepage")
-        require_terms(html, (f'href="{video}"', f'src="{diagram}"', f'href="{diagram}"'), slug)
-        note = f"\n<p>{U8_TERMINOLOGY_NOTE}</p>" if case + "index.html" == U8_PAGE else ""
+        require_terms(html, (f'href="{video}"', f'src="{diagram}"', f'href="{diagram}"',
+                             f'href="{repo}/releases/tag/{p["version"]}"',
+                             f'href="{repo}/tree/{p["release_commit"]}"',
+                             f'git clone --branch {p["version"]} --depth 1 {repo}.git source'), slug)
         require_terms(html, ("<h2>Walkthrough</h2>",
-                             f"30 fps</p>{note}\n<h3>Workflow summary</h3>"), slug)
+                             "30 fps</p>\n<h3>Workflow summary</h3>"), slug)
         if html.count("<li>") != 5 or html.count("<h2>") != 5:
             raise ValueError(f"{slug} needs five workflow steps and five sections")
         if "live_snapshot_url" in p:
@@ -192,8 +195,8 @@ def check_routes(site, projects):
 # Keep evidence that the offline parser cannot reconstruct (including the audio
 # measurements) tied to the reviewed derivatives even if a file is re-hashed.
 FROZEN_MANIFESTS = {
-    "media_manifest.json": "795a0dd6752ada334ce728648782e5ec29e8b1fe3a823992c6b88ef03a508b80",
-    "samples_manifest.json": "9030ec14917f0511cadc57d30a906fd1b193997d17a7ef4430ee78a5ebb132a2",
+    "media_manifest.json": "f04344738e64d88843b4fc0dcefed764cd222631f6d1fbe5ab3474bb963090d6",
+    "samples_manifest.json": "d28b980ad42492a70cd4ed1cc282d2c035a85dde7f62f06646947d9291b1c008",
 }
 
 
@@ -207,10 +210,20 @@ def check_outputs(root, projects, pages):
         body = pages[key]
         recording = body[body.index(SECTIONS[1]):body.index(SECTIONS[2])]
         web = media[slug]
+        high_source = p["release_mp4_profile"] == "High"
+        expected_provenance = (
+            "Lossless faststart remux with the original video and audio streams."
+            if high_source else
+            "H.264 High yuv420p web transcode with faststart and the original audio stream."
+        )
+        wrong_provenance = (
+            "H.264 High yuv420p web transcode" if high_source else "Lossless faststart remux"
+        )
         require_terms(recording, (web["web_sha256"], f'{web["web_bytes"]} bytes',
                                   p["release_mp4_sha256"], f'{p["release_mp4_bytes"]} bytes',
-                                  "Lossless faststart remux" if p["order"] <= 3 else
-                                  "H.264 High yuv420p web transcode"), slug)
+                                  expected_provenance), slug)
+        if wrong_provenance in recording:
+            raise ValueError(f"{slug} mismatched recording provenance")
         if slug in samples:
             caption, headers, rows = previews[slug]
             # Check every visible cell in order, independently of the HTML generator.
@@ -251,7 +264,9 @@ def verify(root=ROOT):
         if INERT.search(unescape(raw)):
             raise ValueError(f"active content or unsafe URI in {name}")
         if name.endswith(".html"):
-            screen_page(unescape(raw), name)
+            screen(unescape(raw), name)
+            if name == U6_PAGE:
+                check_u6_forbidden(unescape(raw), name)
         if name.endswith(".svg"):
             kind = "diagram" if "/diagrams/" in name else "poster" if "/posters/" in name else "mark"
             for key, gap in verify_svg(content, kind).items():

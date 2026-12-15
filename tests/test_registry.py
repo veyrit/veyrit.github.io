@@ -21,9 +21,11 @@ class RegistryTests(SiteTest):
         items = load_registry(self.root)
         self.assertEqual([p["order"] for p in items], list(range(1, 9)))
         self.assertEqual([p["tier"] for p in items], [1]*4 + [2]*4)
-        self.assertEqual([p["version"] for p in items], ["v1.0.0"]*5 + ["v1.0.1"] + ["v1.0.0"]*2)
+        self.assertEqual([p["version"] for p in items], ["v1.0.0"]*5 + ["v1.0.1", "v1.0.0", "v1.0.1"])
         self.assertEqual([p["runtime_dependencies"] for p in items],
                          [["openpyxl==3.1.5"], ["pypdf==6.21.4"]] + [[]]*6)
+        self.assertEqual(items[0]["mutations_killed"], 4)
+        self.assertEqual(items[1]["extra_cli_checks"], 151)
         self.assertEqual(sum(p["tests_passed"] for p in items), 2834)
         self.assertEqual(sum(p["mutations_killed"] for p in items), 1206)
         for p in items:
@@ -86,3 +88,13 @@ class RegistryTests(SiteTest):
         file.write_bytes(file.read_bytes() + b" ")
         with self.assertRaisesRegex(ValueError, "size"):
             diagram_bytes(self.site, record)
+
+    def test_version_policy(self):
+        for idx, record in enumerate(self.data["projects"]):
+            wrong = "v1.0.0" if record["order"] in (6, 8) else "v1.0.1"
+            with self.subTest(slug=record["slug"], wrong=wrong):
+                clone = json.loads(json.dumps(self.data))
+                clone["projects"][idx]["version"] = wrong
+                self.file.write_text(json.dumps(clone), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "tier/version mismatch"):
+                    load_registry(self.root)

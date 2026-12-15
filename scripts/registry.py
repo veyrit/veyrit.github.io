@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 
 PINS = {
-    "reconciliation-engine": "8824f62fe12348f89a60abd86d89a022af0999b4d035ce36392901293538d1e5",
+    "reconciliation-engine": "deaf4eeba1f4ed852e415aa0d7fde12654212116c687b87dc58120a9235192cf",
     "invoice-extraction-pipeline": "0c3dbad99f61102976c43f5272971b0d9e1e49b963446d27a947a62bc003a43b",
     "ops-pipeline-dashboard": "f067ae9b1e8babcdb2df3a24fec8cc5193137610f264845cbb28065a496034a9",
-    "zero-trust-mcp": "de48d6572a158b88db1d83d8b49ac68e8502ad24aeca4d6a6c44edc381d17b7d",
+    "zero-trust-mcp": "d3448b469ebe8349216dc7124f56f9c87990ad5080b193ef39323f5d7ecbf798",
     "data-cleaner-scrambler": "f1b2a9b0a098bc6c6ec3500d5546d3584c142833a9b7a50f79b09be3f7467170",
     "webhook-sync-bridge": "24fcf5effd048ea316788ff4327fb547d801712540a2ff8985ac32a77b5d06e2",
     "executive-reporting-engine": "e194d7ca1cf5ab3f12dc5acd7680983c88862e59936a4b5b5275571c6c83cb8f",
-    "data-qa-harness": "16e375fa82ea31b5706b8d616cae7e87ec05788996ea55430933b0d1a678f110",
+    "data-qa-harness": "6471f903c388697d2e6bbe8c9df8d4643ac1cad0ac8940a63a22897251937c40",
 }
 
 
@@ -36,7 +36,7 @@ def load_registry(root: Path):
     for n, (slug, p) in enumerate(zip(PINS, items, strict=True), 1):
         if not isinstance(p, dict) or p.get("slug") != slug or p.get("order") != n:
             raise ValueError(f"wrong release at position {n}")
-        if p.get("tier") != (1 if n <= 4 else 2) or p.get("version") != ("v1.0.1" if n == 6 else "v1.0.0"):
+        if p.get("tier") != (1 if n <= 4 else 2) or p.get("version") != ("v1.0.1" if n in (6, 8) else "v1.0.0"):
             raise ValueError(f"{slug} tier/version mismatch")
         for name in ("tests_passed", "mutations_killed", "architecture_svg_bytes",
                      "release_mp4_bytes", "wheel_bytes", "release_mp4_frames"):

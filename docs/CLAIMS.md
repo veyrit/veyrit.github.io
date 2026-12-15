@@ -13,7 +13,7 @@ fixtures and machines. They do not predict performance on other workloads.
 | SVG clearance | `scripts/svg_gate.py` uses conservative `Fraction` bounding boxes on the generated poster SVGs and `site/assets/mark.svg`. Text clearance is at least 8 px from strokes, borders and viewBox edges and at least 4 px from other text. The mark has an inset of at least 8 px. The eight imported architecture.svg diagrams undergo separate checks for XML safety and exact byte/SHA-256 identity against their locked upstream releases. |
 | Space reserved for media | `scripts/html_gate.py` checks intrinsic `width` and `height` on 100% of `<img>` and `<video>` elements against SVG viewBox, PNG IHDR or MP4 avc1 dimensions. These attributes reserve layout space. A field measurement of cumulative layout shift would require browser observations. |
 | Responsive layout and contrast | `scripts/layout_gate.py` checks the CSS at 390x844, 1440x900 and 1920x1200, including wrapping, grid tracks, keyboard-accessible scroll regions and print rules. The WCAG 2.1 AA palette checks require at least 4.5:1 for normal text and 3:1 for the focus indicator. They cover the tested styles and dimensions, without certifying overall accessibility. |
-| Eight web walkthroughs | `scripts/build_media.py` measured H.264 High, `yuv420p`, `1920x1200@30` and `-inf dBFS` audio silence during preparation. F1–F3 used a lossless `+faststart` remux. F4 and U5–U8 used a `+faststart` video transcode. `scripts/media_gate.py` checks the frozen digests, container structure, profile 100 in avcC and SPS, dimensions, frame rates and sample counts. The offline gate does not decode audio. |
+| Eight web walkthroughs | `scripts/build_media.py` measured H.264 High, `yuv420p`, `1920x1200@30` and `-inf dBFS` audio silence during preparation. H.264 High sources (F1–F3 and U8) used a lossless `+faststart` remux. High 4:4:4 Predictive sources (F4 and U5–U7) used a `+faststart` video transcode. `scripts/media_gate.py` checks the frozen digests, container structure, profile 100 in avcC and SPS, dimensions, frame rates and sample counts. The offline gate does not decode audio. |
 | Local HTTP delivery | `scripts/http_range_gate.py` checks 74 public URLs against disk, excluding `site/.nojekyll`. Each MP4 returns the complete `moov` atom in the first 64 KiB over HTTP 206. `+faststart` places `moov` before `mdat`, keeping a late `moov` atom from delaying playback startup or requiring extra tail range seeks before metadata parses. The gate also probes HEAD, seeks, suffix and open-ended ranges, 416 responses, missing routes and directory traversal. |
 | Downloadable evidence | `scripts/samples_gate.py` verifies 26 synthetic sample artifacts (including the 8-page PDF page-1 preview) and 12 evidence cards. The samples live in `site/assets/samples/` and the cards in `site/assets/evidence/`. Each evidence pair contains before.png and after.png. The gate checks file bindings and derives the eight preview tables from the outputs. It delegates the bridge, reporting and QA checks to `scripts/bridge_sample.py`, `scripts/report_sample.py` and `scripts/qa_sample.py`. |
 | Documentation | `scripts/docs_gate.py` checks release records, digests, paths and editorial boundaries. `scripts/verify_candidate.py` combines the test, mutation, site and HTTP gates. |
@@ -22,10 +22,10 @@ fixtures and machines. They do not predict performance on other workloads.
 
 | Input | SHA-256 |
 | --- | --- |
-| `data/portfolio_registry.json` | `d2af39dc7f53dba7f1f7010521d783377bc4e5226d73f0460e981b67d6f131b9` |
-| `data/media_manifest.json` | `795a0dd6752ada334ce728648782e5ec29e8b1fe3a823992c6b88ef03a508b80` |
-| `data/samples_manifest.json` | `9030ec14917f0511cadc57d30a906fd1b193997d17a7ef4430ee78a5ebb132a2` |
-| `site_sha256` | `ba54e7cf0e0d3547573c12aa693b97cfc2fc34be3b960be55e54bf14b5743ff5` |
+| `data/portfolio_registry.json` | `55c066ad8756ca50e7d8a1de9ed227d9c7a7cb9eab4d740b99169c5d56ba7156` |
+| `data/media_manifest.json` | `f04344738e64d88843b4fc0dcefed764cd222631f6d1fbe5ab3474bb963090d6` |
+| `data/samples_manifest.json` | `d28b980ad42492a70cd4ed1cc282d2c035a85dde7f62f06646947d9291b1c008` |
+| `site_sha256` | `7865a1b68d046704e35d8a95938c497d6b22cd58ba60a0d42cc3081ac9130520` |
 
 The file digests cover the original bytes. For `site_sha256`, iterate over
 sorted paths relative to `site/` and hash the concatenation of each UTF-8
@@ -44,9 +44,14 @@ passed and mutations killed. Benchmark commits can differ from release commits.
 The engine reconciles two CSV ledgers in memory using USD integer cents.
 Reordering rows or columns preserves matching outcomes. The resulting XLSX
 archive bytes may vary. Write-only export uses `openpyxl==3.1.5` and allows
-1,048,575 source rows per workbook. The benchmark used 100,000 rows per side
-at `ac632062ef5378dd0dae3bf6e663c08dcdc10822`. The Huawei three-trial median
-was 57.883 s. One observation on Lenovo Debian 13 took 44.086 s.
+1,048,575 source rows per workbook. The full schema v4 CLI benchmark ran from
+startup through export on 100,000 synthetic rows per side. Huawei Step 67
+re-read and hashed both inputs before each trial without flushing OS caches,
+recording a three-trial median of 57.883 s (3,455.3 input rows/s, 378.3 MiB
+peak CLI RSS) with the write-only writer against a 65.203 s and 1,197.4 MiB
+baseline. A single Lenovo Debian 13 run at
+`ac632062ef5378dd0dae3bf6e663c08dcdc10822` took 44.086 s (4,536.6 input
+rows/s, 376.2 MiB peak CLI RSS).
 
 ### F2 · invoice-extraction-pipeline
 
@@ -79,9 +84,11 @@ Two fixed read-only tools, `list_orders` and `region_totals`, query a local
 SQLite rollback-journal snapshot. There is no natural-language SQL generation.
 The per-process rate limit is 60 calls per 10 seconds (60/10s). The downstream
 AI host controls user authorization. Detecting a rewritten history depends
-on a trusted out-of-band checkpoint. For the 1,000-row summary over stdio,
-Huawei recorded a three-trial p50 of 44.237 ms. Lenovo Debian 13 reported
-18.141 ms.
+on a trusted out-of-band checkpoint. At commit
+`84fce25ca552a6819f903c706b06a3d26376b3c0`, the 1,000-row `region_totals`
+summary over stdio MCP had a Huawei three-trial p50 of 44.237 ms. Lenovo
+Debian 13 reported 18.141 ms at commit
+`b665e66a6ab45865fe00ea2b65d6536d759bdb3b`.
 
 ### U5 · data-cleaner-scrambler
 
@@ -108,10 +115,9 @@ runtime logic stayed unchanged in v1.0.1. The 1.0.1 package metadata changed
 the wheel hash.
 
 When push and poll feeds share a configured ordering namespace and comparable monotonic sequence numbers, entity watermarks prevent an older version from displacing a newer one.
-The released bridge restricts poll and delivery HTTP URLs to loopback peers
-(127.0.0.1, localhost or ::1).
+Poll and delivery URLs require the literal IPv4 loopback address in the form `http://127.0.0.1:<port>/<path>`, with an explicit port and a permitted path.
 
-Detecting privileged SQLite database rewrites requires external retention of both hash-chain heads and the delivery policy.
+Detecting privileged SQLite database rewrites requires external retention of both hash-chain heads. Keep the delivery policy to check historical lease and retry schedules.
 Causal delivery creates per-entity head-of-line blocking. Newer events for an
 entity wait behind an unfinished or dead-lettered predecessor until recovery
 or operator replay settles it.
@@ -124,21 +130,23 @@ or operator replay settles it.
 ±900,719,925,474,099 cents within the 53-bit binary64 integer-cent domain.
 Spreadsheet applications store most decimal fractions approximately in
 IEEE-754 binary64 and display them rounded to 2 decimal places. Non-ASCII
-PDF text uses visible `\uXXXX` escapes. On Huawei the historical Step 4
+PDF text uses visible `\uXXXX` escapes up to `U+FFFF` and `\UXXXXXXXX`
+escapes above it. On Huawei the historical Step 4
 measurement at `7c976093c28383a7f756c5de7c5563826688f63c`, before two-pass
 verifier hardening, was 182 ms to verify a 4-file report pack generated
 from 50,000 ledger rows.
 
 ### U8 · data-qa-harness
 
-`v1.0.0` · `409eecf0a6030910da85d9a31f38f3318fa46bbc` · 922 tests passed · 298/298 mutations killed
+`v1.0.1` · `4a26ec50b72dacf31a799c2ee529694751ac28e0` · 922 tests passed · 298/298 mutations killed
 
 The harness computes 10 lower order-statistic quantiles (p10..p90 plus p95).
 For percentile q it takes the 0-indexed position `(q * (n - 1)) // 100`.
 Statistical drift flags configured baseline differences and cannot prove
 business harm. The `verify-bundle` artifact-integrity pass returns `rc=0`
 even on a consistent FAIL bundle. The dataset quality verdict remains FAIL.
-The three-trial Huawei benchmark measured 1,027 ms for verifying the 3-file
+At historical v1.0.0 commit `409eecf0a6030910da85d9a31f38f3318fa46bbc`, the
+three-trial Huawei benchmark measured 1,027 ms for verifying the 3-file
 regression bundle generated from 50,000 input rows.
 
 ## Shared verification limits for U7 and U8

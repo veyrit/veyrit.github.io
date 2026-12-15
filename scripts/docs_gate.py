@@ -3,6 +3,7 @@ from hashlib import sha256
 from html import unescape
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import unquote, urlsplit
 
 
@@ -24,17 +25,35 @@ COMMON = (
 U6_BOUNDARIES = (
     "When push and poll feeds share a configured ordering namespace and comparable monotonic "
     "sequence numbers, entity watermarks prevent an older version from displacing a newer one.",
-    "poll and delivery HTTP URLs to loopback peers (127.0.0.1, localhost or ::1)",
+    "Poll and delivery URLs require the literal IPv4 loopback address in the form "
+    "http://127.0.0.1:<port>/<path>, with an explicit port and a permitted path.",
     "Detecting privileged SQLite database rewrites requires external retention of both "
-    "hash-chain heads and the delivery policy",
+    "hash-chain heads. Keep the delivery policy to check historical lease and retry schedules.",
     "per-entity head-of-line blocking", "Newer events for an entity wait behind an unfinished "
     "or dead-lettered predecessor until recovery or operator replay settles it",
 )
+U6_FORBIDDEN = re.compile(
+    r"\blocalhost\b|::1|\bipv6\b|\b127\.0\.0\.(?!1\b)\d+\b|\b127\.(?!0\.0\.1\b)\d+\.\d+\.\d+\b|"
+    r"both hash-chain heads and the delivery policy",
+    re.I,
+)
+
+
+def check_u6_forbidden(text, where):
+    norm = unicodedata.normalize("NFKC", text).replace("`", "")
+    flat = " ".join("".join(c for c in norm if unicodedata.category(c) != "Cf").split())
+    if U6_FORBIDDEN.search(flat):
+        raise ValueError(f"prohibited U6 host or policy claim in {where}")
+
+
 # Critical qualifications must remain in the relevant section, even where
 # more than one project mentions the same concept or benchmark host.
 BOUNDARIES = {
     "reconciliation-engine": ("two CSV ledgers in memory", "USD integer cents", "Write-only export",
-                              "1,048,575", "100,000 rows per side",
+                              "1,048,575", "full schema v4 CLI", "startup through export",
+                              "100,000 synthetic rows per side", "Huawei Step 67",
+                              "without flushing OS caches", "57.883 s", "65.203 s",
+                              "Lenovo Debian 13 run at ac632062ef5378dd0dae3bf6e663c08dcdc10822 took 44.086 s",
                               "preserves matching outcomes", "archive bytes may vary"),
     "invoice-extraction-pipeline": ("documented USD text format", "two single-page text-PDF layouts",
                                     "Scans, encrypted PDFs and unsupported layouts go to human review",
@@ -46,7 +65,10 @@ BOUNDARIES = {
                                "Lenovo Debian 13 medians are from b2e6b71fe227804e0c4e4376e19ee87fb8f43993"),
     "zero-trust-mcp": ("Two fixed read-only tools", "list_orders", "region_totals", "rollback-journal",
                        "no natural-language SQL generation", "60/10s", "downstream AI host controls user authorization",
-                       "trusted out-of-band checkpoint", "three-trial p50 of 44.237 ms", "reported 18.141 ms"),
+                       "trusted out-of-band checkpoint",
+                       "At commit 84fce25ca552a6819f903c706b06a3d26376b3c0, the 1,000-row region_totals "
+                       "summary over stdio MCP had a Huawei three-trial p50 of 44.237 ms.",
+                       "Lenovo Debian 13 reported 18.141 ms at commit b665e66a6ab45865fe00ea2b65d6536d759bdb3b."),
     "data-cleaner-scrambler": ("policy-scoped pseudonymization", "same derived entity offset",
                                "Cross-entity intervals can shift", "Unruled columns pass through",
                                "linkable within a shared domain and namespace",
@@ -57,11 +79,13 @@ BOUNDARIES = {
     "executive-reporting-engine": ("exact integer cents with 0 floats", "±900,719,925,474,099 cents",
                                    "53-bit binary64 integer-cent domain", "approximately in IEEE-754 binary64",
                                    "rounded to 2 decimal places", "before two-pass verifier hardening",
-                                   r"visible \uXXXX escapes", "historical Step 4", "182 ms",
+                                   r"Non-ASCII PDF text uses visible \uXXXX escapes up to U+FFFF and \UXXXXXXXX escapes above it.",
+                                   "historical Step 4", "182 ms",
                                    "4-file report pack generated from 50,000 ledger rows"),
     "data-qa-harness": ("10 lower order-statistic quantiles", "p10..p90 plus p95", "0-indexed",
                         "(q * (n - 1)) // 100", "cannot prove business harm",
-                        "rc=0 even on a consistent FAIL bundle", "1,027 ms",
+                        "rc=0 even on a consistent FAIL bundle",
+                        "409eecf0a6030910da85d9a31f38f3318fa46bbc", "1,027 ms",
                         "3-file regression bundle generated from 50,000 input rows"),
 }
 
@@ -135,6 +159,8 @@ def check_releases(text, projects, readme):
     if not readme:
         for p, section in zip(projects, text.split("\n### ")[1:], strict=True):
             require(section, BOUNDARIES[p["slug"]], p["slug"])
+            if p["slug"] == "webhook-sync-bridge":
+                check_u6_forbidden(section, p["slug"])
 
 
 def require(text, terms, name):

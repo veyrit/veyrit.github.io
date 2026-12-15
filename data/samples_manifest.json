@@ -156,28 +156,28 @@
     },
     {
       "slug": "data-qa-harness",
-      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "release_commit": "4a26ec50b72dacf31a799c2ee529694751ac28e0",
       "filename": "warehouse-release.contract.json",
       "bytes": 6235,
       "sha256": "9738d6ea029b471baecca38f97c01cd36624b166efa489fa379d1ab2d6637536"
     },
     {
       "slug": "data-qa-harness",
-      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "release_commit": "4a26ec50b72dacf31a799c2ee529694751ac28e0",
       "filename": "report.json",
       "bytes": 6006,
       "sha256": "dfae4f41cf563c1d24c66a8a6664b5aa78982397d7251d90cc8cbc8bf217b0c3"
     },
     {
       "slug": "data-qa-harness",
-      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "release_commit": "4a26ec50b72dacf31a799c2ee529694751ac28e0",
       "filename": "summary.md",
       "bytes": 1370,
       "sha256": "655e78ac4f848b1f83848b724c66fe888b523388fac4a7eca875d402602dd04a"
     },
     {
       "slug": "data-qa-harness",
-      "release_commit": "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+      "release_commit": "4a26ec50b72dacf31a799c2ee529694751ac28e0",
       "filename": "receipt.json",
       "bytes": 1154,
       "sha256": "ee191a5efdf30254d7120dd8d73eafca17ab80c4f1344ef56985ca0caa0eddcc"

@@ -37,7 +37,8 @@ class MediaTests(SiteTest):
         self.assertEqual(list(records), [p["slug"] for p in self.projects])
         self.assertEqual([r["web_frames"] for r in records.values()], [1559, 1561] + [1560]*6)
         self.assertEqual([r["transform"] for r in records.values()],
-                         ["lossless_faststart_remux"]*3 + ["h264_high_yuv420p_faststart_transcode"]*5)
+                         ["lossless_faststart_remux"]*3 + ["h264_high_yuv420p_faststart_transcode"]*4
+                         + ["lossless_faststart_remux"])
 
     def test_faststart(self):
         atoms = {tag: struct.pack(">I4s", len(body) + 8, tag) + body
@@ -113,3 +114,22 @@ class MediaTests(SiteTest):
             with self.assertRaises(ValueError):
                 self.path.write_text(bad)
                 verify_media(self.root, self.projects)
+
+    def test_transform_follows_source_profile(self):
+        for index, wrong in ((7, "h264_high_yuv420p_faststart_transcode"), (6, "lossless_faststart_remux")):
+            with self.subTest(slug=self.projects[index]["slug"]):
+                saved = self.data["media"][index]["transform"]
+                self.data["media"][index]["transform"] = wrong
+                self.write_manifest()
+                try:
+                    with self.assertRaisesRegex(ValueError, "transform"):
+                        verify_media(self.root, self.projects)
+                finally:
+                    self.data["media"][index]["transform"] = saved
+                    self.write_manifest()
+        projects = json.loads(json.dumps(self.projects))
+        projects[7]["release_mp4_profile"] = "Baseline"
+        self.data["media"][7]["source_profile"] = "Baseline"
+        self.write_manifest()
+        with self.assertRaisesRegex(ValueError, "unsupported source profile"):
+            verify_media(self.root, projects)

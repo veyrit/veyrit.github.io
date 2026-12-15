@@ -58,6 +58,12 @@ class DocsTests(SiteTest):
             for project in self.projects:
                 self.reject(name, "release inventory", project["release_commit"], "1" * 40)
             self.reject(name, "release inventory", "v1.0.1", "v1.0.0")
+        self.reject("README.md", "release inventory",
+                    "| `v1.0.1` | `4a26ec50b72dacf31a799c2ee529694751ac28e0` |",
+                    "| `v1.0.0` | `4a26ec50b72dacf31a799c2ee529694751ac28e0` |")
+        self.reject("docs/CLAIMS.md", "release inventory",
+                    "`v1.0.1` · `4a26ec50b72dacf31a799c2ee529694751ac28e0`",
+                    "`v1.0.0` · `4a26ec50b72dacf31a799c2ee529694751ac28e0`")
         self.reject("README.md", "release inventory", "403 / 169", "403 / 170")
         self.reject("docs/CLAIMS.md", "release inventory", "403 tests passed", "402 tests passed")
 
@@ -68,7 +74,12 @@ class DocsTests(SiteTest):
         self.reject("docs/CLAIMS.md", "pypdf", "pypdf==6.21.4", "pypdf==6.21.5")
 
     def test_claim_boundary(self):
-        for term in ("atomically", "4 ms coarse-clock simulations", "archive bytes may vary"):
+        for term in ("atomically", "4 ms coarse-clock simulations", "archive bytes may vary",
+                     r"\UXXXXXXXX", "http://127.0.0.1:<port>/<path>",
+                     "Keep the delivery policy to check historical lease and retry schedules.",
+                     "Huawei Step 67", "without flushing OS caches",
+                     "409eecf0a6030910da85d9a31f38f3318fa46bbc",
+                     "84fce25ca552a6819f903c706b06a3d26376b3c0"):
             self.reject("docs/CLAIMS.md", "missing", term, "omitted")
 
     def test_paths(self):
